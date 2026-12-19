@@ -1,0 +1,650 @@
+.daily {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.daily__status {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.daily__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.daily__title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.daily__title span {
+  color: var(--gold);
+}
+
+.daily__date {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+}
+
+.daily__meters,
+.summary__stats {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.daily__meters dt,
+.summary__stats dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.daily__meters dd,
+.summary__stats dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.daily__meters small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- tabs */
+
+.daily__tabs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.daily__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.55rem 0.2rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.daily__tab:hover {
+  background: var(--surface-hover);
+}
+
+.daily__tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.daily__tab-emoji {
+  font-size: 1.25rem;
+}
+
+.daily__tab--started {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+}
+
+.daily__tab--solved {
+  color: var(--text);
+  background: color-mix(in srgb, var(--hit) 22%, var(--surface));
+  border-color: color-mix(in srgb, var(--hit) 60%, transparent);
+}
+
+.daily__tab--failed {
+  color: var(--text);
+  background: color-mix(in srgb, var(--miss) 22%, var(--surface));
+  border-color: color-mix(in srgb, var(--miss) 60%, transparent);
+}
+
+.daily__tab.is-active {
+  color: var(--text);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* ---------------------------------------------------------------- puzzle card */
+
+.puzzle,
+.summary {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.puzzle__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.puzzle__kind {
+  font-weight: 800;
+}
+
+.puzzle__set {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  border-radius: 999px;
+}
+
+.puzzle__count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.puzzle__prompt {
+  margin: 0.6rem 0 1.1rem;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- zoom */
+
+.puzzle__zoom-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.zoom {
+  width: 180px;
+  height: 180px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+.zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+  user-select: none;
+}
+
+.puzzle__zoom-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- clues */
+
+.clues {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.clue {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  animation: clue-in 250ms ease;
+}
+
+@keyframes clue-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.clue--locked {
+  color: var(--text-muted);
+  background: transparent;
+  border-style: dashed;
+  animation: none;
+}
+
+.clue__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 0.15rem;
+}
+
+.clue--locked .clue__label {
+  color: var(--text-muted);
+}
+
+.clue__hint {
+  font-size: 0.85rem;
+}
+
+.clue__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.clue__quote {
+  font-style: italic;
+}
+
+.clue__images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.clue__images figure {
+  margin: 0;
+  text-align: center;
+}
+
+.clue__images img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  user-select: none;
+}
+
+.clue__images figcaption {
+  max-width: 64px;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- guesses */
+
+.guesses {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.guess {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  animation: clue-in 200ms ease;
+}
+
+.guess--wrong {
+  border-color: color-mix(in srgb, var(--miss) 50%, transparent);
+}
+
+.guess--right {
+  background: color-mix(in srgb, var(--hit) 18%, transparent);
+  border-color: var(--hit);
+}
+
+.guess__name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.guess__name img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.guess__mark {
+  margin-left: auto;
+  font-size: 1.1rem;
+}
+
+.guess--wrong .guess__mark {
+  color: var(--miss);
+}
+
+.guess--right .guess__mark {
+  color: var(--hit);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.chip--hit {
+  color: #0b1a10;
+  background: var(--hit);
+}
+
+.chip--miss {
+  color: var(--text-muted);
+  background: var(--surface-hover);
+}
+
+.chip__arrow {
+  color: var(--gold-bright);
+}
+
+/* ---------------------------------------------------------------- input */
+
+.guess-input {
+  position: relative;
+}
+
+.guess-input form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.guess-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.guess-input input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.guess-input__error {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--miss);
+}
+
+.suggestions {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+}
+
+.suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.suggestions button.is-highlighted {
+  background: var(--surface-hover);
+}
+
+.suggestions img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* ---------------------------------------------------------------- reveal */
+
+.reveal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.reveal--solved {
+  background: color-mix(in srgb, var(--hit) 12%, transparent);
+  border-color: color-mix(in srgb, var(--hit) 60%, transparent);
+}
+
+.reveal--failed {
+  background: color-mix(in srgb, var(--miss) 12%, transparent);
+  border-color: color-mix(in srgb, var(--miss) 60%, transparent);
+}
+
+.reveal__img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.reveal__body {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.reveal__body p {
+  margin: 0;
+}
+
+.reveal__verdict {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.reveal__answer {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.reveal__explanation {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- summary */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.summary__label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.summary__score {
+  margin: -0.8rem 0 0;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.summary__score small {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.summary__hint {
+  margin: -0.6rem 0 0;
+  color: var(--text-muted);
+}
+
+.summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__rows li {
+  display: grid;
+  grid-template-columns: 7.5rem auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: left;
+}
+
+.summary__kind {
+  font-weight: 700;
+}
+
+.summary__squares {
+  display: flex;
+  gap: 3px;
+}
+
+.sq {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.sq--right {
+  background: var(--hit);
+}
+
+.sq--wrong {
+  background: var(--miss);
+}
+
+.sq--empty {
+  background: var(--surface-hover);
+}
+
+.summary__answer {
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.summary__next {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.summary__next strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.summary__practice {
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.summary__practice p {
+  margin: 0 0 0.6rem;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- small screens */
+
+@media (max-width: 640px) {
+  .daily__tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .clue {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .puzzle,
+  .summary {
+    padding: 1.1rem;
+  }
+
+  .summary__rows li {
+    grid-template-columns: 6.5rem auto;
+  }
+
+  .summary__answer {
+    display: none;
+  }
+
+  .summary__stats {
+    gap: 1rem;
+  }
+}

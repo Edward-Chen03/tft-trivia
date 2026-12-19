@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw downloads used by scripts/build_set_data.py
+scripts/.cache/
+__pycache__/

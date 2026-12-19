@@ -1,0 +1,93 @@
+"""Build the compact cross-set index the Highroll game uses.
+
+Highroll asks "name a champion who has been a Mage" style questions across every set, and
+scores an answer by how rare it is. That needs every set at once, but the per-set files are
+about 6 MB together, so this writes one small file with just what the prompts need:
+
+  client/public/data/highroll.json
+
+Run it after build_set_data.py (which calls it at the end), or on its own:
+
+  python scripts/build_highroll_index.py
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'client' / 'public' / 'data'
+
+
+SAME_CHAMPION = {'nunuwillump': 'nunu'}
+
+
+def base_name(name):
+    """'Lux (Blossom)' -> 'Lux': forms of one champion count as that champion."""
+    return re.sub(r'\s*\(.*?\)\s*$', '', name).strip()
+
+
+def key(name):
+    return re.sub(r'[^a-z0-9]', '', name.lower())
+
+
+def main():
+    summaries = json.loads((DATA / 'sets' / 'index.json').read_text(encoding='utf-8'))['sets']
+    summaries = [s for s in summaries if not s['partial']]
+    summaries.sort(key=lambda s: (s['released'], float(s['id'])))
+
+    champions, traits, items, augments = {}, {}, {}, {}
+    for s in summaries:
+        sid = s['id']
+        data = json.loads((DATA / 'sets' / f'{sid}.json').read_text(encoding='utf-8'))
+        trait_icons = {t['name']: t.get('icon') for t in data['traits']}
+
+        for c in data['champions']:
+            if not c['traits'] or not c['cost'] or not 1 <= c['cost'] <= 5:
+                continue
+            name = base_name(c['name'])
+            # "Nunu & Willump" and plain "Nunu" (Set 12) are one champion. Other pairs
+            # (Lucian & Senna, Xayah & Rakan) are their own units.
+            entry = champions.setdefault(SAME_CHAMPION.get(key(name), key(name)), {'name': name, 'icon': None, 'sets': {}})
+            entry['name'] = name  # latest set's spelling
+            entry['icon'] = c.get('icon') or entry['icon']  # latest set wins
+            per_set = entry['sets'].setdefault(sid, {'c': c['cost'], 't': []})
+            per_set['t'] = sorted(set(per_set['t']) | set(c['traits']))
+            for t in c['traits']:
+                tentry = traits.setdefault(key(t), {'name': t, 'icon': None, 'sets': []})
+                tentry['icon'] = trait_icons.get(t) or tentry['icon']
+                if sid not in tentry['sets']:
+                    tentry['sets'].append(sid)
+
+        for i in data['items']:
+            if i['category'] != 'combined' or len(i['composition']) != 2:
+                continue
+            entry = items.setdefault(key(i['name']), {'name': i['name'], 'icon': None, 'components': [], 'sets': []})
+            entry['icon'] = i.get('icon') or entry['icon']
+            entry['components'] = i['composition']
+            if sid not in entry['sets']:
+                entry['sets'].append(sid)
+
+        for a in data['augments']:
+            if not a.get('tier') or not a.get('desc'):
+                continue
+            entry = augments.setdefault(key(a['name']), {'name': a['name'], 'icon': None, 'tiers': {}, 'sets': []})
+            entry['icon'] = a.get('icon') or entry['icon']
+            entry['tiers'][sid] = a['tier']
+            if sid not in entry['sets']:
+                entry['sets'].append(sid)
+
+    out = {
+        'sets': [{'id': s['id'], 'name': s['name'], 'released': s['released']} for s in summaries],
+        'champions': sorted(champions.values(), key=lambda e: e['name']),
+        'traits': sorted(traits.values(), key=lambda e: e['name']),
+        'items': sorted(items.values(), key=lambda e: e['name']),
+        'augments': sorted(augments.values(), key=lambda e: e['name']),
+    }
+    path = DATA / 'highroll.json'
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f"Wrote {path.relative_to(ROOT)}: {len(champions)} champions, {len(traits)} traits, "
+          f"{len(items)} items, {len(augments)} augments, {path.stat().st_size // 1024} KB")
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,446 @@
+{
+ "sets": [
+  {
+   "id": "1",
+   "set": 1,
+   "name": "Faction Wars",
+   "released": "2019-06",
+   "accent": "#8b6f47",
+   "cover": "data/icons/1/champions/legacy_anivia.png",
+   "mechanic": "Original ruleset",
+   "partial": false,
+   "patch": "9.21",
+   "counts": {
+    "champions": 57,
+    "traits": 24,
+    "items": 54,
+    "augments": 0
+   }
+  },
+  {
+   "id": "2",
+   "set": 2,
+   "name": "Rise of the Elements",
+   "released": "2019-11",
+   "accent": "#3fa7d6",
+   "cover": "data/icons/2/champions/tft2_amumu.png",
+   "mechanic": "Elemental Hexes",
+   "partial": false,
+   "patch": "10.5",
+   "counts": {
+    "champions": 69,
+    "traits": 27,
+    "items": 55,
+    "augments": 0
+   }
+  },
+  {
+   "id": "3",
+   "set": 3,
+   "name": "Galaxies",
+   "released": "2020-03",
+   "accent": "#7b5cff",
+   "cover": "data/icons/3/champions/tft3_aurelionsol.png",
+   "mechanic": "Galaxies",
+   "partial": false,
+   "patch": "10.11",
+   "counts": {
+    "champions": 52,
+    "traits": 23,
+    "items": 55,
+    "augments": 0
+   }
+  },
+  {
+   "id": "3.5",
+   "set": 3,
+   "name": "Galaxies: Return to the Stars",
+   "released": "2020-06",
+   "accent": "#7b5cff",
+   "cover": "data/icons/3_5/champions/tft3_aurelionsol.png",
+   "mechanic": "Galaxies",
+   "partial": false,
+   "patch": "10.18",
+   "counts": {
+    "champions": 57,
+    "traits": 24,
+    "items": 55,
+    "augments": 0
+   }
+  },
+  {
+   "id": "4",
+   "set": 4,
+   "name": "Fates",
+   "released": "2020-09",
+   "accent": "#e0475b",
+   "cover": "data/icons/4/champions/tft4_azir.png",
+   "mechanic": "Chosen",
+   "partial": false,
+   "patch": "11.1",
+   "counts": {
+    "champions": 58,
+    "traits": 26,
+    "items": 56,
+    "augments": 0
+   }
+  },
+  {
+   "id": "4.5",
+   "set": 4,
+   "name": "Fates: Festival of Beasts",
+   "released": "2021-01",
+   "accent": "#e0475b",
+   "cover": "data/icons/4_5/champions/tft4_azir.png",
+   "mechanic": "Chosen",
+   "partial": false,
+   "patch": "11.8",
+   "counts": {
+    "champions": 58,
+    "traits": 27,
+    "items": 70,
+    "augments": 0
+   }
+  },
+  {
+   "id": "5",
+   "set": 5,
+   "name": "Reckoning",
+   "released": "2021-04",
+   "accent": "#2fbf8f",
+   "cover": "data/icons/5/champions/tft5_darius.png",
+   "mechanic": "Shadow Items",
+   "partial": false,
+   "patch": "11.14",
+   "counts": {
+    "champions": 59,
+    "traits": 27,
+    "items": 113,
+    "augments": 0
+   }
+  },
+  {
+   "id": "5.5",
+   "set": 5,
+   "name": "Reckoning: Dawn of Heroes",
+   "released": "2021-07",
+   "accent": "#2fbf8f",
+   "cover": "data/icons/5_5/champions/tft5_akshan.png",
+   "mechanic": "Radiant Items",
+   "partial": false,
+   "patch": "11.21",
+   "counts": {
+    "champions": 57,
+    "traits": 26,
+    "items": 110,
+    "augments": 0
+   }
+  },
+  {
+   "id": "6",
+   "set": 6,
+   "name": "Gizmos & Gadgets",
+   "released": "2021-11",
+   "accent": "#f2a93b",
+   "cover": "data/icons/6/champions/tft6_akali.png",
+   "mechanic": "Hextech Augments",
+   "partial": false,
+   "patch": "12.2",
+   "counts": {
+    "champions": 59,
+    "traits": 27,
+    "items": 92,
+    "augments": 176
+   }
+  },
+  {
+   "id": "6.5",
+   "set": 6,
+   "name": "Gizmos & Gadgets: Neon Nights",
+   "released": "2022-02",
+   "accent": "#f2a93b",
+   "cover": "data/icons/6_5/champions/tft6_galio.png",
+   "mechanic": "Hextech Augments",
+   "partial": false,
+   "patch": "12.10",
+   "counts": {
+    "champions": 60,
+    "traits": 28,
+    "items": 95,
+    "augments": 206
+   }
+  },
+  {
+   "id": "7",
+   "set": 7,
+   "name": "Dragonlands",
+   "released": "2022-06",
+   "accent": "#e26d2c",
+   "cover": "data/icons/7/champions/tft7_aoshin.png",
+   "mechanic": "Dragons",
+   "partial": false,
+   "patch": "12.16",
+   "counts": {
+    "champions": 58,
+    "traits": 28,
+    "items": 92,
+    "augments": 202
+   }
+  },
+  {
+   "id": "7.5",
+   "set": 7,
+   "name": "Dragonlands: Uncharted Realms",
+   "released": "2022-09",
+   "accent": "#e26d2c",
+   "cover": "data/icons/7_5/champions/tft7_aoshin.png",
+   "mechanic": "Dragons",
+   "partial": false,
+   "patch": "12.22",
+   "counts": {
+    "champions": 64,
+    "traits": 29,
+    "items": 134,
+    "augments": 208
+   }
+  },
+  {
+   "id": "8",
+   "set": 8,
+   "name": "Monsters Attack!",
+   "released": "2022-12",
+   "accent": "#e84393",
+   "cover": "data/icons/8/champions/tft8_aphelios.png",
+   "mechanic": "Hero Augments",
+   "partial": false,
+   "patch": "13.5",
+   "counts": {
+    "champions": 59,
+    "traits": 27,
+    "items": 140,
+    "augments": 360
+   }
+  },
+  {
+   "id": "8.5",
+   "set": 8,
+   "name": "Monsters Attack!: Glitched Out!!",
+   "released": "2023-03",
+   "accent": "#e84393",
+   "cover": "data/icons/8_5/champions/tft8_fiddlesticks.png",
+   "mechanic": "Hero Augments",
+   "partial": false,
+   "patch": "13.11",
+   "counts": {
+    "champions": 59,
+    "traits": 28,
+    "items": 142,
+    "augments": 363
+   }
+  },
+  {
+   "id": "9",
+   "set": 9,
+   "name": "Runeterra Reforged",
+   "released": "2023-06",
+   "accent": "#c8aa6e",
+   "cover": "data/icons/9/champions/tft9_aatrox.png",
+   "mechanic": "Regions & Portals",
+   "partial": false,
+   "patch": "13.17",
+   "counts": {
+    "champions": 69,
+    "traits": 28,
+    "items": 155,
+    "augments": 286
+   }
+  },
+  {
+   "id": "9.5",
+   "set": 9,
+   "name": "Runeterra Reforged: Horizonbound",
+   "released": "2023-09",
+   "accent": "#c8aa6e",
+   "cover": "data/icons/9_5/champions/tft9b_aatrox.png",
+   "mechanic": "Regions & Portals",
+   "partial": false,
+   "patch": "13.22",
+   "counts": {
+    "champions": 71,
+    "traits": 28,
+    "items": 156,
+    "augments": 290
+   }
+  },
+  {
+   "id": "10",
+   "set": 10,
+   "name": "Remix Rumble",
+   "released": "2023-11",
+   "accent": "#ff5fa2",
+   "cover": "data/icons/10/champions/tft10_illaoi.png",
+   "mechanic": "Headliners",
+   "partial": false,
+   "patch": "14.5",
+   "counts": {
+    "champions": 62,
+    "traits": 29,
+    "items": 143,
+    "augments": 191
+   }
+  },
+  {
+   "id": "11",
+   "set": 11,
+   "name": "Inkborn Fables",
+   "released": "2024-03",
+   "accent": "#d94f3d",
+   "cover": "data/icons/11/champions/tft11_azir.png",
+   "mechanic": "Encounters",
+   "partial": false,
+   "patch": "14.14",
+   "counts": {
+    "champions": 61,
+    "traits": 27,
+    "items": 166,
+    "augments": 238
+   }
+  },
+  {
+   "id": "12",
+   "set": 12,
+   "name": "Magic n' Mayhem",
+   "released": "2024-07",
+   "accent": "#a66bff",
+   "cover": "data/icons/12/champions/tft12_briar.png",
+   "mechanic": "Charms",
+   "partial": false,
+   "patch": "14.22",
+   "counts": {
+    "champions": 60,
+    "traits": 27,
+    "items": 297,
+    "augments": 281
+   }
+  },
+  {
+   "id": "13",
+   "set": 13,
+   "name": "Into the Arcane",
+   "released": "2024-11",
+   "accent": "#4fd1c5",
+   "cover": "data/icons/13/champions/tft13_caitlyn.png",
+   "mechanic": "Anomalies",
+   "partial": false,
+   "patch": "15.6",
+   "counts": {
+    "champions": 60,
+    "traits": 26,
+    "items": 226,
+    "augments": 300
+   }
+  },
+  {
+   "id": "14",
+   "set": 14,
+   "name": "Cyber City",
+   "released": "2025-04",
+   "accent": "#00c2ff",
+   "cover": "data/icons/14/champions/tft14_aurora.png",
+   "mechanic": "Hacks",
+   "partial": false,
+   "patch": "15.14",
+   "counts": {
+    "champions": 60,
+    "traits": 26,
+    "items": 266,
+    "augments": 337
+   }
+  },
+  {
+   "id": "15",
+   "set": 15,
+   "name": "K.O. Coliseum",
+   "released": "2025-07",
+   "accent": "#ff7a1a",
+   "cover": "data/icons/15/champions/tft15_braum.png",
+   "mechanic": "Power Ups",
+   "partial": false,
+   "patch": "15.23",
+   "counts": {
+    "champions": 64,
+    "traits": 26,
+    "items": 213,
+    "augments": 321
+   }
+  },
+  {
+   "id": "16",
+   "set": 16,
+   "name": "Lore & Legends",
+   "released": "2025-12",
+   "accent": "#6b8cff",
+   "cover": "data/icons/16/champions/tft16_aatrox.png",
+   "mechanic": "Unlockable Champions",
+   "partial": false,
+   "patch": "16.7",
+   "counts": {
+    "champions": 101,
+    "traits": 48,
+    "items": 269,
+    "augments": 309
+   }
+  },
+  {
+   "id": "17",
+   "set": 17,
+   "name": "Space Gods",
+   "released": "2026-04",
+   "accent": "#9b7bff",
+   "cover": "data/icons/17/champions/tft17_bard.png",
+   "mechanic": "Realm of the Gods",
+   "partial": false,
+   "patch": "16.15",
+   "counts": {
+    "champions": 63,
+    "traits": 36,
+    "items": 386,
+    "augments": 284
+   }
+  },
+  {
+   "id": "18",
+   "set": 18,
+   "name": "Enchanted Wilds",
+   "released": "2026-08",
+   "accent": "#3fbf6f",
+   "cover": "data/icons/18/champions/da_18_alune.png",
+   "mechanic": "Wisps",
+   "partial": false,
+   "patch": "16.24",
+   "counts": {
+    "champions": 74,
+    "traits": 35,
+    "items": 375,
+    "augments": 402
+   }
+  },
+  {
+   "id": "19",
+   "set": 19,
+   "name": "Prismatic Tour",
+   "released": "2026-12",
+   "accent": "#ff4fd8",
+   "cover": "data/icons/19/champions/da_akali_truedamage19.png",
+   "mechanic": null,
+   "partial": true,
+   "patch": "16.24.1",
+   "counts": {
+    "champions": 94,
+    "traits": 50,
+    "items": 170,
+    "augments": 346
+   }
+  }
+ ]
+}

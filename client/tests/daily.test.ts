@@ -1,0 +1,198 @@
+// Builds a year of daily puzzles from the real generated data and checks each one is playable:
+// the answer is guessable, clues don't give it away, and the same date always gives the same puzzles.
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { SetData, SetSummary } from '../src/data/types'
+import { addDays, daysBetween, formatCountdown, LAUNCH_DATE, msUntilMidnight, puzzleNumber } from '../src/daily/date'
+import {
+  buildDaily,
+  feedback,
+  findOption,
+  MAX_GUESSES,
+  PUZZLE_ORDER,
+  puzzlePoints,
+  puzzleStatus,
+  shareText,
+  type DailyPuzzles,
+} from '../src/daily/puzzles'
+import { currentStreak, loadProgress, loadStats, recordDay, saveProgress } from '../src/daily/storage'
+
+const dataDir = fileURLToPath(new URL('../public/data/sets/', import.meta.url))
+const readJson = <T>(name: string): T => JSON.parse(readFileSync(dataDir + name, 'utf-8')) as T
+const summaries = readJson<{ sets: SetSummary[] }>('index.json').sets
+const cache = new Map<string, SetData>()
+const load = async (id: string) => {
+  if (!cache.has(id)) cache.set(id, readJson<SetData>(`${id}.json`))
+  return cache.get(id)!
+}
+
+const DAYS = 365
+const dates = Array.from({ length: DAYS }, (_, i) => addDays(LAUNCH_DATE, i))
+let year: DailyPuzzles[] = []
+
+const norm = (s: string) => s.toLowerCase()
+
+describe('daily puzzles', () => {
+  it('builds a full set of 7 puzzles every day for a year', async () => {
+    year = await Promise.all(dates.map((d) => buildDaily(d, summaries, load)))
+    for (const daily of year) {
+      expect(daily.puzzles.map((p) => p.kind)).toEqual(PUZZLE_ORDER)
+    }
+  })
+
+  it('is the same puzzle for the same date, and changes day to day', async () => {
+    const again = await buildDaily(dates[10], summaries, load)
+    expect(JSON.stringify(again)).toBe(JSON.stringify(year[10]))
+    const answers = (d: DailyPuzzles) => d.puzzles.map((p) => p.answer).join('|')
+    const distinct = new Set(year.map(answers))
+    expect(distinct.size).toBe(DAYS)
+  })
+
+  it('numbers puzzles from launch day', () => {
+    expect(year[0].number).toBe(1)
+    expect(year[DAYS - 1].number).toBe(DAYS)
+  })
+
+  it('always has the answer among the guessable options, with sane clues', () => {
+    for (const daily of year) {
+      for (const p of daily.puzzles) {
+        const where = `${daily.date} ${p.kind} (${p.setId}) ${p.answer}`
+        expect(findOption(p, p.answer), where).toBeDefined()
+        expect(p.options.length, where).toBeGreaterThanOrEqual(10)
+        expect(new Set(p.options.map((o) => norm(o.label))).size, where).toBe(p.options.length)
+        expect(p.clues.length, where).toBeGreaterThanOrEqual(4)
+        expect(p.clues.length, where).toBeLessThanOrEqual(MAX_GUESSES)
+        for (const c of p.clues) expect(c.text || c.images?.length, where).toBeTruthy()
+      }
+    }
+  })
+
+  it("never spells out the answer in a text clue", () => {
+    const leaks: string[] = []
+    for (const daily of year) {
+      for (const p of daily.puzzles) {
+        // For sets the answer is "Set 4.5: Fates"; the name part is what must stay hidden.
+        // Mid-sets: "Galaxies: Return to the Stars" must hide "Galaxies" too.
+        const name = p.kind === 'set' ? p.answer.replace(/^Set [\d.]+: /, '') : p.answer
+        const secrets = p.kind === 'set' ? [name, ...name.split(':').map((s) => s.trim())] : [name]
+        for (const secret of secrets) {
+          const pattern = new RegExp(`(?<![A-Za-z0-9])${secret.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])`, 'i')
+          for (const c of p.clues) {
+            if (c.text && pattern.test(c.text)) leaks.push(`${daily.date} ${p.kind}: "${c.text}" reveals ${p.answer}`)
+          }
+        }
+      }
+    }
+    expect(leaks).toEqual([])
+  })
+
+  it('spreads the 7 puzzles across different sets', () => {
+    for (const daily of year) {
+      const ids = daily.puzzles.map((p) => p.setId).filter(Boolean)
+      expect(new Set(ids).size).toBe(ids.length)
+    }
+  })
+
+  it('gives all-green feedback when guessing the answer itself', () => {
+    for (const p of year.slice(0, 60).flatMap((d) => d.puzzles)) {
+      const chips = feedback(p, findOption(p, p.answer)!)
+      expect(chips.every((c) => c.state === 'hit')).toBe(true)
+    }
+  })
+
+  it('points cost/tier/release arrows towards the answer', () => {
+    for (const p of year.flatMap((d) => d.puzzles)) {
+      for (const o of p.options) {
+        const g = o.facts
+        const a = p.answerFacts
+        for (const chip of feedback(p, o)) {
+          if (!chip.arrow) continue
+          const [gv, av] =
+            g?.cost != null && chip.label.endsWith('gold')
+              ? [g.cost, a.cost!]
+              : g?.units != null && chip.label.endsWith('champions')
+                ? [g.units, a.units!]
+                : g?.tier != null && a.tier != null
+                  ? [g.tier, a.tier]
+                  : [g!.order!, a.order!]
+          expect(chip.arrow).toBe(av > gv ? 'up' : 'down')
+        }
+      }
+    }
+  })
+})
+
+describe('scoring', () => {
+  it('scores 6 for a first-guess solve down to 0 for a miss', () => {
+    const p = year[0].puzzles[0]
+    const wrong = p.options.filter((o) => o.label !== p.answer).map((o) => o.label)
+    expect(puzzlePoints(p, [p.answer])).toBe(6)
+    expect(puzzlePoints(p, [...wrong.slice(0, 5), p.answer])).toBe(1)
+    expect(puzzlePoints(p, wrong.slice(0, 6))).toBe(0)
+    expect(puzzleStatus(p, wrong.slice(0, 6))).toEqual({ solved: false, done: true, wrong: 6 })
+    expect(puzzleStatus(p, wrong.slice(0, 2))).toEqual({ solved: false, done: false, wrong: 2 })
+  })
+
+  it('builds a share grid with one row per puzzle', () => {
+    const d = year[0]
+    const guesses = d.puzzles.map((p, i) =>
+      i === 0 ? [p.answer] : p.options.filter((o) => o.label !== p.answer).slice(0, 6).map((o) => o.label),
+    )
+    const text = shareText(d, guesses)
+    const lines = text.split('\n')
+    expect(lines[0]).toBe('TFTordle #1 · 6/42')
+    expect(lines).toHaveLength(8)
+    expect(lines[1]).toContain('🟩⬛⬛⬛⬛⬛')
+    expect(lines[2]).toContain('🟥🟥🟥🟥🟥🟥 ✗')
+  })
+})
+
+describe('dates', () => {
+  it('counts calendar days', () => {
+    expect(daysBetween('2026-12-31', '2027-01-01')).toBe(1)
+    expect(daysBetween('2027-03-01', '2027-04-01')).toBe(31) // across a DST change
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
+    expect(puzzleNumber(LAUNCH_DATE)).toBe(1)
+  })
+
+  it('counts down to local midnight', () => {
+    expect(msUntilMidnight(new Date(2027, 0, 1, 23, 59, 0))).toBe(60_000)
+    expect(formatCountdown(3_723_000)).toBe('01:02:03')
+  })
+})
+
+describe('storage', () => {
+  beforeEach(() => {
+    const store = new Map<string, string>()
+    globalThis.localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(),
+      key: () => null,
+      get length() {
+        return store.size
+      },
+    } as Storage
+  })
+
+  it('remembers guesses per day', () => {
+    saveProgress('2027-01-01', { guesses: [['Jinx'], [], [], [], [], [], []] })
+    expect(loadProgress('2027-01-01', 7).guesses[0]).toEqual(['Jinx'])
+    expect(loadProgress('2027-01-02', 7).guesses).toEqual([[], [], [], [], [], [], []])
+  })
+
+  it('tracks streaks across consecutive days and records each day once', () => {
+    recordDay('2027-01-01', 30)
+    recordDay('2027-01-02', 20)
+    let stats = recordDay('2027-01-02', 99)
+    expect(stats).toMatchObject({ played: 2, streak: 2, maxStreak: 2 })
+    expect(stats.history['2027-01-02']).toBe(20)
+    expect(currentStreak(stats, '2027-01-03')).toBe(2)
+    expect(currentStreak(stats, '2027-01-04')).toBe(0)
+    stats = recordDay('2027-01-05', 10)
+    expect(stats).toMatchObject({ played: 3, streak: 1, maxStreak: 2 })
+    expect(loadStats().played).toBe(3)
+  })
+})

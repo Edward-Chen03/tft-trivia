@@ -1,0 +1,201 @@
+.set-select {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 6rem; /* room for the sticky start bar */
+}
+
+.set-select__header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.set-select__header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.set-card {
+  --accent: var(--gold);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-height: 140px;
+  padding: 1.1rem 1.1rem 1rem 1.35rem;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+/* Accent stripe down the left edge */
+.set-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--accent);
+}
+
+.set-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: var(--surface-hover);
+}
+
+.set-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.set-card[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.set-card[aria-pressed='true']::after {
+  content: '✓';
+  z-index: 1;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.set-card__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.set-card__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.set-card__meta {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.set-card__counts {
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--text-muted) 75%, transparent);
+}
+
+/* Champion art fading in from the right edge of the card */
+.set-card__cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  mask-image: linear-gradient(to left, black 30%, transparent);
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.set-card:hover .set-card__cover,
+.set-card[aria-pressed='true'] .set-card__cover {
+  opacity: 0.55;
+}
+
+.set-card > span {
+  position: relative; /* keep text above the cover art */
+}
+
+.set-card__badge {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 4px;
+}
+
+.set-select__status {
+  color: var(--text-muted);
+}
+
+.set-select__status--error {
+  color: #ff8a8a;
+}
+
+.set-card--all {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 18%, var(--surface)), var(--surface));
+}
+
+.set-card--all::before {
+  background: linear-gradient(to bottom, #e0475b, #f2a93b, #2fbf8f, #3fa7d6, #7b5cff);
+}
+
+/* Sticky footer with the current choice and the start button */
+.start-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(1.5rem, calc((100vw - 1100px) / 2 + 1.5rem));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+}
+
+.start-bar__label {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .set-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .set-card {
+    min-height: 100px;
+    padding: 0.9rem 0.9rem 0.8rem 1.15rem;
+  }
+
+  .set-card__name {
+    font-size: 1rem;
+  }
+}

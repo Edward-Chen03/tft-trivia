@@ -1,0 +1,153 @@
+// Builds a year of Highroll days from the real index and checks prompts, scoring and matching.
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { addDays, LAUNCH_DATE } from '../src/daily/date'
+import type { HighrollIndex } from '../src/highroll/types'
+import { distance, resolve, squash } from '../src/highroll/match'
+import {
+  buildHighroll,
+  JACKPOT_POINTS,
+  judge,
+  PROMPTS_PER_DAY,
+  rankFor,
+  scoreAnswers,
+  shareHighroll,
+  totalScore,
+  type HighrollPrompt,
+} from '../src/highroll/prompts'
+import { createRng } from '../src/quiz/rng'
+
+const index = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../public/data/highroll.json', import.meta.url)), 'utf-8'),
+) as HighrollIndex
+
+const DAYS = 365
+const year = Array.from({ length: DAYS }, (_, i) => buildHighroll(addDays(LAUNCH_DATE, i), index))
+
+describe('daily prompts', () => {
+  it('has 7 distinct prompts every day for a year', () => {
+    for (const day of year) {
+      expect(day.prompts, day.date).toHaveLength(PROMPTS_PER_DAY)
+      expect(new Set(day.prompts.map((p) => p.text)).size, day.date).toBe(PROMPTS_PER_DAY)
+    }
+  })
+
+  it('is the same for the same date and varies between dates', () => {
+    expect(JSON.stringify(buildHighroll(year[3].date, index))).toBe(JSON.stringify(year[3]))
+    const days = new Set(year.map((d) => d.prompts.map((p) => p.text).join('|')))
+    expect(days.size).toBe(DAYS)
+  })
+
+  it('mixes prompt kinds', () => {
+    for (const day of year) {
+      expect(new Set(day.prompts.map((p) => p.kind)).size, day.date).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('scores answers by rarity with exactly one jackpot', () => {
+    for (const p of year.flatMap((d) => d.prompts)) {
+      expect(p.answers.length, p.text).toBeGreaterThanOrEqual(5)
+      expect(new Set(p.answers.map((a) => squash(a.name))).size, p.text).toBe(p.answers.length)
+      const jackpots = p.answers.filter((a) => a.jackpot)
+      expect(jackpots, p.text).toHaveLength(1)
+      const fewest = Math.min(...p.answers.map((a) => a.appearances))
+      expect(jackpots[0].appearances, p.text).toBe(fewest)
+      expect(jackpots[0].points).toBe(JACKPOT_POINTS)
+      for (const a of p.answers) {
+        if (a.jackpot) continue
+        expect(a.points, p.text).toBeGreaterThanOrEqual(10)
+        expect(a.points, p.text).toBeLessThanOrEqual(100)
+      }
+      // Rarer (fewer appearances) always scores more, jackpot aside. Answers are sorted most common first.
+      const regular = p.answers.filter((a) => !a.jackpot)
+      for (let i = 1; i < regular.length; i++) {
+        const [prev, cur] = [regular[i - 1], regular[i]]
+        expect(cur.appearances, p.text).toBeLessThanOrEqual(prev.appearances)
+        if (cur.appearances < prev.appearances) expect(cur.points, p.text).toBeGreaterThan(prev.points)
+        else expect(cur.points, p.text).toBe(prev.points)
+      }
+    }
+  })
+
+  it('accepts every answer typed exactly', () => {
+    for (const p of year.slice(0, 40).flatMap((d) => d.prompts)) {
+      for (const a of p.answers) {
+        const v = judge(p, a.name, index)
+        expect(v.ok && v.answer.name, `${p.text}: ${a.name}`).toBe(a.name)
+      }
+    }
+  })
+})
+
+describe('scoring helpers', () => {
+  it('gives tied appearances the same points', () => {
+    const answers = scoreAnswers(
+      [
+        { name: 'A', image: null, appearances: 10 },
+        { name: 'B', image: null, appearances: 5 },
+        { name: 'C', image: null, appearances: 5 },
+        { name: 'D', image: null, appearances: 1 },
+      ],
+      createRng(1),
+    )
+    const pts = Object.fromEntries(answers.map((a) => [a.name, a.points]))
+    expect(pts.A).toBe(10)
+    expect(pts.B).toBe(pts.C)
+    expect(pts.D).toBe(JACKPOT_POINTS)
+  })
+
+  it('maps scores to ranks', () => {
+    expect(rankFor(0).name).toBe('Iron')
+    expect(rankFor(205).name).toBe('Gold')
+    expect(rankFor(10_000).name).toBe('Challenger')
+  })
+
+  it('builds a share line with one square per prompt', () => {
+    const day = year[0]
+    const results = day.prompts.map((p, i) =>
+      i === 0 ? { answer: p.answers.find((a) => a.jackpot)!.name, points: JACKPOT_POINTS } : { answer: null, points: 0 },
+    )
+    const text = shareHighroll(1, day, results)
+    expect(text.split('\n')[0]).toBe(`TFT Highroll #1 · ${totalScore(results)} pts · Silver`)
+    expect([...text.split('\n')[1]]).toEqual(['⭐', '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
+  })
+})
+
+describe('answer matching', () => {
+  const champs = index.champions.map((c) => c.name)
+
+  it('ignores case, punctuation and accents', () => {
+    expect(resolve('kaisa', champs)).toBe("Kai'Sa")
+    expect(resolve('CHO GATH', champs)).toBe("Cho'Gath")
+    expect(resolve('dr mundo', champs)).toBe('Dr. Mundo')
+  })
+
+  it('understands nicknames', () => {
+    expect(resolve('tf', champs)).toBe('Twisted Fate')
+    expect(resolve('j4', champs)).toBe('Jarvan IV')
+    expect(resolve('IE', index.items.map((i) => i.name))).toBe('Infinity Edge')
+  })
+
+  it('forgives small typos but not wrong names', () => {
+    expect(resolve('Pantheom', champs)).toBe('Pantheon')
+    expect(resolve('Heimerdingr', champs)).toBe('Heimerdinger')
+    expect(resolve('Zzzzzz', champs)).toBeNull()
+    expect(distance('kitten', 'sitting')).toBe(3)
+  })
+
+  it("tells a real answer that doesn't fit apart from an unknown one", () => {
+    const prompt: HighrollPrompt = {
+      id: 't',
+      kind: 'champion',
+      text: 'test',
+      answers: scoreAnswers(
+        ['Ahri', 'Jinx', 'Lux', 'Zed', 'Vi'].map((name) => ({ name, image: null, appearances: 1 })),
+        createRng(2),
+      ),
+    }
+    expect(judge(prompt, 'ahri', index).ok).toBe(true)
+    expect(judge(prompt, 'Garen', index)).toEqual({ ok: false, reason: 'doesnt-fit', name: 'Garen' })
+    expect(judge(prompt, 'qwertyuiop', index)).toEqual({ ok: false, reason: 'unknown' })
+  })
+})

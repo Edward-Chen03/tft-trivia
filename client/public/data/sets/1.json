@@ -1,0 +1,3043 @@
+{
+ "id": "1",
+ "set": 1,
+ "name": "Faction Wars",
+ "released": "2019-06",
+ "mechanic": {
+  "name": "Original ruleset",
+  "desc": "The first set: the shared carousel, item combining and trait synergies, with no set-wide mechanic on top."
+ },
+ "partial": false,
+ "champions": [
+  {
+   "apiName": "Legacy_camille",
+   "name": "Camille",
+   "cost": 1,
+   "traits": [
+    "Hextech",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 55.0,
+    "hp": 550.0,
+    "initialMana": 75.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "The Hextech Ultimatum",
+    "desc": "Camille singles out and leaps on an enemy, dealing 200/325/450 magic damage and rooting them for 4/5/6 seconds.\n\nAllies within range will prioritize attacking Camille's target.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_camille/hud/icons2d/tft_camille_r.tft_hextech.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_camille.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_camille.png",
+   "icon": "data/icons/1/champions/legacy_camille.png"
+  },
+  {
+   "apiName": "Legacy_darius",
+   "name": "Darius",
+   "cost": 1,
+   "traits": [
+    "Imperial",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 0.5,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 600.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Decimate",
+    "desc": "Darius swings his axe in a circle, dealing 150/200/250 magic damage and healing himself for 100/150/200 health for each enemy hit.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_darius.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_darius.png",
+   "icon": "data/icons/1/champions/legacy_darius.png"
+  },
+  {
+   "apiName": "Legacy_elise",
+   "name": "Elise",
+   "cost": 1,
+   "traits": [
+    "Demon",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 45.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Spider Form",
+    "desc": "Elise transforms into a giant spider and summons 1/2/4 spiderlings to fight alongside her.\n\nWhile in spider form, Elise gains ? bonus lifesteal. Spiderlings benefit from active Demon trait bonuses.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/elise/hud/icons2d/eliser.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_elise.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_elise.png",
+   "icon": "data/icons/1/champions/legacy_elise.png"
+  },
+  {
+   "apiName": "Legacy_fiora",
+   "name": "Fiora",
+   "cost": 1,
+   "traits": [
+    "Noble",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 1.0,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 450.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Riposte",
+    "desc": "Fiora enters a defensive stance for 1.5 seconds, becoming immune to damage and enemy spell effects. As she exits this stance, she ripostes, dealing 100/250/400 magic damage to a nearby enemy and stunning them for 1.5 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/fiora/hud/icons2d/fiora_w.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_fiora.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_fiora.png",
+   "icon": "data/icons/1/champions/legacy_fiora.png"
+  },
+  {
+   "apiName": "Legacy_garen",
+   "name": "Garen",
+   "cost": 1,
+   "traits": [
+    "Noble",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 600.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Judgement",
+    "desc": "Garen spins his sword for 4 seconds, becoming immune to magic damage and dealing ? magic damage to nearby enemies over the duration.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/garen/hud/icons2d/garen_e1.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_garen.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_garen.png",
+   "icon": "data/icons/1/champions/legacy_garen.png"
+  },
+  {
+   "apiName": "Legacy_graves",
+   "name": "Graves",
+   "cost": 1,
+   "traits": [
+    "Pirate",
+    "Gunslinger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 55.0,
+    "hp": 450.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 0.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Buckshot",
+    "desc": "Passive: Graves' basic attacks deal 5% bonus physical damage and hit all enemies in a cone in front of him. Graves applies on-hit effects to all enemies hit.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/graves/hud/icons2d/buckshotold.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_graves.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_graves.png",
+   "icon": "data/icons/1/champions/legacy_graves.png"
+  },
+  {
+   "apiName": "Legacy_kassadin",
+   "name": "Kassadin",
+   "cost": 1,
+   "traits": [
+    "Void",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 35.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 0.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Nether Blade",
+    "desc": "Passive: Kassadin's basic attacks steal 25/50/75 mana from his target and grant him a ? damage shield for 4 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/kassadin/hud/icons2d/kassadin_w.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kassadin.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kassadin.png",
+   "icon": "data/icons/1/champions/legacy_kassadin.png"
+  },
+  {
+   "apiName": "Legacy_kha_zix",
+   "name": "Kha'Zix",
+   "cost": 1,
+   "traits": [
+    "Void",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 55.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 65.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Taste their Fear",
+    "desc": "Kha'Zix slashes the nearest enemy, dealing 150/250/350 magic damage. If the enemy has no adjacent teammates, this damage is increased to 400/600/800.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/khazix/hud/icons2d/khazix_q.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_khazix.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_khazix.png",
+   "icon": "data/icons/1/champions/legacy_kha_zix.png"
+  },
+  {
+   "apiName": "Legacy_mordekaiser",
+   "name": "Mordekaiser",
+   "cost": 1,
+   "traits": [
+    "Phantom",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 0.5,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 550.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Obliterate",
+    "desc": "Mordekaiser slams his mace on the two spaces in front of him, dealing 250/500/750 magic damage to enemies within.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.mordevgu.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_mordekaiser.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_mordekaiser.png",
+   "icon": "data/icons/1/champions/legacy_mordekaiser.png"
+  },
+  {
+   "apiName": "Legacy_nidalee",
+   "name": "Nidalee",
+   "cost": 1,
+   "traits": [
+    "Wild",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 85.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Primal Surge",
+    "desc": "Nidalee heals herself and an ally, restoring ? health over 6 seconds, then transforms into cat form.\n\nWhile in cat form, Nidalee's range is reduced to 1 hex and she gains 20/70/120 Bonus Attack Damage.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/nidalee/hud/icons2d/nidalee_r2.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_nidalee.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_nidalee.png",
+   "icon": "data/icons/1/champions/legacy_nidalee.png"
+  },
+  {
+   "apiName": "Legacy_tristana",
+   "name": "Tristana",
+   "cost": 1,
+   "traits": [
+    "Yordle",
+    "Gunslinger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 50.0,
+    "range": 4.0
+   },
+   "ability": {
+    "name": "Explosive Charge",
+    "desc": "Tristana places a bomb on her current target which will detonate after she Basic Attacks them 3 times or 4 seconds pass without Tristana attacking them.\n\nWhen the bomb detonates, it deals ? magic damage to all nearby enemies, plus ? for each Basic Attack, up to a maximum of ?.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tristana/hud/icons2d/tristana_e.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_tristana.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_tristana.png",
+   "icon": "data/icons/1/champions/legacy_tristana.png"
+  },
+  {
+   "apiName": "Legacy_vayne",
+   "name": "Vayne",
+   "cost": 1,
+   "traits": [
+    "Noble",
+    "Ranger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 0.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Silver Bolts",
+    "desc": "Passive: Whenever Vayne Basic Attacks the same target 3 times, she deals ? of her target's Maximum Health as true damage.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/vayne/hud/icons2d/vayne_silveredbolts.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_vayne.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_vayne.png",
+   "icon": "data/icons/1/champions/legacy_vayne.png"
+  },
+  {
+   "apiName": "Legacy_warwick",
+   "name": "Warwick",
+   "cost": 1,
+   "traits": [
+    "Wild",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 650.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Infinite Duress",
+    "desc": "Warwick pounces on the weakest enemy, stunning them for 1.5 seconds and striking them 3 times, dealing ? magic damage. Each strike triggers on-hit effects and heals Warwick for 100% of the damage dealt.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/warwick/hud/icons2d/warwickr.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_warwick.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_warwick.png",
+   "icon": "data/icons/1/champions/legacy_warwick.png"
+  },
+  {
+   "apiName": "Legacy_ahri",
+   "name": "Ahri",
+   "cost": 2,
+   "traits": [
+    "Wild",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 450.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Orb of Deception",
+    "desc": "Ahri fires an orb in a line, dealing 100/200/300 magic damage to all enemies it passes through.\n\nIt then returns to her, dealing 100/200/300 true damage to all enemies it passes through.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/ahri/hud/icons2d/ahri_orbofdeception.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_ahri.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_ahri.png",
+   "icon": "data/icons/1/champions/legacy_ahri.png"
+  },
+  {
+   "apiName": "Legacy_blitzcrank",
+   "name": "Blitzcrank",
+   "cost": 2,
+   "traits": [
+    "Robot",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 35.0,
+    "attackSpeed": 0.5,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Rocket Grab",
+    "desc": "Blitzcrank pulls the furthest enemy to him, dealing 250/550/850 magic damage and stunning them for 2.5 seconds.\n\nHis next attack after pulling knocks up for 1 second.\n\nAllies within range will prioritize attacking Blitzcrank's target.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/blitzcrank/hud/icons2d/blitzcrank_rocketgrab.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_blitzcrank.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_blitzcrank.png",
+   "icon": "data/icons/1/champions/legacy_blitzcrank.png"
+  },
+  {
+   "apiName": "Legacy_braum",
+   "name": "Braum",
+   "cost": 2,
+   "traits": [
+    "Glacial",
+    "Guardian"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 75.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Unbreakable",
+    "desc": "Braum puts up his shield for 4 seconds, absorbing and stopping all incoming missiles and reducing his damage taken from that direction by 70/80/90%.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/braum/hud/icons2d/braum_e.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_braum.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_braum.png",
+   "icon": "data/icons/1/champions/legacy_braum.png"
+  },
+  {
+   "apiName": "Legacy_jayce",
+   "name": "Jayce",
+   "cost": 2,
+   "traits": [
+    "Hextech",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 35.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 600.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Transform Mercury Cannon",
+    "desc": "Jayce knocks a nearby enemy away, dealing 200/350/500 magic damage and stunning them for 2.5/4.25/6 seconds. He then transforms into cannon form and gains max attack speed for his next 3/5/7 Basic Attacks.\n\nWhile in cannon form, Jayce's Attack Range is increased by 3 hexes.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_jayce/hud/icons2d/tft_jayce_spell.tft_hextech.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_jayce.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_jayce.png",
+   "icon": "data/icons/1/champions/legacy_jayce.png"
+  },
+  {
+   "apiName": "Legacy_lissandra",
+   "name": "Lissandra",
+   "cost": 2,
+   "traits": [
+    "Glacial",
+    "Elementalist"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 95.0,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Frozen Tomb",
+    "desc": "Lissandra encases an enemy in ice, stunning them for 1.5 seconds and dealing 175/325/475 magic damage to all enemies in the surrounding area.\n\nIf she is below ? health, Lissandra instead encases herself, becoming untargetable for 2 seconds and dealing 175/325/475 magic damage to all enemies in the surrounding area.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/lissandra/hud/icons2d/lissandra_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lissandra.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lissandra.png",
+   "icon": "data/icons/1/champions/legacy_lissandra.png"
+  },
+  {
+   "apiName": "Legacy_lucian",
+   "name": "Lucian",
+   "cost": 2,
+   "traits": [
+    "Noble",
+    "Gunslinger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 600.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 35.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Relentless Pursuit",
+    "desc": "Lucian dashes away from his current target, then Basic Attacks them and fires a second shot which deals ? magic damage.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/lucian/hud/icons2d/lucian_e.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lucian.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lucian.png",
+   "icon": "data/icons/1/champions/legacy_lucian.png"
+  },
+  {
+   "apiName": "Legacy_lulu",
+   "name": "Lulu",
+   "cost": 2,
+   "traits": [
+    "Yordle",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 500.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Wild Growth",
+    "desc": "Lulu makes 1/2/3 allies giant, granting them 300/400/500 bonus health and knocking up adjacent enemies near them for 1.25 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/lulu/hud/icons2d/lulu_giantgrowth.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lulu.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_lulu.png",
+   "icon": "data/icons/1/champions/legacy_lulu.png"
+  },
+  {
+   "apiName": "Legacy_pyke",
+   "name": "Pyke",
+   "cost": 2,
+   "traits": [
+    "Pirate",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 600.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Phantom Undertow",
+    "desc": "Pyke leaves an afterimage at his location, then dashes behind the farthest enemy. After 1 second, his afterimage returns to Pyke, dealing 150/200/250 magic damage to all enemies it passes through and stunning them for 1.5/2/2.5 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/pyke/hud/icons2d/pykee.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_pyke.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_pyke.png",
+   "icon": "data/icons/1/champions/legacy_pyke.png"
+  },
+  {
+   "apiName": "Legacy_rek_sai",
+   "name": "Rek'Sai",
+   "cost": 2,
+   "traits": [
+    "Void",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 650.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Burrow",
+    "desc": "Rek'Sai burrows, becoming untargetable for 1 second and healing for ? health.\n\nShe emerges at her target, dealing ? magic damage and knocking them up for 1.75 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/reksai/hud/icons2d/reksai_w1.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_reksai.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_reksai.png",
+   "icon": "data/icons/1/champions/legacy_rek_sai.png"
+  },
+  {
+   "apiName": "Legacy_shen",
+   "name": "Shen",
+   "cost": 2,
+   "traits": [
+    "Ninja",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 700.0,
+    "initialMana": 100.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Spirit's Refuge",
+    "desc": "Shen creates a zone around himself for 3/4/5 seconds, granting all nearby allies 100% chance to dodge incoming basic attacks.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/shen/hud/icons2d/shen_w.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_shen.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_shen.png",
+   "icon": "data/icons/1/champions/legacy_shen.png"
+  },
+  {
+   "apiName": "Legacy_twisted_fate",
+   "name": "Twisted Fate",
+   "cost": 2,
+   "traits": [
+    "Pirate",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 50.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Pick a Card",
+    "desc": "Twisted Fate randomly picks a card, then throws it at his current target, dealing ? magic damage and creating a special effect based on the color of the card.\n\nBlue: Restores 30/50/70 mana to all allies adjacent to Twisted Fate.\nRed: Deals ? to all enemies adjacent to the target.\nGold: Stuns the target for 2/3/4 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_twistedfate/hud/icons2d/tft_twistedfate_spell.tft.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_twistedfate.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_twistedfate.png",
+   "icon": "data/icons/1/champions/legacy_twisted_fate.png"
+  },
+  {
+   "apiName": "Legacy_varus",
+   "name": "Varus",
+   "cost": 2,
+   "traits": [
+    "Demon",
+    "Ranger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 4.0
+   },
+   "ability": {
+    "name": "Piercing Arrow",
+    "desc": "Varus channels for 1.5 seconds, then fires a piercing arrow, dealing 300/550/800 magic damage to all enemies in its path.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/varus/hud/icons2d/varusq.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_varus.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_varus.png",
+   "icon": "data/icons/1/champions/legacy_varus.png"
+  },
+  {
+   "apiName": "Legacy_zed",
+   "name": "Zed",
+   "cost": 2,
+   "traits": [
+    "Ninja",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Razor Shuriken",
+    "desc": "Zed throws a shuriken in a line, dealing 200/350/500 magic damage to all enemies in its path.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/zed/hud/icons2d/shadowninja_q.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_zed.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_zed.png",
+   "icon": "data/icons/1/champions/legacy_zed.png"
+  },
+  {
+   "apiName": "Legacy_aatrox",
+   "name": "Aatrox",
+   "cost": 3,
+   "traits": [
+    "Demon",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 35.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 700.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "The Darkin Blade",
+    "desc": "Aatrox cleaves the area in front of him, dealing 300/600/900 magic damage to all enemies within.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/aatrox/hud/icons2d/aatrox_q3.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_aatrox.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_aatrox.png",
+   "icon": "data/icons/1/champions/legacy_aatrox.png"
+  },
+  {
+   "apiName": "Legacy_ashe",
+   "name": "Ashe",
+   "cost": 3,
+   "traits": [
+    "Glacial",
+    "Ranger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 4.0
+   },
+   "ability": {
+    "name": "Enchanted Crystal Arrow",
+    "desc": "Ashe fires an arrow at the farthest enemy. It stops on the first target hit, dealing 200/400/600 magic damage and stunning them for 1/1.5/2 seconds per Hex traveled.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/ashe/hud/icons2d/ashe_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_ashe.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_ashe.png",
+   "icon": "data/icons/1/champions/legacy_ashe.png"
+  },
+  {
+   "apiName": "Legacy_evelynn",
+   "name": "Evelynn",
+   "cost": 3,
+   "traits": [
+    "Demon",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 70.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Last Caress",
+    "desc": "Evelynn deals 200/300/400 magic damage to up to 3 nearby enemies, then teleports away.\n\nThis damage is increased to ? against targets below ? health.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/evelynn/hud/icons2d/evelynn_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_evelyn.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_evelyn.png",
+   "icon": "data/icons/1/champions/legacy_evelynn.png"
+  },
+  {
+   "apiName": "Legacy_gangplank",
+   "name": "Gangplank",
+   "cost": 3,
+   "traits": [
+    "Pirate",
+    "Gunslinger",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 700.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Powder Kegs",
+    "desc": "Passive: Gangplank periodically places barrels near enemies.\n\nActive: Gangplank shoots his barrels, causing them all to explode, dealing 150/250/350 magic damage to nearby enemies and applying on-hit effects.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/gangplank/hud/icons2d/gangplank_e.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_gangplank.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_gangplank.png",
+   "icon": "data/icons/1/champions/legacy_gangplank.png"
+  },
+  {
+   "apiName": "Legacy_katarina",
+   "name": "Katarina",
+   "cost": 3,
+   "traits": [
+    "Imperial",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 450.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 85.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Death Lotus",
+    "desc": "Katarina channels for 2.5 seconds, throwing knives at 4/6/8 nearby enemies, dealing ? magic damage over the duration and reducing healing by 80% to her targets for 3 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/katarina/hud/icons2d/katarina_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_katarina.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_katarina.png",
+   "icon": "data/icons/1/champions/legacy_katarina.png"
+  },
+  {
+   "apiName": "Legacy_kennen",
+   "name": "Kennen",
+   "cost": 3,
+   "traits": [
+    "Ninja",
+    "Yordle",
+    "Elementalist"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 550.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Slicing Maelstrom",
+    "desc": "Kennen summons a storm around himself for 3 seconds, calling down lightning bolts on all enemies in the area every 0.5 second and dealing 225/450/675 magic damage over the duration. Each enemy struck by 3 lightning bolts is stunned for 1.5 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/kennen/hud/icons2d/kennen_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kennen.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kennen.png",
+   "icon": "data/icons/1/champions/legacy_kennen.png"
+  },
+  {
+   "apiName": "Legacy_morgana",
+   "name": "Morgana",
+   "cost": 3,
+   "traits": [
+    "Demon",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 650.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Soul Shackles",
+    "desc": "Morgana fires chains to all nearby enemies, dealing 175/300/425 magic damage.\n\nAfter 3 seconds, all chained enemies still within range of Morgana are stunned for 2/4/6 seconds and take 175/300/425 magic damage again.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/morgana/hud/icons2d/fallenangel_purgatory.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_morgana.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_morgana.png",
+   "icon": "data/icons/1/champions/legacy_morgana.png"
+  },
+  {
+   "apiName": "Legacy_poppy",
+   "name": "Poppy",
+   "cost": 3,
+   "traits": [
+    "Yordle",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 0.5,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 700.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Keeper's Verdict",
+    "desc": "Poppy creates a shockwave in a straight line that can hit up to 1/2/3 enemies, dealing ? magic damage, knocking up and stunning them for 2/3/4 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/poppy/hud/icons2d/poppy_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_poppy.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_poppy.png",
+   "icon": "data/icons/1/champions/legacy_poppy.png"
+  },
+  {
+   "apiName": "Legacy_rengar",
+   "name": "Rengar",
+   "cost": 3,
+   "traits": [
+    "Wild",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 70.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Savagery",
+    "desc": "Rengar leaps to and stabs the weakest enemy, dealing ? physical damage and applying on-hit effects to his target.\n\nAfter this leap, Rengar gains ? Attack Speed and ? Critical Strike Chance for the next 6 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/rengar/hud/icons2d/rengarq.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_rengar.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_rengar.png",
+   "icon": "data/icons/1/champions/legacy_rengar.png"
+  },
+  {
+   "apiName": "Legacy_shyvana",
+   "name": "Shyvana",
+   "cost": 3,
+   "traits": [
+    "Dragon",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 85.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Dragon's Descent",
+    "desc": "Shyvana dashes away from her current target and transforms into dragon form.\n\nWhile in dragon form, Shyvana's Basic Attack becomes ranged, she gains 100/150/200 Attack Damage, and her Basic Attacks burn her enemies for 3 seconds, dealing ? magic damage.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/shyvana/hud/icons2d/shyvanadragonsdescent.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_shyvana.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_shyvana.png",
+   "icon": "data/icons/1/champions/legacy_shyvana.png"
+  },
+  {
+   "apiName": "Legacy_veigar",
+   "name": "Veigar",
+   "cost": 3,
+   "traits": [
+    "Yordle",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 500.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Primordial Burst",
+    "desc": "Veigar blasts an enemy with magical energy, dealing 350/650/950 magic damage. If Veigar is a higher star level than his target, this damage is increased to 19999.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/veigar/hud/icons2d/veigarprimordialburst.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_veigar.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_veigar.png",
+   "icon": "data/icons/1/champions/legacy_veigar.png"
+  },
+  {
+   "apiName": "Legacy_vi",
+   "name": "Vi",
+   "cost": 3,
+   "traits": [
+    "Hextech",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 700.0,
+    "initialMana": 75.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Assault and Battery",
+    "desc": "Vi charges at the farthest enemy, knocking aside and dealing 300/500/700 magic damage to all enemies along the way. When she reaches her target, she deals 300/500/700 magic damage and knocks them up for 2/2.5/3 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_vi/hud/icons2d/tft_vir.tft_hextech.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_vi.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_vi.png",
+   "icon": "data/icons/1/champions/legacy_vi.png"
+  },
+  {
+   "apiName": "Legacy_volibear",
+   "name": "Volibear",
+   "cost": 3,
+   "traits": [
+    "Glacial",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 70.0,
+    "hp": 750.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 75.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Thunder Claws",
+    "desc": "Volibear empowers his attacks for the next 20 seconds, causing them to chain to up to 3 nearby enemies. These chains deal 80% physical damage and apply on-hit effects.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/volibear/hud/icons2d/volibearr.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_volibear.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_volibear.png",
+   "icon": "data/icons/1/champions/legacy_volibear.png"
+  },
+  {
+   "apiName": "Legacy_akali",
+   "name": "Akali",
+   "cost": 4,
+   "traits": [
+    "Ninja",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.8,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 80.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 25.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Five Point Strike",
+    "desc": "Akali throws kunai at her target, dealing 150 magic damage.\nThere is a 25% chance that this spell will critically strike for 225 magic damage instead.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/akali/hud/icons2d/akali_q.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_akali.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_akali.png",
+   "icon": "data/icons/1/champions/legacy_akali.png"
+  },
+  {
+   "apiName": "Legacy_aurelion_sol",
+   "name": "Aurelion Sol",
+   "cost": 4,
+   "traits": [
+    "Dragon",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Voice of Light",
+    "desc": "Aurelion Sol breathes fire in a line, dealing 250/500/750 magic damage to all enemies in the area.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/aurelionsol/hud/icons2d/aurelionsol_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_aurelionsol.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_aurelionsol.png",
+   "icon": "data/icons/1/champions/legacy_aurelion_sol.png"
+  },
+  {
+   "apiName": "Legacy_brand",
+   "name": "Brand",
+   "cost": 4,
+   "traits": [
+    "Demon",
+    "Elementalist"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 700.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Pyroclasm",
+    "desc": "Brand launches a bouncing fireball at an enemy. This fireball will bounce to nearby enemies up to 4/6/20 times, dealing 250/450/650 magic damage each time it hits.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/brand/hud/icons2d/brandr.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_brand.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_brand.png",
+   "icon": "data/icons/1/champions/legacy_brand.png"
+  },
+  {
+   "apiName": "Legacy_cho_gath",
+   "name": "Cho'Gath",
+   "cost": 4,
+   "traits": [
+    "Void",
+    "Brawler"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.6,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 70.0,
+    "hp": 1000.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Rupture",
+    "desc": "Cho'Gath ruptures a large area, dealing 200/400/600 magic damage and knocking up all enemies within for 1.5/1.75/2 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_chogath.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_chogath.png",
+   "icon": "data/icons/1/champions/legacy_cho_gath.png"
+  },
+  {
+   "apiName": "Legacy_draven",
+   "name": "Draven",
+   "cost": 4,
+   "traits": [
+    "Imperial",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.75,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 650.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 50.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Spinning Axes",
+    "desc": "Draven starts spinning an axe, granting him 150% bonus physical damage on-hit on his next attack.\n\nIt will return to his location after striking the target and if Draven catches it, it will refresh the buff.\n\nDraven can spin up to two axes at a time.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/draven/hud/icons2d/draven_spinningaxe.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_draven.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_draven.png",
+   "icon": "data/icons/1/champions/legacy_draven.png"
+  },
+  {
+   "apiName": "Legacy_gnar",
+   "name": "Gnar",
+   "cost": 4,
+   "traits": [
+    "Wild",
+    "Yordle",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 30.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 50.0,
+    "hp": 700.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "GNAR!",
+    "desc": "Gnar leaps towards an enemy and transforms into Mega Gnar, throwing nearby enemies, dealing 200/300/400 magic damage and stunning them for 2 seconds.\n\nWhile in Mega Gnar form, Gnar gains 250/450/650 Health and 50/100/150 Attack Damage.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/gnar/hud/icons2d/gnartransform.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_gnar.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_gnar.png",
+   "icon": "data/icons/1/champions/legacy_gnar.png"
+  },
+  {
+   "apiName": "Legacy_jinx",
+   "name": "Jinx",
+   "cost": 4,
+   "traits": [
+    "Hextech",
+    "Gunslinger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 75.0,
+    "hp": 550.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 0.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Get Excited!",
+    "desc": "Passive: Jinx gets excited as she helps take down enemy units.\n\nAfter her first takedown, Jinx gains ? bonus Attack Speed.\n\nAfter her second takedown, Jinx swaps to her rocket launcher, causing her Basic Attacks to deal ? bonus magic damage to all enemies in a small area around her target.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_jinx/hud/icons2d/tft_jinx_spell.tft_hextech.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_jinx.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_jinx.png",
+   "icon": "data/icons/1/champions/legacy_jinx.png"
+  },
+  {
+   "apiName": "Legacy_kindred",
+   "name": "Kindred",
+   "cost": 4,
+   "traits": [
+    "Phantom",
+    "Ranger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.7,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 60.0,
+    "hp": 600.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Lamb's Respite",
+    "desc": "Kindred creates a zone around themselves for 3/4/5 seconds that prevents allies within from dropping below 300/600/900 health or dying.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/kindred/hud/icons2d/kindred_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kindred.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kindred.png",
+   "icon": "data/icons/1/champions/legacy_kindred.png"
+  },
+  {
+   "apiName": "Legacy_leona",
+   "name": "Leona",
+   "cost": 4,
+   "traits": [
+    "Noble",
+    "Guardian"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 100.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 45.0,
+    "hp": 800.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Solar Flare",
+    "desc": "Leona calls down a solar ray in an area, dealing 175/250/325 magic damage to all enemies within and stunning the enemy in the center for 5/7/9 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/leona/hud/icons2d/leonasolarflare.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_leona.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_leona.png",
+   "icon": "data/icons/1/champions/legacy_leona.png"
+  },
+  {
+   "apiName": "Legacy_sejuani",
+   "name": "Sejuani",
+   "cost": 4,
+   "traits": [
+    "Glacial",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 0.55,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 45.0,
+    "hp": 800.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Glacial Prison",
+    "desc": "After a 2 second delay, Sejuani creates a glacial prison on an enemy, dealing 100/175/250 magic damage to all nearby enemeis and stunning them for 2/3.5/5 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/sejuani/hud/icons2d/sejuani_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_sejuani.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_sejuani.png",
+   "icon": "data/icons/1/champions/legacy_sejuani.png"
+  },
+  {
+   "apiName": "Legacy_anivia",
+   "name": "Anivia",
+   "cost": 5,
+   "traits": [
+    "Glacial",
+    "Elementalist"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.8,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 40.0,
+    "hp": 750.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Glacial Storm",
+    "desc": "Anivia creates a large hailstorm that lasts for 6 seconds, dealing ? magic damage over the duration and slowing the attack speed of all enemies inside of it by 50/70/90%.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/anivia/hud/icons2d/anivia_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_anivia.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_anivia.png",
+   "icon": "data/icons/1/champions/legacy_anivia.png"
+  },
+  {
+   "apiName": "Legacy_kai_sa",
+   "name": "Kai'Sa",
+   "cost": 5,
+   "traits": [
+    "Void",
+    "Ranger",
+    "Assassin"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 1.25,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 55.0,
+    "hp": 700.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Killer Instinct",
+    "desc": "Kai'Sa dashes to the furthest enemy unit, gaining +50/75/100% Attack Speed and a shield that blocks ? damage for 3 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_kaisa/hud/icons2d/tft_kaisa_r.tft_set1_kaisa.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kaisa.tft_set1_kaisa.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kaisa.tft_set1_kaisa.png",
+   "icon": "data/icons/1/champions/legacy_kai_sa.png"
+  },
+  {
+   "apiName": "Legacy_karthus",
+   "name": "Karthus",
+   "cost": 5,
+   "traits": [
+    "Phantom",
+    "Sorcerer"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 850.0,
+    "initialMana": 40.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Requiem",
+    "desc": "Karthus channels for 2.25 seconds, then deals 350/600/850 magic damage to 5/7/9 random enemies.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/karthus/hud/icons2d/karthus_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_karthus.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_karthus.png",
+   "icon": "data/icons/1/champions/legacy_karthus.png"
+  },
+  {
+   "apiName": "Legacy_kayle",
+   "name": "Kayle",
+   "cost": 5,
+   "traits": [
+    "Noble",
+    "Knight"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 40.0,
+    "attackSpeed": 1.0,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 70.0,
+    "hp": 750.0,
+    "initialMana": 50.0,
+    "magicResist": 20.0,
+    "mana": 125.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Divine Judgement",
+    "desc": "Kayle shields her 1/2/3 weakest allies, making them immune to all damage for 2/2.5/3 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/kayle/hud/icons2d/kayle_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kayle.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_kayle.png",
+   "icon": "data/icons/1/champions/legacy_kayle.png"
+  },
+  {
+   "apiName": "Legacy_miss_fortune",
+   "name": "Miss Fortune",
+   "cost": 5,
+   "traits": [
+    "Pirate",
+    "Gunslinger"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 20.0,
+    "attackSpeed": 0.95,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 75.0,
+    "hp": 750.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 150.0,
+    "range": 3.0
+   },
+   "ability": {
+    "name": "Bullet Time",
+    "desc": "Miss Fortune channels and fires waves of bullets in a cone for 3 seconds, dealing ? magic damage to all enemies within over the duration.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/missfortune/hud/icons2d/missfortune_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_missfortune.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_missfortune.png",
+   "icon": "data/icons/1/champions/legacy_miss_fortune.png"
+  },
+  {
+   "apiName": "Legacy_pantheon",
+   "name": "Pantheon",
+   "cost": 5,
+   "traits": [
+    "Dragon",
+    "Guardian"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 70.0,
+    "attackSpeed": 0.75,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 75.0,
+    "hp": 850.0,
+    "initialMana": 150.0,
+    "magicResist": 20.0,
+    "mana": 200.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Grand Starfall",
+    "desc": "Pantheon leaps in the air, crashing down towards the farthest enemy, stunning them for 2 seconds.\n\nEnemies in Pantheon's path take ? of their Maximum Health as magic damage. They then burn for an additional 20% of their Maximum Health as true damage over 10 seconds, reducing healing by 80%.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/tft_pantheon/hud/icons2d/tft_pantheon_spell.tft_pantheon.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_pantheon.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_pantheon.png",
+   "icon": "data/icons/1/champions/legacy_pantheon.png"
+  },
+  {
+   "apiName": "Legacy_swain",
+   "name": "Swain",
+   "cost": 5,
+   "traits": [
+    "Imperial",
+    "Demon",
+    "Shapeshifter"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 25.0,
+    "attackSpeed": 0.65,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 65.0,
+    "hp": 850.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 100,
+    "range": 2.0
+   },
+   "ability": {
+    "name": "Demonflare",
+    "desc": "Swain transforms into demon form for 6 seconds.\n\nWhile in demon form, Swain drains health from nearby enemies, dealing ? magic damage and healing himself for ? over the duration for each enemy in range. At the end of the transformation, Swain sends out a Soul Flare, dealing 300/600/900 magic damage to all nearby enemies.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/swain/hud/icons2d/swain_r.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_swain.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_swain.png",
+   "icon": "data/icons/1/champions/legacy_swain.png"
+  },
+  {
+   "apiName": "Legacy_yasuo",
+   "name": "Yasuo",
+   "cost": 5,
+   "traits": [
+    "Exile",
+    "Blademaster"
+   ],
+   "role": null,
+   "stats": {
+    "armor": 35.0,
+    "attackSpeed": 1.0,
+    "critChance": 0.25,
+    "critMultiplier": 1.5,
+    "damage": 75.0,
+    "hp": 750.0,
+    "initialMana": 0,
+    "magicResist": 20.0,
+    "mana": 25.0,
+    "range": 1.0
+   },
+   "ability": {
+    "name": "Steel Tempest",
+    "desc": "Yasuo stabs his sword into the two spaces in front of him, dealing 150/350/550 magic damage and applying on-hit effects to enemies within. Every third cast, Yasuo instead throws a tornado in a line that travels 6 hexes and additionally knocks enemies up for 1.5 seconds.",
+    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png"
+   },
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_yasuo.png",
+   "splashSource": "https://raw.communitydragon.org/9.21/game/assets/ux/tft/championsplashes/tft_yasuo.png",
+   "icon": "data/icons/1/champions/legacy_yasuo.png"
+  }
+ ],
+ "traits": [
+  {
+   "apiName": "Legacy_assassin",
+   "name": "Assassin",
+   "desc": "Innate: At the start of combat, Assassins leap to the farthest enemy.\n\nAssassins gain bonus Critical Strike Damage and Chance.\n\n(3) +75% Critical Strike Damage & +5% Critical Strike Chance\n(6) +150% Critical Strike Damage & +20% Critical Strike Chance\n(9) +225% Critical Strike Damage & +30% Critical Strike Chance",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": 8,
+     "style": null
+    },
+    {
+     "minUnits": 9,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Akali",
+    "Evelynn",
+    "Kai'Sa",
+    "Katarina",
+    "Kha'Zix",
+    "Pyke",
+    "Rengar",
+    "Zed"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_assassin.png",
+   "icon": "data/icons/1/traits/legacy_assassin.png"
+  },
+  {
+   "apiName": "Legacy_blademaster",
+   "name": "Blademaster",
+   "desc": "Blademaster Basic Attacks have a 45% chance to trigger additional attacks against their target.\n\nThese additional attacks deal damage like Basic Attacks and trigger on-hit effects.\n\n(3) One Additional Attack\n(6) Two Additional Attacks\n(9) Four Additional Attacks",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": 8,
+     "style": null
+    },
+    {
+     "minUnits": 9,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Aatrox",
+    "Camille",
+    "Draven",
+    "Fiora",
+    "Gangplank",
+    "Shen",
+    "Yasuo"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_blademaster.png",
+   "icon": "data/icons/1/traits/legacy_blademaster.png"
+  },
+  {
+   "apiName": "Legacy_brawler",
+   "name": "Brawler",
+   "desc": "Brawlers gain bonus Maximum Health.\n\n(2) 250 Bonus Health\n(4) 500 Bonus Health\n(6) 900 Bonus Health",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Blitzcrank",
+    "Cho'Gath",
+    "Rek'Sai",
+    "Vi",
+    "Volibear",
+    "Warwick"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_brawler.png",
+   "icon": "data/icons/1/traits/legacy_brawler.png"
+  },
+  {
+   "apiName": "Legacy_demon",
+   "name": "Demon",
+   "desc": "Basic Attacks from Demons have a 40% chance to reduce their target's Mana by 20 and restore Mana to the Demon.\n\n(2) 15 Mana restored\n(4) 30 Mana restored\n(6) 45 Mana restored",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Aatrox",
+    "Brand",
+    "Elise",
+    "Evelynn",
+    "Morgana",
+    "Swain",
+    "Varus"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_demon.png",
+   "icon": "data/icons/1/traits/legacy_demon.png"
+  },
+  {
+   "apiName": "Legacy_dragon",
+   "name": "Dragon",
+   "desc": "(2) Dragons gain 75% resistance to Magic Damage",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Aurelion Sol",
+    "Pantheon",
+    "Shyvana"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_dragon.png",
+   "icon": "data/icons/1/traits/legacy_dragon.png"
+  },
+  {
+   "apiName": "Legacy_elementalist",
+   "name": "Elementalist",
+   "desc": "Innate: Elementalists gain double mana from Basic Attacks.\n\n(3) At the start of combat, summon a Golem with 2200 Health to fight alongside your allies",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Anivia",
+    "Brand",
+    "Kennen",
+    "Lissandra"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_elementalist.png",
+   "icon": "data/icons/1/traits/legacy_elementalist.png"
+  },
+  {
+   "apiName": "Legacy_exile",
+   "name": "Exile",
+   "desc": "(1) If an Exile has no adjacent allies at the start of combat, they gain a shield equal to 100% of their maximum Health",
+   "breakpoints": [
+    {
+     "minUnits": 1,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Yasuo"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_exile.png",
+   "icon": "data/icons/1/traits/legacy_exile.png"
+  },
+  {
+   "apiName": "Legacy_glacial",
+   "name": "Glacial",
+   "desc": "Basic Attacks from Glacials have a chance to stun their target for 1.5 seconds.\n\n(2) 20% Chance to Stun\n(4) 33% Chance to Stun\n(6) 50% Chance to Stun",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Anivia",
+    "Ashe",
+    "Braum",
+    "Lissandra",
+    "Sejuani",
+    "Volibear"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_glacial.png",
+   "icon": "data/icons/1/traits/legacy_glacial.png"
+  },
+  {
+   "apiName": "Legacy_guardian",
+   "name": "Guardian",
+   "desc": "(2) At the start of combat, Guardians grant +40 Armor to adjacent allies (this bonus can stack any number of times)",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Braum",
+    "Leona",
+    "Pantheon"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_guardian.png",
+   "icon": "data/icons/1/traits/legacy_guardian.png"
+  },
+  {
+   "apiName": "Legacy_gunslinger",
+   "name": "Gunslinger",
+   "desc": "Gunslinger Basic Attacks have a 50% chance to fire additional bullets at other enemies within range.\n\nThese bullets deal damage like Basic Attacks and apply on-hit effects.\n\n(2) Attack 1 extra enemies\n(4) Attack 2 extra enemies\n(6) Attack 4 extra enemies",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Gangplank",
+    "Graves",
+    "Jinx",
+    "Lucian",
+    "Miss Fortune",
+    "Tristana"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_gunslinger.png",
+   "icon": "data/icons/1/traits/legacy_gunslinger.png"
+  },
+  {
+   "apiName": "Legacy_hextech",
+   "name": "Hextech",
+   "desc": "At the start of combat, an ally Hextech launches and detonates a pulse bomb, temporarily disabling nearby enemy items for 5 seconds.\n\n(2) 1 Hex Radius\n(4) 2 Hex Radius",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Camille",
+    "Jayce",
+    "Jinx",
+    "Vi"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_hextech.png",
+   "icon": "data/icons/1/traits/legacy_hextech.png"
+  },
+  {
+   "apiName": "Legacy_imperial",
+   "name": "Imperial",
+   "desc": "At the start of combat, select Imperials are empowered to deal double damage.\n\n(2) 1 Random Imperial\n(4) All Imperials",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Darius",
+    "Draven",
+    "Katarina",
+    "Swain"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_imperial.png",
+   "icon": "data/icons/1/traits/legacy_imperial.png"
+  },
+  {
+   "apiName": "Legacy_knight",
+   "name": "Knight",
+   "desc": "All allies block a flat amount of damage from all sources.\n\n(2) 15 Damage Blocked\n(4) 30 Damage Blocked\n(6) 60 Damage Blocked",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Darius",
+    "Garen",
+    "Kayle",
+    "Mordekaiser",
+    "Poppy",
+    "Sejuani"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_knight.png",
+   "icon": "data/icons/1/traits/legacy_knight.png"
+  },
+  {
+   "apiName": "Legacy_ninja",
+   "name": "Ninja",
+   "desc": "Ninjas gain bonus Attack Damage and Spell Power.\n\nThis trait is only active when you have exactly 1 or 4 unique Ninjas.\n\n(1) Ninja gains +50 Attack Damage & +50% Spell Power\n(4) All Ninjas gain +80 Attack Damage & +80% Spell Power",
+   "breakpoints": [
+    {
+     "minUnits": 1,
+     "maxUnits": 1,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": 4,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Akali",
+    "Kennen",
+    "Shen",
+    "Zed"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_ninja.png",
+   "icon": "data/icons/1/traits/legacy_ninja.png"
+  },
+  {
+   "apiName": "Legacy_noble",
+   "name": "Noble",
+   "desc": "At the start of combat, select allies gain +50 Armor, +50 Magic Resistance, and heal 30 Health on-hit.\n\n(3) 1 Random Ally\n(6) All Allies",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Fiora",
+    "Garen",
+    "Kayle",
+    "Leona",
+    "Lucian",
+    "Vayne"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_noble.png",
+   "icon": "data/icons/1/traits/legacy_noble.png"
+  },
+  {
+   "apiName": "Legacy_phantom",
+   "name": "Phantom",
+   "desc": "(2) At the start of combat, a random enemy's Health is set to 100",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Karthus",
+    "Kindred",
+    "Mordekaiser"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_phantom.png",
+   "icon": "data/icons/1/traits/legacy_phantom.png"
+  },
+  {
+   "apiName": "Legacy_pirate",
+   "name": "Pirate",
+   "desc": "(3) At the end of each combat against another player, a treasure chest spawns on your arena containing up to 4 gold",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Gangplank",
+    "Graves",
+    "Miss Fortune",
+    "Pyke",
+    "Twisted Fate"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_pirate.png",
+   "icon": "data/icons/1/traits/legacy_pirate.png"
+  },
+  {
+   "apiName": "Legacy_ranger",
+   "name": "Ranger",
+   "desc": "Every 3 seconds, Rangers have a chance to double their Attack Speed for 3 seconds.\n\n(2) 40% Chance to Double Attack Speed\n(4) 70% Chance to Double Attack Speed",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Ashe",
+    "Kai'Sa",
+    "Kindred",
+    "Varus",
+    "Vayne"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_ranger.png",
+   "icon": "data/icons/1/traits/legacy_ranger.png"
+  },
+  {
+   "apiName": "Legacy_robot",
+   "name": "Robot",
+   "desc": "(1) Robots start combat at full Mana",
+   "breakpoints": [
+    {
+     "minUnits": 1,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Blitzcrank"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_robot.png",
+   "icon": "data/icons/1/traits/legacy_robot.png"
+  },
+  {
+   "apiName": "Legacy_shapeshifter",
+   "name": "Shapeshifter",
+   "desc": "Shapeshifters gain bonus Maximum Health when they transform.\n\n(3) 60% Bonus Maximum Health\n(6) 100% Bonus Maximum Health",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Elise",
+    "Gnar",
+    "Jayce",
+    "Nidalee",
+    "Shyvana",
+    "Swain"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_shapeshifter.png",
+   "icon": "data/icons/1/traits/legacy_shapeshifter.png"
+  },
+  {
+   "apiName": "Legacy_sorcerer",
+   "name": "Sorcerer",
+   "desc": "Innate: Sorcerers gain double Mana from Basic Attacks.\n\nAll allies have increased Spell Power.\n\n(3) +40% Spell Power\n(6) +120% Spell Power\n(9) +200% Spell Power",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": 8,
+     "style": null
+    },
+    {
+     "minUnits": 9,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Ahri",
+    "Aurelion Sol",
+    "Karthus",
+    "Kassadin",
+    "Lulu",
+    "Morgana",
+    "Twisted Fate",
+    "Veigar"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_sorcerer.png",
+   "icon": "data/icons/1/traits/legacy_sorcerer.png"
+  },
+  {
+   "apiName": "Legacy_void",
+   "name": "Void",
+   "desc": "Basic Attacks and Spells from select Void champions deal true damage.\n\n(2) 1 Random Void champion\n(4) All Void champions",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Cho'Gath",
+    "Kai'Sa",
+    "Kassadin",
+    "Kha'Zix",
+    "Rek'Sai"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_void.png",
+   "icon": "data/icons/1/traits/legacy_void.png"
+  },
+  {
+   "apiName": "Legacy_wild",
+   "name": "Wild",
+   "desc": "Select allies' Basic Attacks are empowered to grant +10% Bonus Attack Speed (stacks up to 5 times).\n\n(2) Wild Allies Only\n(4) All Allies, and allies' basic attacks cannot be dodged.",
+   "breakpoints": [
+    {
+     "minUnits": 2,
+     "maxUnits": 3,
+     "style": null
+    },
+    {
+     "minUnits": 4,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Ahri",
+    "Gnar",
+    "Nidalee",
+    "Rengar",
+    "Warwick"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_wild.png",
+   "icon": "data/icons/1/traits/legacy_wild.png"
+  },
+  {
+   "apiName": "Legacy_yordle",
+   "name": "Yordle",
+   "desc": "Yordles gain a chance to dodge enemy Basic Attacks.\n\n(3) 30% Chance to Dodge\n(6) 60% Chance to Dodge\n(9) 90% Chance to Dodge",
+   "breakpoints": [
+    {
+     "minUnits": 3,
+     "maxUnits": 5,
+     "style": null
+    },
+    {
+     "minUnits": 6,
+     "maxUnits": 8,
+     "style": null
+    },
+    {
+     "minUnits": 9,
+     "maxUnits": null,
+     "style": null
+    }
+   ],
+   "champions": [
+    "Gnar",
+    "Kennen",
+    "Lulu",
+    "Poppy",
+    "Tristana",
+    "Veigar"
+   ],
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/ux/traiticons/trait_icon_yordle.png",
+   "icon": "data/icons/1/traits/legacy_yordle.png"
+  }
+ ],
+ "items": [
+  {
+   "apiName": "Legacy_b_f_sword_1",
+   "name": "B. F. Sword",
+   "desc": "+15 Attack Damage",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/icon_bfsword.tft.png",
+   "icon": "data/icons/1/items/legacy_b_f_sword_1.png"
+  },
+  {
+   "apiName": "Legacy_chain_vest_5",
+   "name": "Chain Vest",
+   "desc": "+20 Armor",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_chainvest.tft.png",
+   "icon": "data/icons/1/items/legacy_chain_vest_5.png"
+  },
+  {
+   "apiName": "Legacy_giant_s_belt_7",
+   "name": "Giant's Belt",
+   "desc": "+200 Health",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/icon_giantsbelt.tft.png",
+   "icon": "data/icons/1/items/legacy_giant_s_belt_7.png"
+  },
+  {
+   "apiName": "Legacy_needlessly_large_rod_3",
+   "name": "Needlessly Large Rod",
+   "desc": "+20% Spell Power",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/icon_needlesslylargerod.tft.png",
+   "icon": "data/icons/1/items/legacy_needlessly_large_rod_3.png"
+  },
+  {
+   "apiName": "Legacy_negatron_cloak_6",
+   "name": "Negatron Cloak",
+   "desc": "+20 Magic Resist",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_negatroncloak.tft.png",
+   "icon": "data/icons/1/items/legacy_negatron_cloak_6.png"
+  },
+  {
+   "apiName": "Legacy_recurve_bow_2",
+   "name": "Recurve Bow",
+   "desc": "+20% Attack Speed",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_recurvebow.tft.png",
+   "icon": "data/icons/1/items/legacy_recurve_bow_2.png"
+  },
+  {
+   "apiName": "Legacy_sparring_gloves_9",
+   "name": "Sparring Gloves",
+   "desc": "+10% Critical Strike Chance\n+10% Dodge Chance",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_sparringgloves.tft.png",
+   "icon": "data/icons/1/items/legacy_sparring_gloves_9.png"
+  },
+  {
+   "apiName": "Legacy_spatula_8",
+   "name": "Spatula",
+   "desc": "It must do something...",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_spatula.tft.png",
+   "icon": "data/icons/1/items/legacy_spatula_8.png"
+  },
+  {
+   "apiName": "Legacy_tear_of_the_goddess_4",
+   "name": "Tear of the Goddess",
+   "desc": "+20 Mana",
+   "category": "component",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/icon_tearofthegoddess.tft.png",
+   "icon": "data/icons/1/items/legacy_tear_of_the_goddess_4.png"
+  },
+  {
+   "apiName": "Legacy_blade_of_the_ruined_king_28",
+   "name": "Blade of the Ruined King",
+   "desc": "Extra +20\nWearer is also a Blademaster\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_bladeoftheruinedking.tft.png",
+   "icon": "data/icons/1/items/legacy_blade_of_the_ruined_king_28.png"
+  },
+  {
+   "apiName": "Legacy_bloodthirster_16",
+   "name": "Bloodthirster",
+   "desc": "Basic Attacks heal the wearer for 40% of the damage dealt.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_bloodthirster.tft.png",
+   "icon": "data/icons/1/items/legacy_bloodthirster_16.png"
+  },
+  {
+   "apiName": "Legacy_cursed_blade_26",
+   "name": "Cursed Blade",
+   "desc": "Basic Attacks have a 20% chance on-hit to decrease the target's star level by 1 for the rest of combat.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_cursedblade.tft.png",
+   "icon": "data/icons/1/items/legacy_cursed_blade_26.png"
+  },
+  {
+   "apiName": "Legacy_darkin_48",
+   "name": "Darkin",
+   "desc": "Extra +20\nWearer is also a Demon\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_darkin.tft.png",
+   "icon": "data/icons/1/items/legacy_darkin_48.png"
+  },
+  {
+   "apiName": "Legacy_deathblade_11",
+   "name": "Deathblade",
+   "desc": "Whenever the wearer kills or participates in killing an enemy, gain +15 Attack Damage for the remainder of combat.\n\nThis effect can stack any number of times. Starts with 1 stacks.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "B. F. Sword"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_deathblade.tft.png",
+   "icon": "data/icons/1/items/legacy_deathblade_11.png"
+  },
+  {
+   "apiName": "Legacy_dragon_s_claw_66",
+   "name": "Dragon's Claw",
+   "desc": "Wearer gains 75% resistance to magic damage.",
+   "category": "combined",
+   "composition": [
+    "Negatron Cloak",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_dragonsclaw.tft.png",
+   "icon": "data/icons/1/items/legacy_dragon_s_claw_66.png"
+  },
+  {
+   "apiName": "Legacy_force_of_nature_88",
+   "name": "Force of Nature",
+   "desc": "Wearer's team gains +1 maximum team size.",
+   "category": "combined",
+   "composition": [
+    "Spatula",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_forceofnature.tft.png",
+   "icon": "data/icons/1/items/legacy_force_of_nature_88.png"
+  },
+  {
+   "apiName": "Legacy_frozen_heart_45",
+   "name": "Frozen Heart",
+   "desc": "Reduces the Attack Speed of adjacent enemies by 35%.",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Chain Vest"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_frozenheart.tft.png",
+   "icon": "data/icons/1/items/legacy_frozen_heart_45.png"
+  },
+  {
+   "apiName": "Legacy_frozen_mallet_78",
+   "name": "Frozen Mallet",
+   "desc": "Extra +200\nWearer is also glacial\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Spatula",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_frozenmallet.tft.png",
+   "icon": "data/icons/1/items/legacy_frozen_mallet_78.png"
+  },
+  {
+   "apiName": "Legacy_giant_slayer_12",
+   "name": "Giant Slayer",
+   "desc": "The wearer's basic attacks deal an additional 5% of the target's Maximum Health as true damage.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Recurve Bow"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_giantslayer.png",
+   "icon": "data/icons/1/items/legacy_giant_slayer_12.png"
+  },
+  {
+   "apiName": "Legacy_guardian_angel_15",
+   "name": "Guardian Angel",
+   "desc": "When the wearer dies, they cleanse negative effects and revive with up to 500 Health after a 2 second delay.\n\nThis effect can trigger once per combat.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Chain Vest"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_guardianangel.tft.png",
+   "icon": "data/icons/1/items/legacy_guardian_angel_15.png"
+  },
+  {
+   "apiName": "Legacy_guinsoo_s_rageblade_23",
+   "name": "Guinsoo's Rageblade",
+   "desc": "Basic Attacks grant the wearer +5% bonus Attack Speed for the rest of combat.\n\nThis effect can stack any number of times.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Needlessly Large Rod"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_guinsoosrageblade.tft.png",
+   "icon": "data/icons/1/items/legacy_guinsoo_s_rageblade_23.png"
+  },
+  {
+   "apiName": "Legacy_hand_of_justice_49",
+   "name": "Hand Of Justice",
+   "desc": "At the beginning of each planning phase, the wearer gains one of the following:Basic attacks and spells deal +40% Damage Basic attacks heal 40 Health on-hit",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_handofjustice.tft.png",
+   "icon": "data/icons/1/items/legacy_hand_of_justice_49.png"
+  },
+  {
+   "apiName": "Legacy_hextech_gunblade_13",
+   "name": "Hextech Gunblade",
+   "desc": "Basic Attacks and spells heal the wearer for 25% of the damage dealt.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Needlessly Large Rod"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_hextechgunblade.tft.png",
+   "icon": "data/icons/1/items/legacy_hextech_gunblade_13.png"
+  },
+  {
+   "apiName": "Legacy_hush_46",
+   "name": "Hush",
+   "desc": "Basic Attacks have a 33% chance to silence the target on-hit, preventing the enemy from gaining mana for 4 seconds.",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_hush.tft.png",
+   "icon": "data/icons/1/items/legacy_hush_46.png"
+  },
+  {
+   "apiName": "Legacy_iceborn_gauntlet_59",
+   "name": "Iceborn Gauntlet",
+   "desc": "When the wearer dodges, they create a zone of ice. Enemies inside the zone have their Attack Speed reduced by 35%.",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_iceborngauntlet.tft.png",
+   "icon": "data/icons/1/items/legacy_iceborn_gauntlet_59.png"
+  },
+  {
+   "apiName": "Legacy_infinity_edge_19",
+   "name": "Infinity Edge",
+   "desc": "The wearer gains +125% Critical Strike Damage.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_infinityedge.tft.png",
+   "icon": "data/icons/1/items/legacy_infinity_edge_19.png"
+  },
+  {
+   "apiName": "Legacy_ionic_spark_36",
+   "name": "Ionic Spark",
+   "desc": "Whenever an enemy casts a spell, the wearer deals 125 true damage to the caster.",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_ionicspark.tft.png",
+   "icon": "data/icons/1/items/legacy_ionic_spark_36.png"
+  },
+  {
+   "apiName": "Legacy_jeweled_gauntlet_39",
+   "name": "Jeweled Gauntlet",
+   "desc": "The wearer's spells can critically strike.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_jeweled_gauntlet.tft.png",
+   "icon": "data/icons/1/items/legacy_jeweled_gauntlet_39.png"
+  },
+  {
+   "apiName": "Legacy_knight_s_vow_58",
+   "name": "Knight's Vow",
+   "desc": "Extra +20\nWearer is also a Knight\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_knightsvow.tft.png",
+   "icon": "data/icons/1/items/legacy_knight_s_vow_58.png"
+  },
+  {
+   "apiName": "Legacy_locket_of_the_iron_solari_35",
+   "name": "Locket of the Iron Solari",
+   "desc": "When combat begins, the wearer and all allies within 2 hexes in the same row gain a shield that blocks 300 damage for 8 seconds.",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Chain Vest"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_locketoftheironsolari.tft.png",
+   "icon": "data/icons/1/items/legacy_locket_of_the_iron_solari_35.png"
+  },
+  {
+   "apiName": "Legacy_luden_s_echo_34",
+   "name": "Luden's Echo",
+   "desc": "When the wearer deals damage with their spell, the first target hit and up to 3 nearby enemies are dealt an additional 180 magic damage.",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Tear of the Goddess"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_ludensecho.tft.png",
+   "icon": "data/icons/1/items/legacy_luden_s_echo_34.png"
+  },
+  {
+   "apiName": "Legacy_mittens_89",
+   "name": "Mittens",
+   "desc": "Wearer is also a Yordle\nExtra +10% Critical Strike Chance, +10% Dodge Chance\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Sparring Gloves",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_mittens.tft.png",
+   "icon": "data/icons/1/items/legacy_mittens_89.png"
+  },
+  {
+   "apiName": "Legacy_morellonomicon_37",
+   "name": "Morellonomicon",
+   "desc": "When the wearer deals damage with their spell, they burn the target, dealing 20% of the target's Maximum Health as true damage over 10 seconds and reducing healing by 80% for the duration of the burn. A champion can only have one burn effect at a time, preferring the strongest.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_morellonomicon.tft.png",
+   "icon": "data/icons/1/items/legacy_morellonomicon_37.png"
+  },
+  {
+   "apiName": "Legacy_phantom_dancer_25",
+   "name": "Phantom Dancer",
+   "desc": "Wearer dodges all critical strikes.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Chain Vest"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_phantomdancer.tft.png",
+   "icon": "data/icons/1/items/legacy_phantom_dancer_25.png"
+  },
+  {
+   "apiName": "Legacy_quicksilver_69",
+   "name": "Quicksilver",
+   "desc": "The wearer gains a shield that prevents the next crowd control effect from applying. This shield refreshes after 3 seconds.",
+   "category": "combined",
+   "composition": [
+    "Sparring Gloves",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_mercurial.tft.png",
+   "icon": "data/icons/1/items/legacy_quicksilver_69.png"
+  },
+  {
+   "apiName": "Legacy_rabadon_s_deathcap_33",
+   "name": "Rabadon's Deathcap",
+   "desc": "Wearer gains +50% Spell Power Amplification.\n\n(All sources of Spell Power are 50% more effective)",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Needlessly Large Rod"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_rabadonsdeathcap.tft.png",
+   "icon": "data/icons/1/items/legacy_rabadon_s_deathcap_33.png"
+  },
+  {
+   "apiName": "Legacy_rapid_firecannon_22",
+   "name": "Rapid Firecannon",
+   "desc": "Wearer gains +100% Attack Range.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Recurve Bow"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_rapidfirecannon.tft.png",
+   "icon": "data/icons/1/items/legacy_rapid_firecannon_22.png"
+  },
+  {
+   "apiName": "Legacy_red_buff_57",
+   "name": "Red Buff",
+   "desc": "Wearer's Basic Attacks burn the target on-hit, dealing 20% of the target's Maximum Health as true damage over 10 seconds and reducing healing by 80% for the duration of the burn. A champion can only have one burn effect at a time, preferring the strongest.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_redbuff.tft.png",
+   "icon": "data/icons/1/items/legacy_red_buff_57.png"
+  },
+  {
+   "apiName": "Legacy_redemption_47",
+   "name": "Redemption",
+   "desc": "When the wearer falls below 30% Health, nearby allies are healed for 1200 Health after a 2.5 second delay.\n\nThis effect can trigger once per combat.",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_redemption.tft.png",
+   "icon": "data/icons/1/items/legacy_redemption_47.png"
+  },
+  {
+   "apiName": "Legacy_repeating_crossbow_29",
+   "name": "Repeating Crossbow",
+   "desc": "When the wearer dies, Repeating Crossbow is re-equipped to a new ally. Each time Repeating Crossbow is re-equipped, it grants an additional +30% Attack Speed and +30% Critical Strike Chance for the remainder of combat.\n\nThis effect can stack any number of times.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_repeatingcrossbow.tft.png",
+   "icon": "data/icons/1/items/legacy_repeating_crossbow_29.png"
+  },
+  {
+   "apiName": "Legacy_seraph_s_embrace_44",
+   "name": "Seraph's Embrace",
+   "desc": "After casting their spell, the wearer restores 20 Mana.",
+   "category": "combined",
+   "composition": [
+    "Tear of the Goddess",
+    "Tear of the Goddess"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_seraphsembrace.tft.png",
+   "icon": "data/icons/1/items/legacy_seraph_s_embrace_44.png"
+  },
+  {
+   "apiName": "Legacy_spear_of_shojin_14",
+   "name": "Spear of Shojin",
+   "desc": "After casting their spell, the wearer's Basic Attacks restore 18% of their Maximum Mana.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Tear of the Goddess"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_spearofshojin.tft.png",
+   "icon": "data/icons/1/items/legacy_spear_of_shojin_14.png"
+  },
+  {
+   "apiName": "Legacy_statikk_shiv_24",
+   "name": "Statikk Shiv",
+   "desc": "Every third Basic Attack from the wearer deals 100 magical damage to 3 enemies.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Tear of the Goddess"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_statikkshiv.tft.png",
+   "icon": "data/icons/1/items/legacy_statikk_shiv_24.png"
+  },
+  {
+   "apiName": "Legacy_sword_breaker_56",
+   "name": "Sword Breaker",
+   "desc": "Wearer's Basic Attacks have a 33% chance to disarm the target for 3 seconds, preventing that enemy from Basic Attacking.",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Negatron Cloak"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_swordbreaker.tft.png",
+   "icon": "data/icons/1/items/legacy_sword_breaker_56.png"
+  },
+  {
+   "apiName": "Legacy_thief_s_gloves_99",
+   "name": "Thief's Gloves",
+   "desc": "At the beginning of each planning phase, the wearer equips 2 temporary items. Temporary items increase in power based on your player level.\n\n[Consumes Three Item Slots]",
+   "category": "combined",
+   "composition": [
+    "Sparring Gloves",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_thiefsgloves.tft.png",
+   "icon": "data/icons/1/items/legacy_thief_s_gloves_99.png"
+  },
+  {
+   "apiName": "Legacy_thornmail_55",
+   "name": "Thornmail",
+   "desc": "When the wearer is hit by a Basic Attack, they reflect 100% of the mitigated damage as magic damage.",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Chain Vest"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_thornmail.tft.png",
+   "icon": "data/icons/1/items/legacy_thornmail_55.png"
+  },
+  {
+   "apiName": "Legacy_titanic_hydra_27",
+   "name": "Titanic Hydra",
+   "desc": "Basic Attacks deal an additional 3% of the wearer's Maximum Health as magic damage to the target and adjacent enemies behind them.",
+   "category": "combined",
+   "composition": [
+    "Recurve Bow",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_titanichydra.tft.png",
+   "icon": "data/icons/1/items/legacy_titanic_hydra_27.png"
+  },
+  {
+   "apiName": "Legacy_trap_claw_79",
+   "name": "Trap Claw",
+   "desc": "At the beginning of combat, the wearer gains a shield that blocks the first enemy spell that hits them. The enemy that breaks the shield is stunned for 4 seconds.",
+   "category": "combined",
+   "composition": [
+    "Giant's Belt",
+    "Sparring Gloves"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_backhand.tft.png",
+   "icon": "data/icons/1/items/legacy_trap_claw_79.png"
+  },
+  {
+   "apiName": "Legacy_warmog_s_armor_77",
+   "name": "Warmog's Armor",
+   "desc": "Wearer regenerates 6% of their missing Health per second.",
+   "category": "combined",
+   "composition": [
+    "Giant's Belt",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_warmogsarmor.tft.png",
+   "icon": "data/icons/1/items/legacy_warmog_s_armor_77.png"
+  },
+  {
+   "apiName": "Legacy_youmuu_s_ghostblade_18",
+   "name": "Youmuu's Ghostblade",
+   "desc": "Extra +15\nWearer is also an Assassin\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_youmuusghostblade.tft.png",
+   "icon": "data/icons/1/items/legacy_youmuu_s_ghostblade_18.png"
+  },
+  {
+   "apiName": "Legacy_yuumi_38",
+   "name": "Yuumi",
+   "desc": "Extra +20\nWearer is also a Sorcerer\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Spatula"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_yuumi.tft.png",
+   "icon": "data/icons/1/items/legacy_yuumi_38.png"
+  },
+  {
+   "apiName": "Legacy_zeke_s_herald_17",
+   "name": "Zeke's Herald",
+   "desc": "When combat begins, the wearer and all allies within 2 hexes in the same row gain +15% Attack Speed for the rest of combat.",
+   "category": "combined",
+   "composition": [
+    "B. F. Sword",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_zekesherald.tft.png",
+   "icon": "data/icons/1/items/legacy_zeke_s_herald_17.png"
+  },
+  {
+   "apiName": "Legacy_zephyr_67",
+   "name": "Zephyr",
+   "desc": "When combat begins, the wearer summons a whirlwind on the opposite side of the arena that removes the closest enemy from combat for 6 seconds.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Negatron Cloak",
+    "Giant's Belt"
+   ],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_zephyr.tft.png",
+   "icon": "data/icons/1/items/legacy_zephyr_67.png"
+  },
+  {
+   "apiName": "Legacy_neeko_s_help_200",
+   "name": "Neeko's Help",
+   "desc": "Place on a champion to create a one-star copy of them.\n\n[CONSUMABLE - This item disappears when used.]",
+   "category": "other",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_blessing_wildcard.tft.png",
+   "icon": "data/icons/1/items/legacy_neeko_s_help_200.png"
+  }
+ ],
+ "augments": [],
+ "source": {
+  "name": "CommunityDragon",
+  "patch": "9.21",
+  "url": "https://raw.communitydragon.org/9.21/cdragon/tft/en_us.json"
+ }
+}
