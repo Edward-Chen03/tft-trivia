@@ -98,8 +98,15 @@
   outline-offset: 2px;
 }
 
-.daily__tab-emoji {
-  font-size: 1.25rem;
+.daily__tab .game-icon {
+  margin: 0;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Unplayed puzzles are greyed out, like a locked champion. */
+.daily__tab--open:not(.is-active, :hover) .game-icon {
+  filter: grayscale(0.75) brightness(0.75);
 }
 
 .daily__tab--started {
@@ -121,7 +128,9 @@
 .daily__tab.is-active {
   color: var(--text);
   border-color: var(--gold);
-  box-shadow: 0 0 0 1px var(--gold);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 14px color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 /* ---------------------------------------------------------------- puzzle card */
@@ -129,7 +138,7 @@
 .puzzle,
 .summary {
   padding: 1.5rem;
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 16px;
 }
@@ -557,7 +566,7 @@
 
 .summary__rows li {
   display: grid;
-  grid-template-columns: 7.5rem auto 1fr;
+  grid-template-columns: 8.5rem auto 1fr;
   gap: 0.75rem;
   align-items: center;
   text-align: left;
@@ -637,7 +646,7 @@
   }
 
   .summary__rows li {
-    grid-template-columns: 6.5rem auto;
+    grid-template-columns: 8rem auto;
   }
 
   .summary__answer {

@@ -9,11 +9,11 @@ import {
   buildHighroll,
   JACKPOT_POINTS,
   judge,
+  namePools,
   PROMPTS_PER_DAY,
   rankFor,
   scoreAnswers,
   shareHighroll,
-  totalScore,
   type HighrollPrompt,
 } from '../src/highroll/prompts'
 import { createRng } from '../src/quiz/rng'
@@ -24,6 +24,11 @@ const index = JSON.parse(
 
 const DAYS = 365
 const year = Array.from({ length: DAYS }, (_, i) => buildHighroll(addDays(LAUNCH_DATE, i), index))
+
+const pools = namePools(index, {
+  date: '',
+  prompts: (['champion', 'trait', 'item', 'augment'] as const).map((kind) => ({ id: kind, kind, text: '', answers: [] })),
+})
 
 describe('daily prompts', () => {
   it('has 7 distinct prompts every day for a year', () => {
@@ -73,7 +78,7 @@ describe('daily prompts', () => {
   it('accepts every answer typed exactly', () => {
     for (const p of year.slice(0, 40).flatMap((d) => d.prompts)) {
       for (const a of p.answers) {
-        const v = judge(p, a.name, index)
+        const v = judge(p, a.name, pools)
         expect(v.ok && v.answer.name, `${p.text}: ${a.name}`).toBe(a.name)
       }
     }
@@ -105,11 +110,9 @@ describe('scoring helpers', () => {
 
   it('builds a share line with one square per prompt', () => {
     const day = year[0]
-    const results = day.prompts.map((p, i) =>
-      i === 0 ? { answer: p.answers.find((a) => a.jackpot)!.name, points: JACKPOT_POINTS } : { answer: null, points: 0 },
-    )
-    const text = shareHighroll(1, day, results)
-    expect(text.split('\n')[0]).toBe(`TFT Highroll #1 · ${totalScore(results)} pts · Silver`)
+    const answers = day.prompts.map((p, i) => (i === 0 ? p.answers.find((a) => a.jackpot)! : null))
+    const text = shareHighroll(1, answers)
+    expect(text.split('\n')[0]).toBe(`TFT Highroll #1 · ${JACKPOT_POINTS} pts · Silver`)
     expect([...text.split('\n')[1]]).toEqual(['⭐', '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
   })
 })
@@ -146,8 +149,8 @@ describe('answer matching', () => {
         createRng(2),
       ),
     }
-    expect(judge(prompt, 'ahri', index).ok).toBe(true)
-    expect(judge(prompt, 'Garen', index)).toEqual({ ok: false, reason: 'doesnt-fit', name: 'Garen' })
-    expect(judge(prompt, 'qwertyuiop', index)).toEqual({ ok: false, reason: 'unknown' })
+    expect(judge(prompt, 'ahri', pools).ok).toBe(true)
+    expect(judge(prompt, 'Garen', pools)).toEqual({ ok: false, reason: 'doesnt-fit', name: 'Garen' })
+    expect(judge(prompt, 'qwertyuiop', pools)).toEqual({ ok: false, reason: 'unknown' })
   })
 })

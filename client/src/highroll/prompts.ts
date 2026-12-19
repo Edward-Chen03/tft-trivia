@@ -105,6 +105,8 @@ const champCandidate = (c: HighrollIndex['champions'][number]): Candidate => ({
 
 // --------------------------------------------------------------------------- templates
 
+const withArticle = (name: string) => `${/^[AEIOU]/i.test(name) ? 'an' : 'a'} ${name}`
+
 /** "Name a champion who has been a Mage in any set" */
 const championWithTraitEver: Template = (index, rng) => {
   const holders = new Map<string, HighrollIndex['champions']>()
@@ -118,7 +120,7 @@ const championWithTraitEver: Template = (index, rng) => {
   const t = pick(rng, traits)
   return {
     kind: 'champion',
-    text: `Name a champion who has been a ${t.name} in any set`,
+    text: `Name a champion who has been ${withArticle(t.name)} in any set`,
     candidates: holders.get(t.name)!.map(champCandidate),
   }
 }
@@ -146,7 +148,7 @@ const championTraitInSet: Template = (index, rng) => {
   const [trait, champs] = pick(rng, traits)
   return {
     kind: 'champion',
-    text: `Name a ${trait} champion from ${setLabel(set)}`,
+    text: `Name ${withArticle(trait)} champion from ${setLabel(set)}`,
     candidates: champs.map(champCandidate),
   }
 }
@@ -225,12 +227,12 @@ const SLOTS: Template[][] = [
   [augmentInSet, traitInSet],
 ]
 
-/** Today's prompts, seeded by the date so everyone gets the same ones. */
-export function buildHighroll(date: string, index: HighrollIndex): HighrollDay {
+/** A day's prompts. Seeded by the date unless told otherwise (stored days use a random seed). */
+export function buildHighroll(date: string, index: HighrollIndex, seed = date): HighrollDay {
   const prompts: HighrollPrompt[] = []
   const seen = new Set<string>()
   SLOTS.forEach((templates, slot) => {
-    const rng = createRng(hashString(`${date}:highroll:${slot}`))
+    const rng = createRng(hashString(`${seed}:highroll:${slot}`))
     for (let attempt = 0; attempt < 60; attempt++) {
       const built = pick(rng, templates)(index, rng)
       if (!built || seen.has(built.text)) continue
@@ -255,21 +257,22 @@ export type Judgement =
   | { ok: true; answer: Answer }
   | { ok: false; reason: 'unknown' | 'doesnt-fit'; name?: string }
 
-const KIND_POOL: Record<EntityKind, (index: HighrollIndex) => string[]> = {
-  champion: (i) => i.champions.map((c) => c.name),
-  trait: (i) => i.traits.map((t) => t.name),
-  item: (i) => i.items.map((t) => t.name),
-  augment: (i) => i.augments.map((a) => a.name),
+/** Every name we recognise per kind, to tell "doesn't fit" from "never heard of it" */
+export type NamePools = Partial<Record<EntityKind, string[]>>
+
+export function namePools(index: HighrollIndex, day: HighrollDay): NamePools {
+  const all = { champion: index.champions, trait: index.traits, item: index.items, augment: index.augments }
+  return Object.fromEntries(day.prompts.map((p) => [p.kind, all[p.kind].map((e) => e.name)]))
 }
 
 /** Is the typed answer valid for this prompt? If not, is it at least a real name? */
-export function judge(prompt: HighrollPrompt, input: string, index: HighrollIndex): Judgement {
+export function judge(prompt: HighrollPrompt, input: string, pools: NamePools): Judgement {
   const name = resolve(
     input,
     prompt.answers.map((a) => a.name),
   )
   if (name) return { ok: true, answer: prompt.answers.find((a) => a.name === name)! }
-  const known = resolve(input, KIND_POOL[prompt.kind](index))
+  const known = resolve(input, pools[prompt.kind] ?? [])
   return known ? { ok: false, reason: 'doesnt-fit', name: known } : { ok: false, reason: 'unknown' }
 }
 
@@ -302,16 +305,9 @@ export function totalScore(results: PromptResult[]): number {
   return results.reduce((sum, r) => sum + r.points, 0)
 }
 
-export function shareHighroll(number: number, day: HighrollDay, results: PromptResult[]): string {
-  const score = totalScore(results)
-  const squares = day.prompts
-    .map((p, i) => {
-      const r = results[i]
-      const a = r?.answer ? p.answers.find((x) => x.name === r.answer) : null
-      if (!a) return '⬛'
-      return a.jackpot ? '⭐' : TIER_INFO[a.tier].emoji
-    })
-    .join('')
+export function shareHighroll(number: number, answers: (Answer | null)[]): string {
+  const score = answers.reduce((sum, a) => sum + (a?.points ?? 0), 0)
+  const squares = answers.map((a) => (!a ? '⬛' : a.jackpot ? '⭐' : TIER_INFO[a.tier].emoji)).join('')
   return `TFT Highroll #${number} · ${score} pts · ${rankFor(score).name}\n${squares}`
 }
 

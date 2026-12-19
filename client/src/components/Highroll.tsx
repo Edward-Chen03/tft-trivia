@@ -1,161 +1,110 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useGame } from '../backend/useGame'
 import { asset } from '../data/api'
-import { formatDateKey, puzzleNumber } from '../daily/date'
+import { formatDateKey } from '../daily/date'
 import { useCountdown, useToday } from '../daily/hooks'
-import { createStore, currentStreak, type Stats } from '../daily/storage'
-import { fetchHighrollIndex, type HighrollIndex } from '../highroll/data'
-import {
-  buildHighroll,
-  examples,
-  judge,
-  PROMPTS_PER_DAY,
-  RANKS,
-  rankFor,
-  SECONDS_PER_PROMPT,
-  shareHighroll,
-  TIER_INFO,
-  totalScore,
-  type Answer,
-  type HighrollDay,
-  type HighrollPrompt,
-  type PromptResult,
-  type Tier,
-} from '../highroll/prompts'
+import { statsFrom, type DayResult } from '../game/stats'
+import type { HighrollView, PromptOutcome } from '../highroll/engine'
+import { RANKS, rankFor, SECONDS_PER_PROMPT, shareHighroll, TIER_INFO, type Answer, type Tier } from '../highroll/prompts'
+import { GameIcon } from './GameIcon'
+import { PlayerNote } from './PlayerNote'
 import './Highroll.css'
 
-interface HighrollSave {
-  results: PromptResult[]
-  /** When the current prompt's timer started (ms), or null between prompts */
-  startedAt: number | null
-}
-
-const store = createStore<HighrollSave>('tft-highroll:v1')
-const EMPTY: HighrollSave = { results: [], startedAt: null }
-
 interface HighrollProps {
+  date: string
   onTftordle: () => void
   onPractice: () => void
+  onProfile: () => void
 }
 
-export function Highroll({ onTftordle, onPractice }: HighrollProps) {
-  const today = useToday()
-  const [index, setIndex] = useState<HighrollIndex | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [save, setSave] = useState<{ date: string; data: HighrollSave }>(() => ({ date: today, data: store.loadDay(today, EMPTY) }))
+const isFinished = (view: HighrollView) => view.done.length >= view.total
+
+export function Highroll({ date, onTftordle, onPractice, onProfile }: HighrollProps) {
+  const { view, receivedAt, error, busy, act, results } = useGame('highroll', date, isFinished)
   const [revealOpen, setRevealOpen] = useState(false)
-  const [stats, setStats] = useState<Stats>(() => store.loadStats())
+  const [startError, setStartError] = useState<string | null>(null)
 
-  useEffect(() => {
-    fetchHighrollIndex().then(setIndex, (e: unknown) => setError(e instanceof Error ? e.message : String(e)))
-  }, [])
+  if (error) return <p className="hr-status">{error}</p>
+  if (!view) return <p className="hr-status">Loading…</p>
 
-  // Midnight passed: switch to the new day's save (state derived during render).
-  if (save.date !== today) {
-    setSave({ date: today, data: store.loadDay(today, EMPTY) })
-    setRevealOpen(false)
+  const { done, current } = view
+  const finished = isFinished(view)
+  const score = done.reduce((sum, p) => sum + p.points, 0)
+
+  const start = async () => {
+    setRevealOpen(true) // so the last prompt's answers are shown before the results
+    setStartError(await act({ type: 'start' }))
   }
-
-  const day = useMemo(() => (index ? buildHighroll(today, index) : null), [index, today])
-
-  if (error) return <p className="hr-status">Couldn't load Highroll: {error}</p>
-  if (!index || !day || save.date !== today) return <p className="hr-status">Loading…</p>
-
-  const { results, startedAt } = save.data
-  const score = totalScore(results)
-  const number = puzzleNumber(today)
-
-  const update = (data: HighrollSave) => {
-    store.saveDay(today, data)
-    setSave({ date: today, data })
-  }
-
-  const start = () => update({ ...save.data, startedAt: Date.now() })
-
-  const finish = (result: PromptResult) => {
-    const next = { results: [...results, result], startedAt: null }
-    update(next)
-    setRevealOpen(true)
-    if (next.results.length === day.prompts.length) setStats(store.recordDay(today, totalScore(next.results)))
-  }
-
-  const advance = () => {
-    setRevealOpen(false)
-    if (results.length < day.prompts.length) start()
-  }
+  const advance = () => (finished ? setRevealOpen(false) : void start())
 
   let body: ReactNode
-  if (startedAt !== null && results.length < day.prompts.length) {
+  if (current) {
     body = (
       <PromptView
-        key={results.length}
-        prompt={day.prompts[results.length]}
-        number={results.length + 1}
-        startedAt={startedAt}
-        index={index}
-        onAnswer={(answer) => finish({ answer: answer.name, points: answer.points })}
-        onTimeout={() => finish({ answer: null, points: 0 })}
+        key={done.length}
+        prompt={current.text}
+        kind={current.kind}
+        number={done.length + 1}
+        total={view.total}
+        endsAt={receivedAt + current.remainingMs}
+        onAnswer={(text) => act({ type: 'answer', text })}
+        onTimeout={() => act({ type: 'timeout' })}
       />
     )
-  } else if (results.length === 0) {
-    body = <Intro number={number} today={today} onStart={start} onTftordle={onTftordle} onPractice={onPractice} />
-  } else if (revealOpen || results.length < day.prompts.length) {
-    const i = results.length - 1
+  } else if (done.length === 0) {
     body = (
-      <Reveal
-        prompt={day.prompts[i]}
-        result={results[i]}
-        number={i + 1}
-        last={results.length === day.prompts.length}
-        onNext={advance}
-      />
+      <Intro view={view} busy={busy} onStart={start}>
+        <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      </Intro>
+    )
+  } else if (revealOpen || !finished) {
+    body = (
+      <Reveal outcome={done[done.length - 1]} number={done.length} total={view.total} last={finished} busy={busy} onNext={advance} />
     )
   } else {
     body = (
-      <Results
-        number={number}
-        day={day}
-        results={results}
-        stats={stats}
-        today={today}
-        onTftordle={onTftordle}
-        onPractice={onPractice}
-      />
+      <Results view={view} score={score} results={results} onProfile={onProfile}>
+        <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      </Results>
     )
   }
 
   return (
     <section className="hr">
-      <div className="hr__main">{body}</div>
-      <Ladder score={score} answered={results.length} />
+      <div className="hr__main">
+        {body}
+        {startError && (
+          <p className="hr-status" role="alert">
+            {startError}
+          </p>
+        )}
+      </div>
+      <Ladder score={score} answered={done.length} total={view.total} />
     </section>
   )
 }
 
 // --------------------------------------------------------------------------- intro
 
-function Intro({
-  number,
-  today,
-  onStart,
-  onTftordle,
-  onPractice,
-}: {
-  number: number
-  today: string
+interface IntroProps {
+  view: HighrollView
+  busy: boolean
   onStart: () => void
-  onTftordle: () => void
-  onPractice: () => void
-}) {
+  children: ReactNode
+}
+
+function Intro({ view, busy, onStart, children }: IntroProps) {
+  const archived = view.date !== useToday()
   return (
     <div className="hr-intro">
       <p className="hr-intro__kicker">
-        Daily #{number} · {formatDateKey(today)}
+        {archived ? 'Archive' : 'Daily'} #{view.number} · {formatDateKey(view.date)}
       </p>
       <h1 className="hr-intro__title">
         High<span>roll</span>
       </h1>
       <p className="hr-intro__tagline">
-        {PROMPTS_PER_DAY} prompts · {SECONDS_PER_PROMPT} seconds each · rarer answers score higher
+        {view.total} prompts · {SECONDS_PER_PROMPT} seconds each · rarer answers score higher
       </p>
       <p className="hr-intro__how">
         Each prompt asks you to name something from TFT: a champion, trait, item or augment. Any valid answer counts,
@@ -170,10 +119,10 @@ function Intro({
         ))}
         <li className="hr-tier hr-tier--jackpot">⭐⭐⭐ 150</li>
       </ul>
-      <button type="button" className="btn-primary hr-intro__start" onClick={onStart} autoFocus>
+      <button type="button" className="btn-primary hr-intro__start" onClick={onStart} disabled={busy} autoFocus>
         Start rolling
       </button>
-      <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      {children}
     </div>
   )
 }
@@ -182,11 +131,15 @@ function MoreGames({ onTftordle, onPractice }: { onTftordle: () => void; onPract
   return (
     <div className="hr-more">
       <button type="button" className="hr-more__card" onClick={onTftordle}>
-        <strong>🧩 TFTordle</strong>
+        <strong>
+          <GameIcon name="tftordle" /> TFTordle
+        </strong>
         <span>7 guess-the-answer puzzles with clues</span>
       </button>
       <button type="button" className="hr-more__card" onClick={onPractice}>
-        <strong>📚 Practice</strong>
+        <strong>
+          <GameIcon name="practice" /> Practice
+        </strong>
         <span>Unlimited quizzes for any set</span>
       </button>
     </div>
@@ -196,47 +149,62 @@ function MoreGames({ onTftordle, onPractice }: { onTftordle: () => void; onPract
 // --------------------------------------------------------------------------- prompt
 
 interface PromptViewProps {
-  prompt: HighrollPrompt
+  prompt: string
+  kind: string
   number: number
-  startedAt: number
-  index: HighrollIndex
-  onAnswer: (answer: Answer) => void
-  onTimeout: () => void
+  total: number
+  /** When the timer runs out, on this device's clock */
+  endsAt: number
+  /** Both resolve to why the move didn't count, or null if it did */
+  onAnswer: (text: string) => Promise<string | null>
+  onTimeout: () => Promise<string | null>
 }
 
-function PromptView({ prompt, number, startedAt, index, onAnswer, onTimeout }: PromptViewProps) {
+function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }: PromptViewProps) {
   const [now, setNow] = useState(() => Date.now())
   const [text, setText] = useState('')
   const [message, setMessage] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
+  const [stuck, setStuck] = useState(false)
   const timedOut = useRef(false)
-  const remaining = Math.max(0, SECONDS_PER_PROMPT - (now - startedAt) / 1000)
+  const queued = useRef('')
+  const remaining = Math.max(0, (endsAt - now) / 1000)
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 100)
     return () => clearInterval(id)
   }, [])
 
-  useEffect(() => {
-    if (remaining <= 0 && !timedOut.current) {
-      timedOut.current = true
-      onTimeout()
-    }
-  }, [remaining, onTimeout])
+  const timeUp = () =>
+    onTimeout().then((problem) => {
+      if (problem === null) return
+      setMessage(problem)
+      setStuck(true)
+    })
 
-  const submit = () => {
+  // An answer sent just in time gets its reply before the prompt is given up.
+  useEffect(() => {
+    if (remaining > 0 || sending || timedOut.current) return
+    timedOut.current = true
+    void timeUp()
+  })
+
+  const submit = async () => {
     if (!text.trim() || remaining <= 0) return
-    const verdict = judge(prompt, text, index)
-    if (verdict.ok) {
-      timedOut.current = true
-      onAnswer(verdict.answer)
+    setText('') // now rather than after the reply, so typing on isn't wiped
+    if (sending) {
+      queued.current = text // sent as soon as the current answer has its reply
       return
     }
-    setMessage(
-      verdict.reason === 'doesnt-fit'
-        ? `${verdict.name} doesn't fit this prompt. Try another.`
-        : `"${text.trim()}" isn't a ${prompt.kind} we know. Check the spelling?`,
-    )
-    setText('')
+    setSending(true)
+    for (let next = text; next; ) {
+      const problem = await onAnswer(next)
+      if (problem === null) return // this prompt is over, and so is this component
+      setMessage(problem)
+      next = queued.current
+      queued.current = ''
+    }
+    setSending(false)
   }
 
   const urgent = remaining <= 5
@@ -244,7 +212,7 @@ function PromptView({ prompt, number, startedAt, index, onAnswer, onTimeout }: P
     <div className="hr-card">
       <div className="hr-card__top">
         <span>
-          Prompt {number} of {PROMPTS_PER_DAY}
+          Prompt {number} of {total}
         </span>
         <span className={`hr-timer${urgent ? ' hr-timer--urgent' : ''}`} aria-live="off">
           {Math.ceil(remaining)}s
@@ -253,12 +221,12 @@ function PromptView({ prompt, number, startedAt, index, onAnswer, onTimeout }: P
       <div className="hr-timebar" aria-hidden="true">
         <div style={{ width: `${(remaining / SECONDS_PER_PROMPT) * 100}%` }} className={urgent ? 'is-urgent' : ''} />
       </div>
-      <h2 className="hr-card__prompt">{prompt.text}</h2>
+      <h2 className="hr-card__prompt">{prompt}</h2>
       <form
         className="hr-answer"
         onSubmit={(e) => {
           e.preventDefault()
-          submit()
+          void submit()
         }}
       >
         <input
@@ -269,9 +237,10 @@ function PromptView({ prompt, number, startedAt, index, onAnswer, onTimeout }: P
             setMessage(null)
           }}
           autoFocus
+          maxLength={100}
           autoComplete="off"
           spellCheck={false}
-          placeholder={`Type a ${prompt.kind}…`}
+          placeholder={`Type a ${kind}…`}
           aria-label="Your answer"
         />
         <button type="submit" className="btn-primary" disabled={!text.trim()}>
@@ -281,6 +250,11 @@ function PromptView({ prompt, number, startedAt, index, onAnswer, onTimeout }: P
       <p className="hr-card__message" role="status">
         {message ?? 'Typos and nicknames are fine. Rare answers are worth more.'}
       </p>
+      {stuck && (
+        <button type="button" className="btn-secondary" onClick={() => void timeUp()}>
+          Try again
+        </button>
+      )}
     </div>
   )
 }
@@ -296,29 +270,25 @@ function AnswerChip({ answer }: { answer: Answer }) {
   )
 }
 
-function Reveal({
-  prompt,
-  result,
-  number,
-  last,
-  onNext,
-}: {
-  prompt: HighrollPrompt
-  result: PromptResult
+interface RevealProps {
+  outcome: PromptOutcome
   number: number
+  total: number
   last: boolean
+  busy: boolean
   onNext: () => void
-}) {
-  const answer = result.answer ? prompt.answers.find((a) => a.name === result.answer) ?? null : null
-  const { common, rare } = examples(prompt)
+}
+
+function Reveal({ outcome, number, total, last, busy, onNext }: RevealProps) {
+  const { answer, common, rare } = outcome
   return (
     <div className="hr-card">
       <div className="hr-card__top">
         <span>
-          Prompt {number} of {PROMPTS_PER_DAY}
+          Prompt {number} of {total}
         </span>
       </div>
-      <h2 className="hr-card__prompt hr-card__prompt--small">{prompt.text}</h2>
+      <h2 className="hr-card__prompt hr-card__prompt--small">{outcome.text}</h2>
 
       {answer ? (
         <div className={`hr-verdict hr-tier--${answer.jackpot ? 'jackpot' : answer.tier}`}>
@@ -344,7 +314,7 @@ function Reveal({
         </div>
       )}
 
-      <p className="hr-reveal__count">{prompt.answers.length} valid answers</p>
+      <p className="hr-reveal__count">{outcome.validAnswers} valid answers</p>
       <div className="hr-reveal__lists">
         <div>
           <h3>Most common</h3>
@@ -364,7 +334,7 @@ function Reveal({
         </div>
       </div>
 
-      <button type="button" className="btn-primary hr-reveal__next" onClick={onNext} autoFocus>
+      <button type="button" className="btn-primary hr-reveal__next" onClick={onNext} disabled={busy} autoFocus>
         {last ? 'See results →' : 'Next prompt →'}
       </button>
     </div>
@@ -374,24 +344,21 @@ function Reveal({
 // --------------------------------------------------------------------------- results
 
 interface ResultsProps {
-  number: number
-  day: HighrollDay
-  results: PromptResult[]
-  stats: Stats
-  today: string
-  onTftordle: () => void
-  onPractice: () => void
+  view: HighrollView
+  score: number
+  results: DayResult[]
+  onProfile: () => void
+  children: ReactNode
 }
 
-function Results({ number, day, results, stats, today, onTftordle, onPractice }: ResultsProps) {
+function Results({ view, score, results, onProfile, children }: ResultsProps) {
   const countdown = useCountdown()
   const [copied, setCopied] = useState(false)
-  const score = totalScore(results)
-  const best = Math.max(0, ...Object.values(stats.history))
+  const stats = statsFrom(results, useToday())
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(shareHighroll(number, day, results))
+      await navigator.clipboard.writeText(shareHighroll(view.number, view.done.map((p) => p.answer)))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -401,25 +368,22 @@ function Results({ number, day, results, stats, today, onTftordle, onPractice }:
 
   return (
     <div className="hr-card hr-results">
-      <p className="hr-results__label">Highroll #{number}</p>
+      <p className="hr-results__label">Highroll #{view.number}</p>
       <p className="hr-results__score">
         {score}
         <small> pts</small>
       </p>
       <p className="hr-results__rank">{rankFor(score).name}</p>
+      <PlayerNote game="highroll" date={view.date} results={results} onProfile={onProfile} />
 
       <ol className="hr-results__rows">
-        {day.prompts.map((p, i) => {
-          const r = results[i]
-          const a = r?.answer ? p.answers.find((x) => x.name === r.answer) : null
-          return (
-            <li key={p.id}>
-              <span className="hr-results__prompt">{p.text}</span>
-              {a ? <AnswerChip answer={a} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
-              <span className="hr-results__points">+{r?.points ?? 0}</span>
-            </li>
-          )
-        })}
+        {view.done.map((p) => (
+          <li key={p.text}>
+            <span className="hr-results__prompt">{p.text}</span>
+            {p.answer ? <AnswerChip answer={p.answer} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
+            <span className="hr-results__points">+{p.points}</span>
+          </li>
+        ))}
       </ol>
 
       <button type="button" className="btn-primary" onClick={share}>
@@ -433,31 +397,31 @@ function Results({ number, day, results, stats, today, onTftordle, onPractice }:
         </div>
         <div>
           <dt>Streak</dt>
-          <dd>{currentStreak(stats, today)}</dd>
+          <dd>{stats.streak}</dd>
         </div>
         <div>
           <dt>Best</dt>
-          <dd>{best}</dd>
+          <dd>{stats.best}</dd>
         </div>
       </dl>
       <p className="hr-results__next">
         Next Highroll in <strong>{countdown}</strong>
       </p>
-      <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      {children}
     </div>
   )
 }
 
 // --------------------------------------------------------------------------- ladder
 
-function Ladder({ score, answered }: { score: number; answered: number }) {
+function Ladder({ score, answered, total }: { score: number; answered: number; total: number }) {
   const current = rankFor(score)
   return (
     <aside className="hr-ladder" aria-label="Rank ladder">
       <div className="hr-ladder__score">
         <span>{score}</span>
         <small>
-          pts · {answered}/{PROMPTS_PER_DAY}
+          pts · {answered}/{total}
         </small>
       </div>
       <ol>

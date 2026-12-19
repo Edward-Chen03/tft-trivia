@@ -26,3 +26,13 @@ dist-ssr
 # Raw downloads used by scripts/build_set_data.py
 scripts/.cache/
 __pycache__/
+
+# Keys. .env.example is the template.
+.env
+.env.*
+!.env.example
+
+# Supabase CLI state, and the bundle made by `npm run build:function`
+supabase/.temp/
+supabase/.branches/
+supabase/functions/play/game.js

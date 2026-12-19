@@ -150,7 +150,7 @@
 }
 
 .set-select__status--error {
-  color: #ff8a8a;
+  color: var(--miss);
 }
 
 .set-card--all {

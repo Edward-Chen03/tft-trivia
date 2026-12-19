@@ -1,0 +1,11 @@
+# Used by the Supabase CLI. Hosted auth settings are set in the dashboard (see README).
+project_id = "tft-rolldown"
+
+[auth]
+site_url = "http://localhost:5173"
+enable_anonymous_sign_ins = true
+enable_manual_linking = true
+
+[functions.play]
+# The function checks the player's token itself, so guests can look at a day before starting it.
+verify_jwt = false

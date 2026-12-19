@@ -27,6 +27,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -37,7 +38,7 @@ CACHE = ROOT / 'scripts' / '.cache'
 OUT = ROOT / 'client' / 'public' / 'data'
 CDRAGON = 'https://raw.communitydragon.org'
 DDRAGON = 'https://ddragon.leagueoflegends.com/cdn'
-USER_AGENT = 'tft-trivia-data-builder/1.0'
+USER_AGENT = 'tft-rolldown-data-builder/1.0'
 
 # Patch whose json carries per-set item/augment lists for Sets 6-8.5
 # (setData item lists only start existing in 13.11).
@@ -540,6 +541,38 @@ def build_ddragon_set(meta: dict) -> dict:
     }
 
 
+def ddragon_champions(ver: str) -> dict:
+    return cached_json(f'{DDRAGON}/{ver}/data/en_US/tft-champion.json', f'ddragon-{ver}-tft-champion.json')['data']
+
+
+def newest_ddragon() -> str:
+    return json.loads(fetch_bytes('https://ddragon.leagueoflegends.com/api/versions.json'))[0]
+
+
+def set_number(api_names) -> int:
+    """The set most of these ids belong to: DA_19_Ahri and DA_Akali_TrueDamage19 are both Set 19."""
+    numbers = Counter(int(n) for name in api_names for n in set(re.findall(r'\d+', name)))
+    if not numbers:
+        raise RuntimeError("Can't tell which set these champions belong to")
+    return numbers.most_common(1)[0][0]
+
+
+def resolve_live(meta: dict) -> dict:
+    """Point the live set at the newest patch of the best source that has it."""
+    version = json.loads(fetch_bytes(f'{CDRAGON}/latest/content-metadata.json'))['version']
+    patch = '.'.join(version.split('.')[:2])
+    (CACHE / f'cdragon-{patch}.json').unlink(missing_ok=True)  # still changing while the patch is live
+    raw = next((s for s in cdragon_json(patch)['setData'] if s['mutator'] == meta['mutator']), None)
+    if raw and sum(bool(c['traits']) for c in raw['champions']) >= 40:
+        return {**meta, 'patch': patch}
+
+    ver = newest_ddragon()
+    found = set_number(ddragon_champions(ver))
+    if found != meta['set']:
+        raise RuntimeError(f"Data Dragon {ver} has moved on to Set {found}: give Set {meta['id']} a final patch in set_meta.py")
+    return {**meta, 'ddragon': ver, 'partial': True}
+
+
 CATEGORY_ORDER = {c: n for n, c in enumerate(
     ['component', 'combined', 'emblem', 'radiant', 'shadow', 'artifact', 'support', 'shimmerscale', 'mechanic', 'consumable', 'other'])}
 
@@ -612,17 +645,22 @@ def main():
     ap.add_argument('--only', nargs='*', help='set ids to (re)build, e.g. 4.5 10')
     ap.add_argument('--no-icons', action='store_true', help='skip downloading icons')
     args = ap.parse_args()
+    build(args.only, icons=not args.no_icons)
 
+
+def build(only: list[str] | None = None, icons: bool = True):
     (OUT / 'sets').mkdir(parents=True, exist_ok=True)
     index_path = OUT / 'sets' / 'index.json'
     index = {s['id']: s for s in json.loads(index_path.read_text(encoding='utf-8'))['sets']} if index_path.exists() else {}
 
     for meta in SETS:
-        if args.only and meta['id'] not in args.only:
+        if only and meta['id'] not in only:
             continue
         print(f"Set {meta['id']}: {meta['name']}")
+        if meta.get('live'):
+            meta = resolve_live(meta)
         body = build_ddragon_set(meta) if meta.get('ddragon') else build_cdragon_set(meta)
-        missing = attach_icons(meta['id'], body, download=not args.no_icons)
+        missing = attach_icons(meta['id'], body, download=icons)
         out = {
             'id': meta['id'], 'set': meta['set'], 'name': meta['name'], 'released': meta['released'],
             'mechanic': meta['mechanic'], 'partial': bool(meta.get('partial')),

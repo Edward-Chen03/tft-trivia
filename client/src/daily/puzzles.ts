@@ -471,13 +471,14 @@ export async function buildDaily(
   date: string,
   summaries: SetSummary[],
   load: (id: string) => Promise<SetData>,
+  seed = date,
 ): Promise<DailyPuzzles> {
   const eligible = summaries.filter((s) => !s.partial)
   const used = new Set<string>()
   const puzzles: Puzzle[] = []
 
   for (const kind of PUZZLE_ORDER) {
-    const rng = createRng(hashString(`${date}:${kind}`))
+    const rng = createRng(hashString(`${seed}:${kind}`))
     const order = shuffle(rng, eligible)
     const tryOrder = [...order.filter((s) => !used.has(s.id)), ...order.filter((s) => used.has(s.id))]
     for (const summary of tryOrder) {
@@ -555,14 +556,15 @@ export function puzzlePoints(puzzle: Puzzle, guesses: string[]): number {
 
 export const MAX_SCORE = MAX_GUESSES * PUZZLE_ORDER.length
 
-export function shareText(daily: DailyPuzzles, guesses: string[][]): string {
-  const score = daily.puzzles.reduce((sum, p, i) => sum + puzzlePoints(p, guesses[i] ?? []), 0)
-  const rows = daily.puzzles.map((p, i) => {
-    const g = guesses[i] ?? []
-    const { solved } = puzzleStatus(p, g)
-    const squares = g.map((x) => (isCorrect(p, x) ? '🟩' : '🟥')).join('')
-    const pad = '⬛'.repeat(Math.max(0, MAX_GUESSES - g.length))
-    return `${KIND_INFO[p.kind].emoji} ${squares}${pad}${solved ? '' : ' ✗'}`
+export function shareText(
+  number: number,
+  puzzles: { kind: PuzzleKind; points: number; guesses: { correct: boolean }[]; status: PuzzleStatus }[],
+): string {
+  const score = puzzles.reduce((sum, p) => sum + p.points, 0)
+  const rows = puzzles.map((p) => {
+    const squares = p.guesses.map((g) => (g.correct ? '🟩' : '🟥')).join('')
+    const pad = '⬛'.repeat(Math.max(0, MAX_GUESSES - p.guesses.length))
+    return `${KIND_INFO[p.kind].emoji} ${squares}${pad}${p.status.solved ? '' : ' ✗'}`
   })
-  return [`TFTordle #${daily.number} · ${score}/${daily.puzzles.length * MAX_GUESSES}`, ...rows].join('\n')
+  return [`TFTordle #${number} · ${score}/${puzzles.length * MAX_GUESSES}`, ...rows].join('\n')
 }

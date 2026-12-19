@@ -43,7 +43,7 @@
   gap: 1rem;
   padding: 2rem 1.5rem;
   text-align: center;
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 16px;
 }
@@ -159,13 +159,13 @@
 }
 
 .choice--correct {
-  border-color: #3ecf8e;
-  background: color-mix(in srgb, #3ecf8e 18%, var(--bg));
+  border-color: var(--hit);
+  background: color-mix(in srgb, var(--hit) 18%, var(--bg));
 }
 
 .choice--wrong {
-  border-color: #ff6b6b;
-  background: color-mix(in srgb, #ff6b6b 18%, var(--bg));
+  border-color: var(--miss);
+  background: color-mix(in srgb, var(--miss) 18%, var(--bg));
 }
 
 .choice--dim {
@@ -187,11 +187,11 @@
 }
 
 .quiz__verdict--right {
-  color: #3ecf8e;
+  color: var(--hit);
 }
 
 .quiz__verdict--wrong {
-  color: #ff6b6b;
+  color: var(--miss);
 }
 
 .quiz__explanation {
@@ -250,7 +250,7 @@
 }
 
 .results__review li.is-wrong {
-  border-color: color-mix(in srgb, #ff6b6b 45%, var(--border));
+  border-color: color-mix(in srgb, var(--miss) 45%, var(--border));
 }
 
 .results__mark {
@@ -259,11 +259,11 @@
 }
 
 .is-right .results__mark {
-  color: #3ecf8e;
+  color: var(--hit);
 }
 
 .is-wrong .results__mark {
-  color: #ff6b6b;
+  color: var(--miss);
 }
 
 .results__q,

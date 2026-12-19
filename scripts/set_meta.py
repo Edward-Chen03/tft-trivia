@@ -138,10 +138,12 @@ SETS = [
         'mechanic': {'name': 'Wisps', 'desc': 'Single-use shop denizens that grant boons when bought.'},
     },
     {
-        # Not in CommunityDragon yet (TFT moved to its own Unreal Engine client in Set 18).
-        # Data Dragon has only names, costs and pictures: no champion traits or stats.
+        # `live`: always built from the newest patch. Not in CommunityDragon yet (TFT moved to its
+        # own Unreal Engine client in Set 18), so it uses Data Dragon, which has only names, costs
+        # and pictures; it switches to CommunityDragon's full data by itself once that's there.
+        # When the next set launches, give this one its final `patch` and move `live` to the new set.
         'id': '19', 'set': 19, 'name': 'Prismatic Tour', 'released': '2026-12', 'accent': '#ff4fd8',
-        'ddragon': '16.24.1', 'partial': True,
+        'live': True, 'mutator': 'TFTSet19',
         'mechanic': None,
     },
 ]

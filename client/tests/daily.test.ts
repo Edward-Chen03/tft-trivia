@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { SetData, SetSummary } from '../src/data/types'
+import { tftordleEngine } from '../src/daily/engine'
 import { addDays, daysBetween, formatCountdown, LAUNCH_DATE, msUntilMidnight, puzzleNumber } from '../src/daily/date'
 import {
   buildDaily,
@@ -16,7 +17,8 @@ import {
   shareText,
   type DailyPuzzles,
 } from '../src/daily/puzzles'
-import { currentStreak, loadProgress, loadStats, recordDay, saveProgress } from '../src/daily/storage'
+import { createStore } from '../src/daily/storage'
+import { statsFrom } from '../src/game/stats'
 
 const dataDir = fileURLToPath(new URL('../public/data/sets/', import.meta.url))
 const readJson = <T>(name: string): T => JSON.parse(readFileSync(dataDir + name, 'utf-8')) as T
@@ -139,7 +141,8 @@ describe('scoring', () => {
     const guesses = d.puzzles.map((p, i) =>
       i === 0 ? [p.answer] : p.options.filter((o) => o.label !== p.answer).slice(0, 6).map((o) => o.label),
     )
-    const text = shareText(d, guesses)
+    const view = tftordleEngine.view(d, { guesses }, 0)
+    const text = shareText(view.number, view.puzzles)
     const lines = text.split('\n')
     expect(lines[0]).toBe('TFTordle #1 · 6/42')
     expect(lines).toHaveLength(8)
@@ -177,22 +180,29 @@ describe('storage', () => {
     } as Storage
   })
 
-  it('remembers guesses per day', () => {
-    saveProgress('2027-01-01', { guesses: [['Jinx'], [], [], [], [], [], []] })
-    expect(loadProgress('2027-01-01', 7).guesses[0]).toEqual(['Jinx'])
-    expect(loadProgress('2027-01-02', 7).guesses).toEqual([[], [], [], [], [], [], []])
+  const store = createStore('test')
+
+  it('remembers progress per day', () => {
+    store.saveDay('2027-01-01', { guesses: [['Jinx']] })
+    expect(store.loadDay('2027-01-01')).toEqual({ guesses: [['Jinx']] })
+    expect(store.loadDay('2027-01-02')).toBeNull()
   })
 
-  it('tracks streaks across consecutive days and records each day once', () => {
-    recordDay('2027-01-01', 30)
-    recordDay('2027-01-02', 20)
-    let stats = recordDay('2027-01-02', 99)
-    expect(stats).toMatchObject({ played: 2, streak: 2, maxStreak: 2 })
-    expect(stats.history['2027-01-02']).toBe(20)
-    expect(currentStreak(stats, '2027-01-03')).toBe(2)
-    expect(currentStreak(stats, '2027-01-04')).toBe(0)
-    stats = recordDay('2027-01-05', 10)
-    expect(stats).toMatchObject({ played: 3, streak: 1, maxStreak: 2 })
-    expect(loadStats().played).toBe(3)
+  it('tracks streaks over days played on the day, and records each day once', () => {
+    store.recordDay('2027-01-01', 30, true)
+    store.recordDay('2027-01-02', 20, true)
+    store.recordDay('2027-01-02', 99, true)
+    expect(statsFrom(store.results(), '2027-01-03')).toEqual({ played: 2, streak: 2, maxStreak: 2, best: 30, average: 25 })
+    expect(statsFrom(store.results(), '2027-01-04').streak).toBe(0)
+
+    // Filling the gap from the archive later doesn't repair the streak.
+    store.recordDay('2027-01-04', 10, true)
+    store.recordDay('2027-01-03', 42, false)
+    expect(store.results()).toHaveLength(4)
+    expect(statsFrom(store.results(), '2027-01-04')).toMatchObject({ played: 3, streak: 1, maxStreak: 2, best: 30 })
+  })
+
+  it('ignores unfinished days', () => {
+    expect(statsFrom([{ date: '2027-01-01', score: null, ranked: true }], '2027-01-01').played).toBe(0)
   })
 })

@@ -48,8 +48,8 @@
   padding: 2.5rem 1.5rem;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--tier-5) 16%, transparent), transparent 60%),
-    var(--surface);
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--hextech) 20%, transparent), transparent 60%),
+    var(--panel);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
@@ -72,7 +72,7 @@
 }
 
 .hr-intro__title span {
-  background: linear-gradient(90deg, var(--tier-3), var(--tier-4), var(--tier-5));
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--gold-dark));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -151,7 +151,7 @@
 
 .hr-card {
   padding: 1.6rem;
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
@@ -191,7 +191,7 @@
 
 .hr-timebar > div {
   height: 100%;
-  background: linear-gradient(90deg, var(--tier-3), var(--tier-5));
+  background: linear-gradient(90deg, var(--hextech-dark), var(--hextech));
   transition: width 100ms linear;
 }
 
@@ -464,7 +464,7 @@
   position: sticky;
   top: 1.5rem;
   padding: 1rem;
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 16px;
 }
