@@ -617,13 +617,13 @@
   color: var(--text);
 }
 
-.summary__practice {
+.summary__explore {
   width: 100%;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
 
-.summary__practice p {
+.summary__explore p {
   margin: 0 0 0.6rem;
   color: var(--text-muted);
 }

@@ -45,6 +45,30 @@ export function formatDateKey(key: string): string {
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
+/** Every day of a "YYYY-MM" month, as "YYYY-MM-DD" keys. */
+export function monthDays(month: string): string[] {
+  const [y, m] = month.split('-').map(Number)
+  return Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => `${month}-${pad(i + 1)}`)
+}
+
+/** "2026-12" plus 1 -> "2027-01" */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number)
+  return dateKey(new Date(y, m - 1 + n, 1)).slice(0, 7)
+}
+
+/** 0 = Sunday */
+export function weekday(key: string): number {
+  const [y, m, d] = key.split('-').map(Number)
+  return new Date(y, m - 1, d).getDay()
+}
+
+/** "2026-12" -> "December 2026" */
+export function formatMonth(month: string): string {
+  const [y, m] = month.split('-').map(Number)
+  return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+}
+
 /** FNV-1a: turns "2026-12-18:champion" into a seed for the puzzle's random choices. */
 export function hashString(s: string): number {
   let h = 0x811c9dc5

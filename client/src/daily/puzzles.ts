@@ -494,6 +494,28 @@ export async function buildDaily(
   return { date, number: puzzleNumber(date), puzzles }
 }
 
+/**
+ * A random round about one set. Goes through the puzzle kinds the set has the data for, and round
+ * again until there are 7 (older sets have no augments). No answer comes up twice.
+ */
+export function buildSetPuzzles(set: SetData, summaries: SetSummary[], seed: string): Puzzle[] {
+  const summary = summaries.find((s) => s.id === set.id)
+  if (!summary) throw new Error(`Unknown set: ${set.id}`)
+  const data = presentable(set)
+  const kinds = PUZZLE_ORDER.filter((k) => k !== 'set') // you already know which set it is
+  const puzzles: Puzzle[] = []
+  const answers = new Set<string>()
+  for (let i = 0; puzzles.length < PUZZLE_ORDER.length && i < kinds.length * 20; i++) {
+    const rng = createRng(hashString(`${seed}:${i}`))
+    const puzzle = BUILDERS[kinds[i % kinds.length]](data, rng, { summaries, summary })
+    if (!puzzle || answers.has(norm(puzzle.answer))) continue
+    answers.add(norm(puzzle.answer))
+    puzzles.push(puzzle)
+  }
+  if (!puzzles.length) throw new Error("This set doesn't have enough data for puzzles yet.")
+  return puzzles
+}
+
 // --------------------------------------------------------------------------- guessing
 
 export interface Chip {

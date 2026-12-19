@@ -1,6 +1,7 @@
 import { hashString } from '../daily/date'
 import { createRng, pick, shuffle, type Rng } from '../quiz/rng'
-import type { HighrollIndex } from './types'
+import type { SetData } from '../data/types'
+import type { HighrollIndex, SetIcons } from './types'
 import { resolve, squash } from './match'
 
 /**
@@ -97,9 +98,12 @@ type Template = (index: HighrollIndex, rng: Rng) => Omit<HighrollPrompt, 'answer
 const appearancesOf = (e: { sets: Record<string, unknown> | string[] }) =>
   Array.isArray(e.sets) ? e.sets.length : Object.keys(e.sets).length
 
-const champCandidate = (c: HighrollIndex['champions'][number]): Candidate => ({
+/** The picture from that set, or the newest one when the prompt isn't about one set. */
+const iconIn = (e: { icon: string | null; icons?: SetIcons }, setId?: string) => (setId && e.icons?.[setId]) || e.icon
+
+const champCandidate = (c: HighrollIndex['champions'][number], setId?: string): Candidate => ({
   name: c.name,
-  image: c.icon,
+  image: iconIn(c, setId),
   appearances: appearancesOf(c),
 })
 
@@ -121,7 +125,7 @@ const championWithTraitEver: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been ${withArticle(t.name)} in any set`,
-    candidates: holders.get(t.name)!.map(champCandidate),
+    candidates: holders.get(t.name)!.map((c) => champCandidate(c)),
   }
 }
 
@@ -134,7 +138,7 @@ const championCostInSet: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a ${cost}-cost champion from ${setLabel(set)}`,
-    candidates: champs.map(champCandidate),
+    candidates: champs.map((c) => champCandidate(c, set.id)),
   }
 }
 
@@ -149,7 +153,7 @@ const championTraitInSet: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name ${withArticle(trait)} champion from ${setLabel(set)}`,
-    candidates: champs.map(champCandidate),
+    candidates: champs.map((c) => champCandidate(c, set.id)),
   }
 }
 
@@ -161,7 +165,7 @@ const championLetter: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion whose name starts with "${letter}"`,
-    candidates: champs.map(champCandidate),
+    candidates: champs.map((c) => champCandidate(c)),
   }
 }
 
@@ -172,7 +176,7 @@ const championEverCost: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been a ${cost}-cost in at least one set`,
-    candidates: champs.map(champCandidate),
+    candidates: champs.map((c) => champCandidate(c)),
   }
 }
 
@@ -184,7 +188,7 @@ const traitInSet: Template = (index, rng) => {
   return {
     kind: 'trait',
     text: `Name a trait from ${setLabel(set)}`,
-    candidates: traits.map((t) => ({ name: t.name, image: t.icon, appearances: t.sets.length })),
+    candidates: traits.map((t) => ({ name: t.name, image: iconIn(t, set.id), appearances: t.sets.length })),
   }
 }
 
@@ -212,8 +216,32 @@ const augmentInSet: Template = (index, rng) => {
   return {
     kind: 'augment',
     text: `Name a ${tier === 3 ? 'Prismatic' : 'Gold'} augment from ${setLabel(set)}`,
-    candidates: augments.map((a) => ({ name: a.name, image: a.icon, appearances: a.sets.length })),
+    candidates: augments.map((a) => ({ name: a.name, image: iconIn(a, set.id), appearances: a.sets.length })),
   }
+}
+
+/** "Name a champion from Set 4 (Fates) whose name starts with K" */
+const championLetterInSet: Template = (index, rng) => {
+  const set = pick(rng, index.sets)
+  const byLetter = new Map<string, HighrollIndex['champions']>()
+  for (const c of index.champions.filter((c) => c.sets[set.id])) {
+    const letter = c.name[0].toUpperCase()
+    byLetter.set(letter, [...(byLetter.get(letter) ?? []), c])
+  }
+  const letters = [...byLetter.entries()].filter(([, cs]) => cs.length >= 5)
+  if (!letters.length) return null
+  const [letter, champs] = pick(rng, letters)
+  return {
+    kind: 'champion',
+    text: `Name a champion from ${setLabel(set)} whose name starts with "${letter}"`,
+    candidates: champs.map((c) => champCandidate(c, set.id)),
+  }
+}
+
+/** "Name a combined item from Set 4 (Fates) built with a Recurve Bow" */
+const itemInSet: Template = (index, rng) => {
+  const built = itemWithComponent(index, rng)
+  return built && { ...built, text: built.text.replace('combined item', `combined item from ${setLabel(index.sets[0])}`) }
 }
 
 /** One template per slot (or a choice between a few), so every day has a mix. */
@@ -227,11 +255,48 @@ const SLOTS: Template[][] = [
   [augmentInSet, traitInSet],
 ]
 
+/** The slots for a round about one set. */
+const SET_SLOTS: Template[][] = [
+  [championCostInSet],
+  [championTraitInSet],
+  [itemInSet],
+  [traitInSet, championLetterInSet, championCostInSet],
+  [championTraitInSet, championCostInSet],
+  [itemInSet, championCostInSet],
+  [augmentInSet, championCostInSet, championTraitInSet],
+]
+
+/** The index cut down to one set, with that set's own recipes (Red Buff has had several). */
+function indexFor(index: HighrollIndex, set: SetData): HighrollIndex {
+  const recipes = new Map(
+    set.items
+      .filter((i) => i.category === 'combined' && i.composition.length === 2)
+      .map((i) => [squash(i.name), i.composition]),
+  )
+  return {
+    sets: index.sets.filter((s) => s.id === set.id && s.full.includes('champion')),
+    champions: index.champions.filter((c) => c.sets[set.id]),
+    traits: index.traits.filter((t) => t.sets.includes(set.id)),
+    items: index.items.flatMap((i) => {
+      const components = recipes.get(squash(i.name))
+      return components ? [{ ...i, components, icon: iconIn(i, set.id) }] : []
+    }),
+    augments: index.augments.filter((a) => a.sets.includes(set.id)),
+  }
+}
+
+/** A random round about one set. Rarity still counts appearances across every set. */
+export function buildSetHighroll(date: string, index: HighrollIndex, set: SetData, seed: string): HighrollDay {
+  const scoped = indexFor(index, set)
+  if (!scoped.sets.length) throw new Error("This set doesn't have enough data for Highroll yet.")
+  return buildHighroll(date, scoped, seed, SET_SLOTS)
+}
+
 /** A day's prompts. Seeded by the date unless told otherwise (stored days use a random seed). */
-export function buildHighroll(date: string, index: HighrollIndex, seed = date): HighrollDay {
+export function buildHighroll(date: string, index: HighrollIndex, seed = date, slots = SLOTS): HighrollDay {
   const prompts: HighrollPrompt[] = []
   const seen = new Set<string>()
-  SLOTS.forEach((templates, slot) => {
+  slots.forEach((templates, slot) => {
     const rng = createRng(hashString(`${seed}:highroll:${slot}`))
     for (let attempt = 0; attempt < 60; attempt++) {
       const built = pick(rng, templates)(index, rng)

@@ -428,6 +428,8 @@ def listed_items(api_names: list[str], sources: list[tuple[str, dict]]) -> tuple
             if i.get('apiName'):
                 lookup[i['apiName']] = (patch, i)
     names = {k: v[1]['name'].strip() for k, v in lookup.items() if v[1].get('name')}
+    # Patches before 12.22 write recipes as component ids ('from': [1, 9]).
+    id_to_api = {v[1]['id']: k for k, v in lookup.items() if k in COMPONENTS and v[1].get('id')}
     items, augments, seen = [], [], set()
     for api in api_names:
         if api in seen or api not in lookup:
@@ -445,7 +447,7 @@ def listed_items(api_names: list[str], sources: list[tuple[str, dict]]) -> tuple
                 'iconSource': cdragon_asset_url(patch, i.get('icon')),
             })
         else:
-            items.append(item_entry(i, patch, {}, COMPONENTS, names))
+            items.append(item_entry(i, patch, id_to_api, COMPONENTS, names))
     return items, augments
 
 

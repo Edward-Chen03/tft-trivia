@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  padding-bottom: 6rem; /* room for the sticky start bar */
+  padding-bottom: 7rem; /* room for the sticky start bar */
 }
 
 .set-select__header h1 {
@@ -182,6 +182,32 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.start-bar__label small {
+  display: block;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.start-bar__modes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .start-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .start-bar__modes button {
+    flex: 1;
+    padding: 0.65rem 0.4rem;
+  }
 }
 
 @media (max-width: 480px) {

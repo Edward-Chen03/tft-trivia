@@ -1,4 +1,21 @@
-/* Archive, leaderboard and profile pages, plus the note under a final score. */
+/* Explore, archive, leaderboard and profile pages, plus the note under a final score. */
+.explore-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 980px;
+  margin: 0 auto 1.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.explore-bar .btn-secondary {
+  flex-shrink: 0;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
 .page {
   max-width: 720px;
   margin: 0 auto;
@@ -52,7 +69,7 @@
 }
 
 .toggle button:focus-visible,
-.archive__play:focus-visible {
+.calendar button:focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: -2px;
 }
@@ -88,36 +105,19 @@
   background: var(--surface-hover);
 }
 
-.archive {
+.calendar__header {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.archive li {
-  display: grid;
-  grid-template-columns: 1fr 9rem 9rem;
-  gap: 0.5rem;
   align-items: center;
-}
-
-.archive__day {
-  color: var(--text-muted);
-}
-
-.archive__day strong {
-  color: var(--text);
-}
-
-.archive__play {
-  display: flex;
   justify-content: space-between;
-  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.calendar .calendar__header h2 {
+  margin: 0;
+}
+
+.calendar button {
   font: inherit;
-  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text);
   background: var(--surface);
@@ -126,12 +126,128 @@
   cursor: pointer;
 }
 
-.archive__play:hover {
+.calendar button:hover:not(:disabled) {
   border-color: var(--gold);
 }
 
-.archive__play small {
+.calendar button:disabled {
+  color: var(--text-muted);
+  background: none;
+  border-color: transparent;
+  opacity: 0.4;
+  cursor: default;
+}
+
+.calendar__header button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.calendar__weekday {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.calendar .calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 3.75rem;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar .calendar__day[aria-current='date'] {
+  color: var(--gold-bright);
+  border-color: var(--gold-dark);
+}
+
+.calendar .calendar__day[aria-pressed='true']:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.calendar__dots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.calendar__day:disabled .calendar__dots {
+  visibility: hidden;
+}
+
+/* One dot per game: its colour says which, its fill how far you got. */
+.dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--dot);
+  border-radius: 50%;
+}
+
+.dot--highroll {
+  --dot: var(--gold);
+}
+
+.dot--tftordle {
+  --dot: var(--hextech);
+}
+
+.dot--done {
+  background: var(--dot);
+}
+
+.dot--new {
+  background: var(--border);
+  border-color: var(--border);
+}
+
+.calendar__selected {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.calendar__selected p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.calendar__selected strong {
+  color: var(--text);
+}
+
+.calendar .calendar__play {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.calendar__play small {
+  margin-left: auto;
   color: var(--gold);
+}
+
+.calendar__legend {
+  margin: 0.75rem 0 0;
 }
 
 .panel {
@@ -226,12 +342,15 @@
 }
 
 @media (max-width: 560px) {
-  .archive li {
-    grid-template-columns: 1fr 1fr;
-    padding-bottom: 0.5rem;
+  .calendar {
+    padding: 0.8rem;
   }
 
-  .archive__day {
-    grid-column: 1 / -1;
+  .calendar__grid {
+    gap: 0.25rem;
+  }
+
+  .calendar .calendar__day {
+    height: 3.1rem;
   }
 }

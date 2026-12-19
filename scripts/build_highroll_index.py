@@ -35,6 +35,25 @@ def readable(name):
     return not re.search(r'[<>@{}]|%i:', name)
 
 
+def add_icon(entry, sid, icon):
+    """Remember each set's picture. `icon` ends up as the newest one, for prompts about every set."""
+    if icon:
+        entry['icon'] = icon
+        entry['icons'].setdefault(sid, icon)
+
+
+def drop_repeated_icons(entries):
+    """Keep a set's picture only where it looks different from the newest one."""
+    def picture(path):
+        return (ROOT / 'client' / 'public' / path).read_bytes()
+
+    for e in entries:
+        newest = picture(e['icon']) if e['icon'] else None
+        e['icons'] = {sid: p for sid, p in e['icons'].items() if p != e['icon'] and picture(p) != newest}
+        if not e['icons']:
+            del e['icons']
+
+
 def full_kinds(data):
     """What this set is complete enough for "name a ... from Set X" prompts, where a valid answer we
     don't know about would be marked wrong. A few augments without a tier are never offered to players."""
@@ -65,22 +84,22 @@ def main():
             name = base_name(c['name'])
             # "Nunu & Willump" and plain "Nunu" (Set 12) are one champion. Other pairs
             # (Lucian & Senna, Xayah & Rakan) are their own units.
-            entry = champions.setdefault(SAME_CHAMPION.get(key(name), key(name)), {'name': name, 'icon': None, 'sets': {}})
+            entry = champions.setdefault(SAME_CHAMPION.get(key(name), key(name)), {'name': name, 'icon': None, 'icons': {}, 'sets': {}})
             entry['name'] = name  # latest set's spelling
-            entry['icon'] = c.get('icon') or entry['icon']  # latest set wins
+            add_icon(entry, sid, c.get('icon'))
             per_set = entry['sets'].setdefault(sid, {'c': c['cost'], 't': []})
             per_set['t'] = sorted(set(per_set['t']) | set(c['traits']))
             for t in c['traits']:
-                tentry = traits.setdefault(key(t), {'name': t, 'icon': None, 'sets': []})
-                tentry['icon'] = trait_icons.get(t) or tentry['icon']
+                tentry = traits.setdefault(key(t), {'name': t, 'icon': None, 'icons': {}, 'sets': []})
+                add_icon(tentry, sid, trait_icons.get(t))
                 if sid not in tentry['sets']:
                     tentry['sets'].append(sid)
 
         for i in data['items']:
             if i['category'] != 'combined' or len(i['composition']) != 2:
                 continue
-            entry = items.setdefault(key(i['name']), {'name': i['name'], 'icon': None, 'components': [], 'sets': []})
-            entry['icon'] = i.get('icon') or entry['icon']
+            entry = items.setdefault(key(i['name']), {'name': i['name'], 'icon': None, 'icons': {}, 'components': [], 'sets': []})
+            add_icon(entry, sid, i.get('icon'))
             entry['components'] = i['composition']
             if sid not in entry['sets']:
                 entry['sets'].append(sid)
@@ -88,11 +107,14 @@ def main():
         for a in data['augments']:
             if not a.get('tier') or not a.get('desc') or not readable(a['name']):
                 continue
-            entry = augments.setdefault(key(a['name']), {'name': a['name'], 'icon': None, 'tiers': {}, 'sets': []})
-            entry['icon'] = a.get('icon') or entry['icon']
+            entry = augments.setdefault(key(a['name']), {'name': a['name'], 'icon': None, 'icons': {}, 'tiers': {}, 'sets': []})
+            add_icon(entry, sid, a.get('icon'))
             entry['tiers'][sid] = a['tier']
             if sid not in entry['sets']:
                 entry['sets'].append(sid)
+
+    for entries in (champions, traits, items, augments):
+        drop_repeated_icons(entries.values())
 
     out = {
         'sets': [{'id': s['id'], 'name': s['name'], 'released': s['released'], 'full': full[s['id']]}

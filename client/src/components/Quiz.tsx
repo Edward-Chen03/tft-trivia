@@ -52,7 +52,7 @@ export function Quiz({ selection, sets, onExit }: QuizProps) {
       <div className="quiz__status">
         <p>Couldn't build a quiz: {state.message}</p>
         <button type="button" className="btn-secondary" onClick={onExit}>
-          ← Change set
+          ← Change set or game
         </button>
       </div>
     )
@@ -199,7 +199,7 @@ function Results({ questions, picks, sets, onPlayAgain, onExit }: ResultsProps) 
   const score = picks.filter((p, i) => p === questions[i].answer).length
   const ratio = score / questions.length
   const verdict =
-    ratio === 1 ? 'Flawless. Challenger-tier knowledge.' : ratio >= 0.7 ? 'Solid top 4.' : ratio >= 0.4 ? 'Not bad, keep practicing.' : 'Rough lobby. Try again?'
+    ratio === 1 ? 'Flawless. Challenger-tier knowledge.' : ratio >= 0.7 ? 'Solid top 4.' : ratio >= 0.4 ? 'Not bad, keep playing.' : 'Rough lobby. Try again?'
 
   return (
     <div className="results">
@@ -212,7 +212,7 @@ function Results({ questions, picks, sets, onPlayAgain, onExit }: ResultsProps) 
           Play again
         </button>
         <button type="button" className="btn-secondary" onClick={onExit}>
-          Change set
+          Change set or game
         </button>
       </div>
 

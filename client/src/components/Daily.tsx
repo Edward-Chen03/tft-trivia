@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
-import { useGame } from '../backend/useGame'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useGame, type GameSession } from '../backend/useGame'
 import { asset } from '../data/api'
-import { formatDateKey } from '../daily/date'
+import { formatDateKey, puzzleNumber } from '../daily/date'
 import type { ChoiceView, PuzzleView as Puzzle, TftordleView } from '../daily/engine'
 import { useCountdown, useToday } from '../daily/hooks'
 import { KIND_INFO, MAX_GUESSES, shareText, type Clue } from '../daily/puzzles'
@@ -13,7 +13,7 @@ import './Daily.css'
 
 interface DailyProps {
   date: string
-  onPractice: () => void
+  onExplore: () => void
   onProfile: () => void
 }
 
@@ -22,9 +22,38 @@ const iconFor = (kind: Puzzle['kind']) => (kind === 'icon' ? 'zoom' : kind)
 
 const isFinished = (view: TftordleView) => view.puzzles.every((p) => p.status.done)
 
-export function Daily({ date, onPractice, onProfile }: DailyProps) {
-  const { view, error, busy, act, results } = useGame('tftordle', date, isFinished)
+/** The daily game. */
+export function Daily({ date, onExplore, onProfile }: DailyProps) {
+  const session = useGame('tftordle', date, isFinished)
+  const { results } = session
   const today = useToday()
+  return (
+    <TftordleBoard
+      session={session}
+      title={`#${puzzleNumber(date)}`}
+      subtitle={`${formatDateKey(date)}${date !== today ? ' · Archive' : ''}`}
+      streak={statsFrom(results, today).streak}
+      note={<PlayerNote game="tftordle" date={date} results={results} onProfile={onProfile} />}
+      results={(view, allDone) => <DailyStats view={view} allDone={allDone} results={results} onExplore={onExplore} />}
+    />
+  )
+}
+
+interface TftordleBoardProps {
+  session: GameSession<'tftordle'>
+  /** After "TFTordle" in the heading */
+  title: string
+  subtitle: string
+  streak?: number
+  /** Under the final score */
+  note?: ReactNode
+  /** Under the list of answers on the results tab */
+  results: (view: TftordleView, allDone: boolean) => ReactNode
+}
+
+/** The game itself, for a daily or an Explore round. */
+export function TftordleBoard({ session, title, subtitle, streak, note, results }: TftordleBoardProps) {
+  const { view, error, busy, act } = session
   const [active, setActive] = useState<number | null>(null)
 
   if (error) return <p className="daily__status">{error}</p>
@@ -52,12 +81,9 @@ export function Daily({ date, onPractice, onProfile }: DailyProps) {
       <header className="daily__head">
         <div>
           <h1 className="daily__title">
-            TFTordle <span>#{view.number}</span>
+            TFTordle <span>{title}</span>
           </h1>
-          <p className="daily__date">
-            {formatDateKey(date)}
-            {date !== today && ' · Archive'}
-          </p>
+          <p className="daily__date">{subtitle}</p>
         </div>
         <dl className="daily__meters">
           <div>
@@ -67,22 +93,24 @@ export function Daily({ date, onPractice, onProfile }: DailyProps) {
               <small>/{maxScore}</small>
             </dd>
           </div>
-          <div>
-            <dt>Streak</dt>
-            <dd>
-              <GameIcon name="streak" /> {statsFrom(results, today).streak}
-            </dd>
-          </div>
+          {streak !== undefined && (
+            <div>
+              <dt>Streak</dt>
+              <dd>
+                <GameIcon name="streak" /> {streak}
+              </dd>
+            </div>
+          )}
         </dl>
       </header>
 
-      <nav className="daily__tabs" aria-label="Today's puzzles">
+      <nav className="daily__tabs" aria-label="Puzzles">
         {puzzles.map((p, i) => {
           const s = p.status
           const state = s.solved ? 'solved' : s.done ? 'failed' : s.wrong > 0 ? 'started' : 'open'
           return (
             <button
-              key={p.kind}
+              key={i}
               type="button"
               className={`daily__tab daily__tab--${state}${active === i ? ' is-active' : ''}`}
               onClick={() => setActive(i)}
@@ -106,14 +134,15 @@ export function Daily({ date, onPractice, onProfile }: DailyProps) {
       {showSummary ? (
         <Summary
           view={view}
+          title={title}
           score={score}
           maxScore={maxScore}
           allDone={allDone}
-          results={results}
-          onPractice={onPractice}
-          onProfile={onProfile}
+          note={note}
           onResume={goToNext}
-        />
+        >
+          {results(view, allDone)}
+        </Summary>
       ) : (
         <PuzzleView
           key={active}
@@ -397,16 +426,68 @@ function GuessInput({ puzzle, busy, onGuess }: GuessInputProps) {
 
 interface SummaryProps {
   view: TftordleView
+  title: string
   score: number
   maxScore: number
   allDone: boolean
-  results: DayResult[]
-  onPractice: () => void
-  onProfile: () => void
+  note: ReactNode
   onResume: () => void
+  children: ReactNode
 }
 
-function Summary({ view, score, maxScore, allDone, results, onPractice, onProfile, onResume }: SummaryProps) {
+function Summary({ view, title, score, maxScore, allDone, note, onResume, children }: SummaryProps) {
+  return (
+    <article className="summary">
+      {allDone ? (
+        <>
+          <p className="summary__label">TFTordle {title}</p>
+          <p className="summary__score">
+            {score}
+            <small>/{maxScore}</small>
+          </p>
+          {note}
+        </>
+      ) : (
+        <>
+          <p className="summary__label">Not finished yet</p>
+          <p className="summary__hint">Finish all {view.puzzles.length} puzzles to get your score.</p>
+          <button type="button" className="btn-primary" onClick={onResume}>
+            Keep playing →
+          </button>
+        </>
+      )}
+
+      <ul className="summary__rows">
+        {view.puzzles.map((p, i) => (
+          <li key={i}>
+            <span className="summary__kind">
+              <GameIcon name={iconFor(p.kind)} /> {KIND_INFO[p.kind].title}
+            </span>
+            <span className="summary__squares" aria-hidden="true">
+              {Array.from({ length: MAX_GUESSES }, (_, j) => {
+                const g = p.guesses[j]
+                const cls = !g ? 'empty' : g.correct ? 'right' : 'wrong'
+                return <span key={j} className={`sq sq--${cls}`} />
+              })}
+            </span>
+            <span className="summary__answer">{p.reveal?.answer ?? '???'}</span>
+          </li>
+        ))}
+      </ul>
+      {children}
+    </article>
+  )
+}
+
+interface DailyStatsProps {
+  view: TftordleView
+  allDone: boolean
+  results: DayResult[]
+  onExplore: () => void
+}
+
+/** Sharing, streaks and the wait for tomorrow. */
+function DailyStats({ view, allDone, results, onExplore }: DailyStatsProps) {
   const countdown = useCountdown()
   const [copied, setCopied] = useState(false)
   const stats = statsFrom(results, useToday())
@@ -422,44 +503,7 @@ function Summary({ view, score, maxScore, allDone, results, onPractice, onProfil
   }
 
   return (
-    <article className="summary">
-      {allDone ? (
-        <>
-          <p className="summary__label">TFTordle #{view.number}</p>
-          <p className="summary__score">
-            {score}
-            <small>/{maxScore}</small>
-          </p>
-          <PlayerNote game="tftordle" date={view.date} results={results} onProfile={onProfile} />
-        </>
-      ) : (
-        <>
-          <p className="summary__label">Not finished yet</p>
-          <p className="summary__hint">Finish all 7 puzzles to get your score and share grid.</p>
-          <button type="button" className="btn-primary" onClick={onResume}>
-            Keep playing →
-          </button>
-        </>
-      )}
-
-      <ul className="summary__rows">
-        {view.puzzles.map((p) => (
-            <li key={p.kind}>
-              <span className="summary__kind">
-                <GameIcon name={iconFor(p.kind)} /> {KIND_INFO[p.kind].title}
-              </span>
-              <span className="summary__squares" aria-hidden="true">
-                {Array.from({ length: MAX_GUESSES }, (_, j) => {
-                  const g = p.guesses[j]
-                  const cls = !g ? 'empty' : g.correct ? 'right' : 'wrong'
-                  return <span key={j} className={`sq sq--${cls}`} />
-                })}
-              </span>
-              <span className="summary__answer">{p.reveal?.answer ?? '???'}</span>
-            </li>
-        ))}
-      </ul>
-
+    <>
       {allDone && (
         <button type="button" className="btn-primary" onClick={share}>
           {copied ? 'Copied!' : 'Copy result to share'}
@@ -489,12 +533,12 @@ function Summary({ view, score, maxScore, allDone, results, onPractice, onProfil
         Next puzzle in <strong>{countdown}</strong>
       </p>
 
-      <div className="summary__practice">
-        <p>Want more? Practice with unlimited multiple-choice quizzes for any set.</p>
-        <button type="button" className="btn-secondary" onClick={onPractice}>
-          Practice mode →
+      <div className="summary__explore">
+        <p>Want more? Play unlimited TFTordle, Highroll and trivia for any set.</p>
+        <button type="button" className="btn-secondary" onClick={onExplore}>
+          Explore →
         </button>
       </div>
-    </article>
+    </>
   )
 }

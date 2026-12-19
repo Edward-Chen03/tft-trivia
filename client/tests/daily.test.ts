@@ -5,9 +5,20 @@ import { fileURLToPath } from 'node:url'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { SetData, SetSummary } from '../src/data/types'
 import { tftordleEngine } from '../src/daily/engine'
-import { addDays, daysBetween, formatCountdown, LAUNCH_DATE, msUntilMidnight, puzzleNumber } from '../src/daily/date'
+import {
+  addDays,
+  addMonths,
+  daysBetween,
+  formatCountdown,
+  LAUNCH_DATE,
+  monthDays,
+  msUntilMidnight,
+  puzzleNumber,
+  weekday,
+} from '../src/daily/date'
 import {
   buildDaily,
+  buildSetPuzzles,
   feedback,
   findOption,
   MAX_GUESSES,
@@ -153,6 +164,21 @@ describe('daily puzzles', () => {
   })
 })
 
+describe('unlimited puzzles for one set', () => {
+  it.each(summaries.map((s) => s.id))('Set %s always gives 7 different, answerable puzzles', async (id) => {
+    const set = await load(id)
+    for (let seed = 0; seed < 25; seed++) {
+      const puzzles = buildSetPuzzles(set, summaries, `${seed}`)
+      expect(puzzles).toHaveLength(7)
+      expect(new Set(puzzles.map((p) => norm(p.answer))).size).toBe(7)
+      for (const p of puzzles) {
+        expect(p.setId).toBe(id)
+        expect(p.options.some((o) => norm(o.label) === norm(p.answer)), p.answer).toBe(true)
+      }
+    }
+  })
+})
+
 describe('scoring', () => {
   it('scores 6 for a first-guess solve down to 0 for a miss', () => {
     const p = year[0].puzzles[0]
@@ -180,6 +206,15 @@ describe('scoring', () => {
 })
 
 describe('dates', () => {
+  it('lays out calendar months', () => {
+    expect(monthDays('2026-12')).toHaveLength(31)
+    expect(monthDays('2027-02').at(-1)).toBe('2027-02-28')
+    expect(monthDays('2028-02')).toHaveLength(29)
+    expect(addMonths('2026-12', 1)).toBe('2027-01')
+    expect(addMonths('2027-01', -1)).toBe('2026-12')
+    expect(weekday('2026-12-18')).toBe(5)
+  })
+
   it('counts calendar days', () => {
     expect(daysBetween('2026-12-31', '2027-01-01')).toBe(1)
     expect(daysBetween('2027-03-01', '2027-04-01')).toBe(31) // across a DST change

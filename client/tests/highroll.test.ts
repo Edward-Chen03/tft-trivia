@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { addDays, LAUNCH_DATE } from '../src/daily/date'
+import type { SetData } from '../src/data/types'
 import type { HighrollIndex } from '../src/highroll/types'
 import { distance, resolve, squash } from '../src/highroll/match'
 import {
   buildHighroll,
+  buildSetHighroll,
   JACKPOT_POINTS,
   judge,
   namePools,
@@ -28,6 +30,53 @@ const year = Array.from({ length: DAYS }, (_, i) => buildHighroll(addDays(LAUNCH
 const pools = namePools(index, {
   date: '',
   prompts: (['champion', 'trait', 'item', 'augment'] as const).map((kind) => ({ id: kind, kind, text: '', answers: [] })),
+})
+
+const readSet = (id: string) =>
+  JSON.parse(readFileSync(fileURLToPath(new URL(`../public/data/sets/${id}.json`, import.meta.url)), 'utf-8')) as SetData
+
+describe('unlimited prompts for one set', () => {
+  it.each(index.sets.map((s) => s.id))('Set %s always gives 7 different prompts about that set', (id) => {
+    const set = readSet(id)
+    const recipes = new Map(set.items.map((i) => [squash(i.name), i.composition]))
+    for (let seed = 0; seed < 150; seed++) {
+      const { prompts } = buildSetHighroll('2026-12-18', index, set, `${seed}`)
+      expect(new Set(prompts.map((p) => p.text)).size).toBe(PROMPTS_PER_DAY)
+      for (const p of prompts) {
+        expect(p.text).toContain(`Set ${id} (`)
+        expect(p.answers.length, p.text).toBeGreaterThanOrEqual(5)
+        const component = p.text.match(/built with an? (.+)$/)?.[1]
+        if (!component) continue
+        for (const a of p.answers) expect(recipes.get(squash(a.name)), `${p.text}: ${a.name}`).toContain(component)
+      }
+    }
+  })
+
+  it.each(index.sets.map((s) => s.id))("Set %s's answers show the pictures from that set", (id) => {
+    const set = readSet(id)
+    const bytes = (path: string) => readFileSync(fileURLToPath(new URL(`../public/${path}`, import.meta.url))).toString('base64')
+    const own = new Map<string, Set<string>>()
+    for (const e of [...set.champions, ...set.traits, ...set.items, ...set.augments]) {
+      if (!e.icon) continue
+      const name = squash(e.name.replace(/\s*\(.*?\)\s*$/, ''))
+      own.set(name, (own.get(name) ?? new Set()).add(bytes(e.icon)))
+    }
+    const seen = new Set<string>()
+    for (let seed = 0; seed < 20; seed++) {
+      for (const a of buildSetHighroll('2026-12-18', index, set, `${seed}`).prompts.flatMap((p) => p.answers)) {
+        const pictures = own.get(squash(a.name))
+        if (!a.image || !pictures || seen.has(a.name)) continue
+        seen.add(a.name)
+        expect(pictures.has(bytes(a.image)), `${a.name}: ${a.image}`).toBe(true)
+      }
+    }
+    expect(seen.size).toBeGreaterThan(30)
+  })
+
+  it('refuses a set whose champions and traits are missing', () => {
+    const set = { ...readSet('13'), id: '99' }
+    expect(() => buildSetHighroll('2026-12-18', index, set, 'x')).toThrow(/enough data/)
+  })
 })
 
 describe('daily prompts', () => {

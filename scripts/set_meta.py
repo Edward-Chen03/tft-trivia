@@ -13,7 +13,7 @@ LEGACY = 'legacy'
 
 SETS = [
     {
-        'id': '1', 'set': 1, 'name': 'Faction Wars', 'released': '2019-06', 'accent': '#8b6f47',
+        'id': '1', 'set': 1, 'name': 'Beta', 'released': '2019-06', 'accent': '#8b6f47',
         'patch': '9.21', 'mutator': LEGACY, 'legacyKey': '1',
         'mechanic': {'name': 'Original ruleset', 'desc': 'The first set: the shared carousel, item combining and trait synergies, with no set-wide mechanic on top.'},
     },

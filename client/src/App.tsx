@@ -2,17 +2,18 @@ import { useEffect, useState } from 'react'
 import { useAccount } from './backend/account'
 import { Archive } from './components/Archive'
 import { Daily } from './components/Daily'
+import { Explore } from './components/Explore'
 import { Highroll } from './components/Highroll'
 import { Leaderboard } from './components/Leaderboard'
 import { Profile } from './components/Profile'
-import { Quiz } from './components/Quiz'
 import { SetSelect } from './components/SetSelect'
 import { fetchSetIndex } from './data/api'
 import type { SetSelection, SetSummary } from './data/types'
 import { LAUNCH_DATE } from './daily/date'
 import { useToday } from './daily/hooks'
+import type { ExploreMode } from './explore/build'
 
-type Page = 'highroll' | 'tftordle' | 'practice' | 'archive' | 'leaderboard' | 'profile'
+type Page = 'highroll' | 'tftordle' | 'explore' | 'archive' | 'leaderboard' | 'profile'
 
 interface Route {
   page: Page
@@ -20,7 +21,7 @@ interface Route {
   date: string | null
 }
 
-const PAGES: Page[] = ['highroll', 'tftordle', 'practice', 'archive', 'leaderboard', 'profile']
+const PAGES: Page[] = ['highroll', 'tftordle', 'explore', 'archive', 'leaderboard', 'profile']
 
 /** "#tftordle/2026-12-18" -> that day's TFTordle. Anything unknown is today's Highroll. */
 function routeFromHash(): Route {
@@ -38,7 +39,8 @@ function App() {
   const { enabled, userId, username } = useAccount()
   const today = useToday()
   const [route, setRoute] = useState(routeFromHash)
-  const [quizOpen, setQuizOpen] = useState(false)
+  /** The Explore game being played, or null while choosing one */
+  const [exploring, setExploring] = useState<ExploreMode | null>(null)
   const [selectedSet, setSelectedSet] = useState<SetSelection | null>(null)
   const [sets, setSets] = useState<SetSummary[] | null>(null)
 
@@ -64,7 +66,7 @@ function App() {
       history.pushState(null, '', hash || window.location.pathname + window.location.search)
     }
     setRoute(next)
-    setQuizOpen(false)
+    setExploring(null)
     window.scrollTo(0, 0)
   }
 
@@ -76,7 +78,7 @@ function App() {
   const tabs: { page: Page; name: string }[] = [
     { page: 'highroll', name: 'Highroll' },
     { page: 'tftordle', name: 'TFTordle' },
-    { page: 'practice', name: 'Practice' },
+    { page: 'explore', name: 'Explore' },
     { page: 'archive', name: 'Archive' },
     ...(enabled ? [{ page: 'leaderboard' as const, name: 'Leaderboard' }] : []),
     { page: 'profile', name: username ?? (enabled && !userId ? 'Sign in' : 'Stats') },
@@ -103,22 +105,29 @@ function App() {
             key={key}
             date={date}
             onTftordle={() => go('tftordle')}
-            onPractice={() => go('practice')}
+            onExplore={() => go('explore')}
             onProfile={() => go('profile')}
           />
         )}
         {page === 'tftordle' && (
-          <Daily key={key} date={date} onPractice={() => go('practice')} onProfile={() => go('profile')} />
+          <Daily key={key} date={date} onExplore={() => go('explore')} onProfile={() => go('profile')} />
         )}
         {page === 'archive' && <Archive key={key} onPlay={go} />}
         {page === 'leaderboard' && enabled && <Leaderboard key={key} />}
         {page === 'profile' && <Profile key={key} />}
 
-        {page === 'practice' && !quizOpen && (
-          <SetSelect selected={selectedSet} onSelect={setSelectedSet} onStart={() => setQuizOpen(true)} />
+        {page === 'explore' && !exploring && (
+          <SetSelect
+            selected={selectedSet}
+            onSelect={setSelectedSet}
+            onStart={(mode) => {
+              setExploring(mode)
+              window.scrollTo(0, 0)
+            }}
+          />
         )}
-        {page === 'practice' && quizOpen && selectedSet !== null && sets && (
-          <Quiz selection={selectedSet} sets={sets} onExit={() => setQuizOpen(false)} />
+        {page === 'explore' && exploring && selectedSet !== null && sets && (
+          <Explore mode={exploring} selection={selectedSet} sets={sets} onExit={() => setExploring(null)} />
         )}
       </main>
 

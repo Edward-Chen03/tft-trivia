@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useGame } from '../backend/useGame'
+import { useGame, type GameSession } from '../backend/useGame'
 import { asset } from '../data/api'
-import { formatDateKey } from '../daily/date'
+import { formatDateKey, puzzleNumber } from '../daily/date'
 import { useCountdown, useToday } from '../daily/hooks'
 import { statsFrom, type DayResult } from '../game/stats'
 import type { HighrollView, PromptOutcome } from '../highroll/engine'
@@ -13,15 +13,51 @@ import './Highroll.css'
 interface HighrollProps {
   date: string
   onTftordle: () => void
-  onPractice: () => void
+  onExplore: () => void
   onProfile: () => void
 }
 
 const isFinished = (view: HighrollView) => view.done.length >= view.total
 
-export function Highroll({ date, onTftordle, onPractice, onProfile }: HighrollProps) {
-  const { view, receivedAt, error, busy, act, results } = useGame('highroll', date, isFinished)
-  const [revealOpen, setRevealOpen] = useState(false)
+/** The daily game. */
+export function Highroll({ date, onTftordle, onExplore, onProfile }: HighrollProps) {
+  const session = useGame('highroll', date, isFinished)
+  const archived = date !== useToday()
+  const more = <MoreGames onTftordle={onTftordle} onExplore={onExplore} />
+  return (
+    <HighrollBoard
+      session={session}
+      kicker={`${archived ? 'Archive' : 'Daily'} #${puzzleNumber(date)} · ${formatDateKey(date)}`}
+      intro={more}
+      note={<PlayerNote game="highroll" date={date} results={session.results} onProfile={onProfile} />}
+      results={(view) => (
+        <>
+          <DailyStats view={view} results={session.results} />
+          {more}
+        </>
+      )}
+    />
+  )
+}
+
+interface HighrollBoardProps {
+  session: GameSession<'highroll'>
+  /** Which game this is, above the title and the final score */
+  kicker: string
+  /** Under the start button */
+  intro?: ReactNode
+  /** Under the final score */
+  note?: ReactNode
+  /** Under the list of answers at the end */
+  results: (view: HighrollView) => ReactNode
+  /** For a round that can start by itself: still show the last prompt's answers before the results */
+  startsRevealed?: boolean
+}
+
+/** The game itself, for a daily or an Explore round. */
+export function HighrollBoard({ session, kicker, intro, note, results, startsRevealed = false }: HighrollBoardProps) {
+  const { view, receivedAt, error, busy, act } = session
+  const [revealOpen, setRevealOpen] = useState(startsRevealed)
   const [startError, setStartError] = useState<string | null>(null)
 
   if (error) return <p className="hr-status">{error}</p>
@@ -53,8 +89,8 @@ export function Highroll({ date, onTftordle, onPractice, onProfile }: HighrollPr
     )
   } else if (done.length === 0) {
     body = (
-      <Intro view={view} busy={busy} onStart={start}>
-        <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      <Intro kicker={kicker} total={view.total} busy={busy} onStart={start}>
+        {intro}
       </Intro>
     )
   } else if (revealOpen || !finished) {
@@ -63,8 +99,8 @@ export function Highroll({ date, onTftordle, onPractice, onProfile }: HighrollPr
     )
   } else {
     body = (
-      <Results view={view} score={score} results={results} onProfile={onProfile}>
-        <MoreGames onTftordle={onTftordle} onPractice={onPractice} />
+      <Results kicker={kicker} view={view} score={score} note={note}>
+        {results(view)}
       </Results>
     )
   }
@@ -87,24 +123,22 @@ export function Highroll({ date, onTftordle, onPractice, onProfile }: HighrollPr
 // --------------------------------------------------------------------------- intro
 
 interface IntroProps {
-  view: HighrollView
+  kicker: string
+  total: number
   busy: boolean
   onStart: () => void
-  children: ReactNode
+  children?: ReactNode
 }
 
-function Intro({ view, busy, onStart, children }: IntroProps) {
-  const archived = view.date !== useToday()
+function Intro({ kicker, total, busy, onStart, children }: IntroProps) {
   return (
     <div className="hr-intro">
-      <p className="hr-intro__kicker">
-        {archived ? 'Archive' : 'Daily'} #{view.number} · {formatDateKey(view.date)}
-      </p>
+      <p className="hr-intro__kicker">{kicker}</p>
       <h1 className="hr-intro__title">
         High<span>roll</span>
       </h1>
       <p className="hr-intro__tagline">
-        {view.total} prompts · {SECONDS_PER_PROMPT} seconds each · rarer answers score higher
+        {total} prompts · {SECONDS_PER_PROMPT} seconds each · rarer answers score higher
       </p>
       <p className="hr-intro__how">
         Each prompt asks you to name something from TFT: a champion, trait, item or augment. Any valid answer counts,
@@ -127,7 +161,7 @@ function Intro({ view, busy, onStart, children }: IntroProps) {
   )
 }
 
-function MoreGames({ onTftordle, onPractice }: { onTftordle: () => void; onPractice: () => void }) {
+function MoreGames({ onTftordle, onExplore }: { onTftordle: () => void; onExplore: () => void }) {
   return (
     <div className="hr-more">
       <button type="button" className="hr-more__card" onClick={onTftordle}>
@@ -136,11 +170,11 @@ function MoreGames({ onTftordle, onPractice }: { onTftordle: () => void; onPract
         </strong>
         <span>7 guess-the-answer puzzles with clues</span>
       </button>
-      <button type="button" className="hr-more__card" onClick={onPractice}>
+      <button type="button" className="hr-more__card" onClick={onExplore}>
         <strong>
-          <GameIcon name="practice" /> Practice
+          <GameIcon name="explore" /> Explore
         </strong>
-        <span>Unlimited quizzes for any set</span>
+        <span>Unlimited games and trivia for any set</span>
       </button>
     </div>
   )
@@ -344,14 +378,40 @@ function Reveal({ outcome, number, total, last, busy, onNext }: RevealProps) {
 // --------------------------------------------------------------------------- results
 
 interface ResultsProps {
+  kicker: string
   view: HighrollView
   score: number
-  results: DayResult[]
-  onProfile: () => void
+  note: ReactNode
   children: ReactNode
 }
 
-function Results({ view, score, results, onProfile, children }: ResultsProps) {
+function Results({ kicker, view, score, note, children }: ResultsProps) {
+  return (
+    <div className="hr-card hr-results">
+      <p className="hr-results__label">{kicker}</p>
+      <p className="hr-results__score">
+        {score}
+        <small> pts</small>
+      </p>
+      <p className="hr-results__rank">{rankFor(score).name}</p>
+      {note}
+
+      <ol className="hr-results__rows">
+        {view.done.map((p) => (
+          <li key={p.text}>
+            <span className="hr-results__prompt">{p.text}</span>
+            {p.answer ? <AnswerChip answer={p.answer} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
+            <span className="hr-results__points">+{p.points}</span>
+          </li>
+        ))}
+      </ol>
+      {children}
+    </div>
+  )
+}
+
+/** Sharing, streaks and the wait for tomorrow. */
+function DailyStats({ view, results }: { view: HighrollView; results: DayResult[] }) {
   const countdown = useCountdown()
   const [copied, setCopied] = useState(false)
   const stats = statsFrom(results, useToday())
@@ -367,25 +427,7 @@ function Results({ view, score, results, onProfile, children }: ResultsProps) {
   }
 
   return (
-    <div className="hr-card hr-results">
-      <p className="hr-results__label">Highroll #{view.number}</p>
-      <p className="hr-results__score">
-        {score}
-        <small> pts</small>
-      </p>
-      <p className="hr-results__rank">{rankFor(score).name}</p>
-      <PlayerNote game="highroll" date={view.date} results={results} onProfile={onProfile} />
-
-      <ol className="hr-results__rows">
-        {view.done.map((p) => (
-          <li key={p.text}>
-            <span className="hr-results__prompt">{p.text}</span>
-            {p.answer ? <AnswerChip answer={p.answer} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
-            <span className="hr-results__points">+{p.points}</span>
-          </li>
-        ))}
-      </ol>
-
+    <>
       <button type="button" className="btn-primary" onClick={share}>
         {copied ? 'Copied!' : 'Copy result to share'}
       </button>
@@ -407,8 +449,7 @@ function Results({ view, score, results, onProfile, children }: ResultsProps) {
       <p className="hr-results__next">
         Next Highroll in <strong>{countdown}</strong>
       </p>
-      {children}
-    </div>
+    </>
   )
 }
 

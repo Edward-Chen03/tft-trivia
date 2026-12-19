@@ -13,7 +13,7 @@ type IconName =
   | 'streak' // Ignite
   | 'locked' // Stopwatch
   | 'tftordle' // Oracle Lens
-  | 'practice' // Lost Chapter
+  | 'explore' // Lost Chapter
 
 /** Decorative: always shown next to its name. */
 export function GameIcon({ name }: { name: IconName }) {

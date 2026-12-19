@@ -1,13 +1,20 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { asset, describeSelection, fetchSetIndex, formatReleased } from '../data/api'
 import type { SetSelection, SetSummary } from '../data/types'
+import type { ExploreMode } from '../explore/build'
 import './SetSelect.css'
 
 interface SetSelectProps {
   selected: SetSelection | null
   onSelect: (selection: SetSelection) => void
-  onStart: () => void
+  onStart: (mode: ExploreMode) => void
 }
+
+const MODES: { mode: ExploreMode; name: string }[] = [
+  { mode: 'highroll', name: 'Highroll' },
+  { mode: 'tftordle', name: 'TFTordle' },
+  { mode: 'trivia', name: 'Trivia' },
+]
 
 export function SetSelect({ selected, onSelect, onStart }: SetSelectProps) {
   const [sets, setSets] = useState<SetSummary[] | null>(null)
@@ -23,12 +30,17 @@ export function SetSelect({ selected, onSelect, onStart }: SetSelectProps) {
   const ordered = sets ? [...sets].reverse() : []
   const first = sets?.[0]
   const last = sets?.[sets.length - 1]
+  // Highroll asks for lists of champions and traits, which a partial set doesn't have yet.
+  const noHighroll = sets?.some((s) => s.id === selected && s.partial) ?? false
 
   return (
     <div className="set-select">
       <header className="set-select__header">
-        <h1>Practice: choose a set</h1>
-        <p>Questions will only cover the champions, traits, items and augments from the set you pick.</p>
+        <h1>Explore</h1>
+        <p>
+          Pick a set, or all of them, then play as much Highroll, TFTordle or trivia as you like. These games don't count
+          towards streaks or leaderboards.
+        </p>
       </header>
 
       {error && <p className="set-select__status set-select__status--error">Couldn't load sets: {error}</p>}
@@ -78,11 +90,22 @@ export function SetSelect({ selected, onSelect, onStart }: SetSelectProps) {
 
       <div className="start-bar">
         <span className="start-bar__label">
-          {selected === null ? 'No set selected' : describeSelection(selected, sets ?? [])}
+          {selected === null ? 'Pick a set to play' : describeSelection(selected, sets ?? [])}
+          {noHighroll && <small>No Highroll until this set's trait data is out</small>}
         </span>
-        <button type="button" className="btn-primary" disabled={selected === null} onClick={onStart}>
-          Start trivia
-        </button>
+        <div className="start-bar__modes">
+          {MODES.map(({ mode, name }) => (
+            <button
+              key={mode}
+              type="button"
+              className="btn-primary"
+              disabled={selected === null || (mode === 'highroll' && noHighroll)}
+              onClick={() => onStart(mode)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

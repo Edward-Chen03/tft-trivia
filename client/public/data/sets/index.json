@@ -3,7 +3,7 @@
   {
    "id": "1",
    "set": 1,
-   "name": "Faction Wars",
+   "name": "Beta",
    "released": "2019-06",
    "accent": "#8b6f47",
    "cover": "data/icons/1/champions/legacy_anivia.png",
@@ -149,7 +149,7 @@
    "counts": {
     "champions": 59,
     "traits": 27,
-    "items": 92,
+    "items": 129,
     "augments": 176
    }
   },
@@ -166,7 +166,7 @@
    "counts": {
     "champions": 60,
     "traits": 28,
-    "items": 95,
+    "items": 132,
     "augments": 206
    }
   },
@@ -183,7 +183,7 @@
    "counts": {
     "champions": 58,
     "traits": 28,
-    "items": 92,
+    "items": 129,
     "augments": 202
    }
   },
