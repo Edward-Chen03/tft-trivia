@@ -2,7 +2,7 @@ import { hashString } from '../daily/date'
 import { createRng, pick, shuffle, type Rng } from '../quiz/rng'
 import type { SetData } from '../data/types'
 import type { HighrollIndex, SetIcons } from './types'
-import { resolve, squash } from './match'
+import { match, squash } from './match'
 
 /**
  * Highroll: 7 "name a ..." prompts a day, a short timer each, and any valid answer counts.
@@ -320,7 +320,8 @@ export function buildHighroll(date: string, index: HighrollIndex, seed = date, s
 
 export type Judgement =
   | { ok: true; answer: Answer }
-  | { ok: false; reason: 'unknown' | 'doesnt-fit'; name?: string }
+  /** `names`: what we took the answer to mean */
+  | { ok: false; reason: 'unknown' | 'doesnt-fit' | 'unclear'; names: string[] }
 
 /** Every name we recognise per kind, to tell "doesn't fit" from "never heard of it" */
 export type NamePools = Partial<Record<EntityKind, string[]>>
@@ -330,15 +331,17 @@ export function namePools(index: HighrollIndex, day: HighrollDay): NamePools {
   return Object.fromEntries(day.prompts.map((p) => [p.kind, all[p.kind].map((e) => e.name)]))
 }
 
-/** Is the typed answer valid for this prompt? If not, is it at least a real name? */
+/**
+ * Is the typed answer valid for this prompt? It's matched against every name we know, not just the
+ * valid ones, so a real name that doesn't fit is never "corrected" into one that does.
+ */
 export function judge(prompt: HighrollPrompt, input: string, pools: NamePools): Judgement {
-  const name = resolve(
-    input,
-    prompt.answers.map((a) => a.name),
-  )
-  if (name) return { ok: true, answer: prompt.answers.find((a) => a.name === name)! }
-  const known = resolve(input, pools[prompt.kind] ?? [])
-  return known ? { ok: false, reason: 'doesnt-fit', name: known } : { ok: false, reason: 'unknown' }
+  const { names, exact } = match(input, [...new Set([...prompt.answers.map((a) => a.name), ...(pools[prompt.kind] ?? [])])])
+  const fits = prompt.answers.filter((a) => names.includes(a.name))
+  // "Cybernetic Implants" can be any of its tiers, but "tactician" could be three different items.
+  if (fits.length === 1 || (fits.length > 1 && exact)) return { ok: true, answer: fits[0] }
+  if (fits.length > 1) return { ok: false, reason: 'unclear', names }
+  return { ok: false, reason: names.length ? 'doesnt-fit' : 'unknown', names }
 }
 
 // --------------------------------------------------------------------------- results

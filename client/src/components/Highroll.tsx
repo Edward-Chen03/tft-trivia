@@ -282,7 +282,7 @@ function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }
         </button>
       </form>
       <p className="hr-card__message" role="status">
-        {message ?? 'Typos and nicknames are fine. Rare answers are worth more.'}
+        {message ?? 'Typos, nicknames and short names are fine. Rare answers are worth more.'}
       </p>
       {stuck && (
         <button type="button" className="btn-secondary" onClick={() => void timeUp()}>

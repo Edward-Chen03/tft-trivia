@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { addDays, LAUNCH_DATE } from '../src/daily/date'
 import type { SetData } from '../src/data/types'
 import type { HighrollIndex } from '../src/highroll/types'
-import { distance, resolve, squash } from '../src/highroll/match'
+import { distance, match, squash } from '../src/highroll/match'
 import {
   buildHighroll,
   buildSetHighroll,
@@ -175,24 +175,63 @@ describe('scoring helpers', () => {
 
 describe('answer matching', () => {
   const champs = index.champions.map((c) => c.name)
+  const items = index.items.map((i) => i.name)
+  const only = (input: string, names: string[]) => {
+    const found = match(input, names).names
+    return found.length === 1 ? found[0] : null
+  }
 
   it('ignores case, punctuation and accents', () => {
-    expect(resolve('kaisa', champs)).toBe("Kai'Sa")
-    expect(resolve('CHO GATH', champs)).toBe("Cho'Gath")
-    expect(resolve('dr mundo', champs)).toBe('Dr. Mundo')
+    expect(only('kaisa', champs)).toBe("Kai'Sa")
+    expect(only('CHO GATH', champs)).toBe("Cho'Gath")
+    expect(only('dr mundo', champs)).toBe('Dr. Mundo')
   })
 
   it('understands nicknames', () => {
-    expect(resolve('tf', champs)).toBe('Twisted Fate')
-    expect(resolve('j4', champs)).toBe('Jarvan IV')
-    expect(resolve('IE', index.items.map((i) => i.name))).toBe('Infinity Edge')
+    expect(only('tf', champs)).toBe('Twisted Fate')
+    expect(only('j4', champs)).toBe('Jarvan IV')
+    expect(only('IE', items)).toBe('Infinity Edge')
   })
 
   it('forgives small typos but not wrong names', () => {
-    expect(resolve('Pantheom', champs)).toBe('Pantheon')
-    expect(resolve('Heimerdingr', champs)).toBe('Heimerdinger')
-    expect(resolve('Zzzzzz', champs)).toBeNull()
+    expect(only('Pantheom', champs)).toBe('Pantheon')
+    expect(only('Heimerdingr', champs)).toBe('Heimerdinger')
+    expect(only('Morgnaa', champs)).toBe('Morgana')
+    expect(only('Jihn', champs)).toBe('Jhin')
+    expect(match('Ahir', champs).names).toEqual(['Ahri', 'Azir'])
+    expect(match('Zzzzzz', champs).names).toEqual([])
     expect(distance('kitten', 'sitting')).toBe(3)
+    expect(distance('shojin', 'shoijn')).toBe(1)
+  })
+
+  it.each([
+    ['steraks', "Sterak's Gage"],
+    ['steraks gauge', "Sterak's Gage"],
+    ['raleblade', "Guinsoo's Rageblade"],
+    ['guinsos', "Guinsoo's Rageblade"],
+    ['infinty', 'Infinity Edge'],
+    ['gunblde', 'Hextech Gunblade'],
+    ['warmog', "Warmog's Armor"],
+    ['last wisper', 'Last Whisper'],
+  ])('reads "%s" as %s', (typed, name) => {
+    expect(only(typed, items)).toBe(name)
+  })
+
+  it('never turns one real name into another', () => {
+    for (const names of Object.values(pools)) {
+      for (const name of names) expect(match(name, names)).toEqual({ names: [name], exact: true })
+    }
+  })
+
+  it('asks which one when a short name could be several valid answers', () => {
+    const answers = scoreAnswers(
+      ["Protector's Vow", "Protector's Chestguard", 'Crownguard'].map((name) => ({ name, image: null, appearances: 1 })),
+      createRng(1),
+    )
+    const prompt: HighrollPrompt = { id: 't', kind: 'item', text: 'test', answers }
+    expect(judge(prompt, 'protectors', pools)).toMatchObject({ ok: false, reason: 'unclear' })
+    // "crown" could also be Tactician's Crown, but only one of them fits.
+    expect(judge(prompt, 'crown', pools)).toMatchObject({ ok: true, answer: { name: 'Crownguard' } })
   })
 
   it("tells a real answer that doesn't fit apart from an unknown one", () => {
@@ -206,7 +245,7 @@ describe('answer matching', () => {
       ),
     }
     expect(judge(prompt, 'ahri', pools).ok).toBe(true)
-    expect(judge(prompt, 'Garen', pools)).toEqual({ ok: false, reason: 'doesnt-fit', name: 'Garen' })
-    expect(judge(prompt, 'qwertyuiop', pools)).toEqual({ ok: false, reason: 'unknown' })
+    expect(judge(prompt, 'Garen', pools)).toEqual({ ok: false, reason: 'doesnt-fit', names: ['Garen'] })
+    expect(judge(prompt, 'qwertyuiop', pools)).toEqual({ ok: false, reason: 'unknown', names: [] })
   })
 })

@@ -8,6 +8,7 @@ import {
   type Answer,
   type EntityKind,
   type HighrollDay,
+  type Judgement,
   type NamePools,
   type PromptResult,
 } from './prompts'
@@ -53,6 +54,15 @@ const PROMPT_MS = SECONDS_PER_PROMPT * 1000
 /** Extra time before an answer is refused, to allow for a slow connection. */
 export const GRACE_MS = 2500
 
+/** Why an answer didn't count. */
+function explain({ reason, names }: Extract<Judgement, { ok: false }>, typed: string, kind: EntityKind): string {
+  if (reason === 'unclear') {
+    return names.length <= 3 ? `Did you mean ${names.join(' or ')}?` : `"${typed}" could be several things. Type a bit more.`
+  }
+  if (reason === 'doesnt-fit') return `${names.length === 1 ? names[0] : `"${typed}"`} doesn't fit this prompt. Try another.`
+  return `"${typed}" isn't ${kind === 'item' || kind === 'augment' ? 'an' : 'a'} ${kind} we know. Check the spelling?`
+}
+
 export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollAction, HighrollView> = {
   empty: { results: [], startedAt: null },
 
@@ -72,13 +82,7 @@ export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollActi
       const prompt = content.prompts[results.length]
       const verdict = judge(prompt, action.text, content.pools)
       if (verdict.ok) return { state: finish({ answer: verdict.answer.name, points: verdict.answer.points }) }
-      return {
-        state,
-        message:
-          verdict.reason === 'doesnt-fit'
-            ? `${verdict.name} doesn't fit this prompt. Try another.`
-            : `"${action.text.trim()}" isn't ${prompt.kind === 'item' || prompt.kind === 'augment' ? 'an' : 'a'} ${prompt.kind} we know. Check the spelling?`,
-      }
+      return { state, message: explain(verdict, action.text.trim(), prompt.kind) }
     }
     return { state }
   },
