@@ -1,4 +1,4 @@
-# Used by the Supabase CLI. Hosted auth settings are set in the dashboard (see README).
+# Used by the Supabase CLI. Hosted auth settings are set in the dashboard.
 project_id = "tft-rolldown"
 
 [auth]

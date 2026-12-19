@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AccountContext, type Account } from './account'
-import { supabase } from './supabase'
+import { signInFinished, supabase } from './supabase'
 
 /** Waits for the saved session before showing the games, so they load the right player's progress. */
 export function AccountProvider({ children }: { children: ReactNode }) {
@@ -12,7 +12,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (!supabase) return
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setUserId(session && !session.user.is_anonymous ? session.user.id : null)
-      setReady(true)
+      void signInFinished.then(() => setReady(true))
     })
     return () => data.subscription.unsubscribe()
   }, [])

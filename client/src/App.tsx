@@ -7,7 +7,7 @@ import { Highroll } from './components/Highroll'
 import { Leaderboard } from './components/Leaderboard'
 import { Profile } from './components/Profile'
 import { SetSelect } from './components/SetSelect'
-import { fetchSetIndex } from './data/api'
+import { asset, fetchSetIndex } from './data/api'
 import type { SetSelection, SetSummary } from './data/types'
 import { LAUNCH_DATE } from './daily/date'
 import { useToday } from './daily/hooks'
@@ -135,6 +135,8 @@ function App() {
         TFT Rolldown isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone
         officially involved in producing or managing Riot Games properties. Riot Games and all associated properties
         are trademarks or registered trademarks of Riot Games, Inc.
+        <br />
+        <a href={asset('privacy.html')}>Privacy Policy</a>
       </footer>
     </div>
   )

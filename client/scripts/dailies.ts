@@ -41,7 +41,7 @@ async function upload() {
   if (existsSync(envFile)) process.loadEnvFile(envFile)
   const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env
   if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
-    throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY in the .env file in the repo root (see README).')
+    throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY in the .env file in the repo root.')
   }
   const db = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, { auth: { persistSession: false } })
 
