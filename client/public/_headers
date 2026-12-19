@@ -1,0 +1,9 @@
+/*
+  X-Frame-Options: DENY
+
+# File names here change whenever the contents do.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/icons/*
+  Cache-Control: public, max-age=86400

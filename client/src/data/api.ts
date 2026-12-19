@@ -1,5 +1,8 @@
 import type { SetData, SetSelection, SetSummary } from './types'
 
+/** Where this site is, for links back to it. */
+export const SITE_URL = window.location.origin + import.meta.env.BASE_URL
+
 /** Resolve a path under public/ against Vite's base URL. Stored dailies also use inline images. */
 export function asset(path: string): string {
   if (path.startsWith('data:')) return path

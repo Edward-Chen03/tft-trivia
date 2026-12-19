@@ -582,6 +582,7 @@ export const MAX_SCORE = MAX_GUESSES * PUZZLE_ORDER.length
 export function shareText(
   number: number,
   puzzles: { kind: PuzzleKind; points: number; guesses: { correct: boolean }[]; status: PuzzleStatus }[],
+  url: string,
 ): string {
   const score = puzzles.reduce((sum, p) => sum + p.points, 0)
   const rows = puzzles.map((p) => {
@@ -589,5 +590,5 @@ export function shareText(
     const pad = '⬛'.repeat(Math.max(0, MAX_GUESSES - p.guesses.length))
     return `${KIND_INFO[p.kind].emoji} ${squares}${pad}${p.status.solved ? '' : ' ✗'}`
   })
-  return [`TFTordle #${number} · ${score}/${puzzles.length * MAX_GUESSES}`, ...rows].join('\n')
+  return [`TFTordle #${number} · ${score}/${puzzles.length * MAX_GUESSES}`, ...rows, url].join('\n')
 }

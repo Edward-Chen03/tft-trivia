@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { useGame, type GameSession } from '../backend/useGame'
-import { asset } from '../data/api'
+import { asset, SITE_URL } from '../data/api'
 import { formatDateKey, puzzleNumber } from '../daily/date'
 import type { ChoiceView, PuzzleView as Puzzle, TftordleView } from '../daily/engine'
 import { useCountdown, useToday } from '../daily/hooks'
@@ -494,7 +494,7 @@ function DailyStats({ view, allDone, results, onExplore }: DailyStatsProps) {
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(shareText(view.number, view.puzzles))
+      await navigator.clipboard.writeText(shareText(view.number, view.puzzles, `${SITE_URL}#tftordle`))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {

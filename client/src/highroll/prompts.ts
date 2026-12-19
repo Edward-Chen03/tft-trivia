@@ -373,10 +373,10 @@ export function totalScore(results: PromptResult[]): number {
   return results.reduce((sum, r) => sum + r.points, 0)
 }
 
-export function shareHighroll(number: number, answers: (Answer | null)[]): string {
+export function shareHighroll(number: number, answers: (Answer | null)[], url: string): string {
   const score = answers.reduce((sum, a) => sum + (a?.points ?? 0), 0)
   const squares = answers.map((a) => (!a ? '⬛' : a.jackpot ? '⭐' : TIER_INFO[a.tier].emoji)).join('')
-  return `TFT Highroll #${number} · ${score} pts · ${rankFor(score).name}\n${squares}`
+  return `TFT Highroll #${number} · ${score} pts · ${rankFor(score).name}\n${squares}\n${url}`
 }
 
 /** Reorder helper kept separate so the UI can show a few examples of each end. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useGame, type GameSession } from '../backend/useGame'
-import { asset } from '../data/api'
+import { asset, SITE_URL } from '../data/api'
 import { formatDateKey, puzzleNumber } from '../daily/date'
 import { useCountdown, useToday } from '../daily/hooks'
 import { statsFrom, type DayResult } from '../game/stats'
@@ -418,7 +418,7 @@ function DailyStats({ view, results }: { view: HighrollView; results: DayResult[
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(shareHighroll(view.number, view.done.map((p) => p.answer)))
+      await navigator.clipboard.writeText(shareHighroll(view.number, view.done.map((p) => p.answer), SITE_URL))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {

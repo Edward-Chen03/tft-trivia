@@ -167,9 +167,10 @@ describe('scoring helpers', () => {
   it('builds a share line with one square per prompt', () => {
     const day = year[0]
     const answers = day.prompts.map((p, i) => (i === 0 ? p.answers.find((a) => a.jackpot)! : null))
-    const text = shareHighroll(1, answers)
+    const text = shareHighroll(1, answers, 'https://site/')
     expect(text.split('\n')[0]).toBe(`TFT Highroll #1 · ${JACKPOT_POINTS} pts · Silver`)
     expect([...text.split('\n')[1]]).toEqual(['⭐', '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
+    expect(text.split('\n')[2]).toBe('https://site/')
   })
 })
 

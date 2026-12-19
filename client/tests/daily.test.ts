@@ -196,10 +196,11 @@ describe('scoring', () => {
       i === 0 ? [p.answer] : p.options.filter((o) => o.label !== p.answer).slice(0, 6).map((o) => o.label),
     )
     const view = tftordleEngine.view(d, { guesses }, 0)
-    const text = shareText(view.number, view.puzzles)
+    const text = shareText(view.number, view.puzzles, 'https://site/#tftordle')
     const lines = text.split('\n')
     expect(lines[0]).toBe('TFTordle #1 · 6/42')
-    expect(lines).toHaveLength(8)
+    expect(lines).toHaveLength(9)
+    expect(lines[8]).toBe('https://site/#tftordle')
     expect(lines[1]).toContain('🟩⬛⬛⬛⬛⬛')
     expect(lines[2]).toContain('🟥🟥🟥🟥🟥🟥 ✗')
   })

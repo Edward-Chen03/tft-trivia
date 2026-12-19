@@ -1,0 +1,71 @@
+# Publishes the site to Cloudflare Pages after every push to main and every daily data update.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  # Commits made by the data job don't count as pushes, so follow that job instead.
+  workflow_run:
+    workflows: [Update TFT data]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy-site
+
+env:
+  # The Cloudflare Pages project, which is also the address: <project>.pages.dev
+  PROJECT: tft-rolldown-trivia
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      # The icons live in Git LFS, which has a monthly download limit, so keep them between runs.
+      - name: List icons
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-ids
+      - uses: actions/cache@v6
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-ids') }}
+          restore-keys: lfs-
+      - name: Download icons
+        run: rm .lfs-ids && git lfs pull
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+        working-directory: client
+
+      - name: Test and build
+        working-directory: client
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          # Without these the site would go live with no accounts or leaderboards.
+          : "${VITE_SUPABASE_URL:?Add this repository variable}" "${VITE_SUPABASE_PUBLISHABLE_KEY:?Add this repository variable}"
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Publish
+        working-directory: client
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Makes the project on the first run; after that it already exists.
+          npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+          npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
