@@ -4,7 +4,7 @@ import type { Choice, Question, QuestionKind, QuizImage } from './types'
 
 /**
  * Each generator builds one multiple-choice question from a set's data, or returns null
- * when the set can't support it (e.g. Set 19 has no trait data). Every generator must
+ * when the set can't support it (e.g. Set 19 launched without trait data). Every generator must
  * guarantee exactly one correct choice.
  */
 export type Generator = (set: SetData, rng: Rng) => Question | null
@@ -160,7 +160,8 @@ export const traitChampion: Generator = (set, rng) => {
   const built = withChoices(
     rng,
     champChoice(answer),
-    champs.filter((c) => !c.traits.includes(t.name)).map(champChoice),
+    // A champion whose traits aren't known might have this one too.
+    champs.filter((c) => c.traits.length > 0 && !c.traits.includes(t.name)).map(champChoice),
   )
   if (!built) return null
   return {
@@ -188,7 +189,7 @@ export const championAbility: Generator = (set, rng) => {
   })
   if (pool.length === 0) return null
   const c = pick(rng, pool)
-  const built = withChoices(rng, champChoice(c), champs.filter((o) => o !== c).map(champChoice))
+  const built = withChoices(rng, champChoice(c), champs.filter((o) => o !== c && o.ability?.name).map(champChoice))
   if (!built) return null
   return {
     kind: 'champion-ability',
@@ -235,7 +236,9 @@ export const itemRecipe: Generator = (set, rng) => {
   const built = withChoices(
     rng,
     itemChoice(it),
-    set.items.filter((o) => o.category === 'combined' && recipeKey(o) !== recipeKey(it)).map(itemChoice),
+    set.items
+      .filter((o) => o.category === 'combined' && o.composition.length === 2 && recipeKey(o) !== recipeKey(it))
+      .map(itemChoice),
   )
   if (!built) return null
   const ca = components.get(norm(a))

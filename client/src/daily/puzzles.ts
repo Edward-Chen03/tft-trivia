@@ -1,3 +1,4 @@
+import { presentable } from '../data/complete'
 import type { Champion, Item, SetData, SetSummary, Trait } from '../data/types'
 import {
   champions,
@@ -233,7 +234,7 @@ const traitPuzzle: Builder = (set, rng, { summary }) => {
     answerImage: t.icon,
     answerFacts: { units: members.length },
     options: uniqueOptions(
-      set.traits.map((o) => ({
+      set.traits.filter((o) => o.champions.length > 0).map((o) => ({
         label: o.name,
         image: o.icon,
         facts: { units: o.champions.filter((n) => champByName.has(n)).length },
@@ -291,6 +292,7 @@ const augmentPuzzle: Builder = (set, rng, { summary }) => {
       a.icon &&
       a.tier &&
       a.name.length >= 4 &&
+      !norm(`${TIER_NAMES[a.tier]} augment`).includes(norm(a.name)) && // "Silver Augment" is one
       descCount.get(norm(a.desc)) === 1 &&
       safeDesc(a.desc, augmentFamily(a.name)),
   )
@@ -311,7 +313,7 @@ const augmentPuzzle: Builder = (set, rng, { summary }) => {
     answer: a.name,
     answerImage: a.icon,
     answerFacts: { tier: a.tier },
-    options: uniqueOptions(set.augments.map((o) => ({ label: o.name, image: o.icon, facts: { tier: o.tier } }))),
+    options: uniqueOptions(set.augments.filter((o) => o.tier).map((o) => ({ label: o.name, image: o.icon, facts: { tier: o.tier } }))),
     clues,
     explanation: `${a.name} (${TIER_NAMES[a.tier!]}): ${firstSentence(a.desc)}`,
   }
@@ -473,16 +475,15 @@ export async function buildDaily(
   load: (id: string) => Promise<SetData>,
   seed = date,
 ): Promise<DailyPuzzles> {
-  const eligible = summaries.filter((s) => !s.partial)
   const used = new Set<string>()
   const puzzles: Puzzle[] = []
 
   for (const kind of PUZZLE_ORDER) {
     const rng = createRng(hashString(`${seed}:${kind}`))
-    const order = shuffle(rng, eligible)
+    const order = shuffle(rng, summaries)
     const tryOrder = [...order.filter((s) => !used.has(s.id)), ...order.filter((s) => used.has(s.id))]
     for (const summary of tryOrder) {
-      const puzzle = BUILDERS[kind](await load(summary.id), rng, { summaries, summary })
+      const puzzle = BUILDERS[kind](presentable(await load(summary.id)), rng, { summaries, summary })
       if (puzzle) {
         used.add(summary.id)
         puzzles.push(puzzle)

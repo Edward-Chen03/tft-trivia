@@ -127,7 +127,7 @@ const championWithTraitEver: Template = (index, rng) => {
 
 /** "Name a 4-cost champion from Set 4 (Fates)" */
 const championCostInSet: Template = (index, rng) => {
-  const set = pick(rng, index.sets)
+  const set = pick(rng, index.sets.filter((s) => s.full.includes('champion')))
   const cost = pick(rng, [1, 2, 3, 4, 5])
   const champs = index.champions.filter((c) => c.sets[set.id]?.c === cost)
   if (champs.length < 7) return null
@@ -140,7 +140,7 @@ const championCostInSet: Template = (index, rng) => {
 
 /** "Name a Bruiser from Set 9 (Runeterra Reforged)" */
 const championTraitInSet: Template = (index, rng) => {
-  const set = pick(rng, index.sets)
+  const set = pick(rng, index.sets.filter((s) => s.full.includes('champion')))
   const byTrait = new Map<string, HighrollIndex['champions']>()
   for (const c of index.champions) for (const t of c.sets[set.id]?.t ?? []) byTrait.set(t, [...(byTrait.get(t) ?? []), c])
   const traits = [...byTrait.entries()].filter(([, cs]) => cs.length >= 5)
@@ -178,7 +178,7 @@ const championEverCost: Template = (index, rng) => {
 
 /** "Name a trait from Set 6 (Gizmos & Gadgets)" */
 const traitInSet: Template = (index, rng) => {
-  const set = pick(rng, index.sets)
+  const set = pick(rng, index.sets.filter((s) => s.full.includes('champion')))
   const traits = index.traits.filter((t) => t.sets.includes(set.id))
   if (traits.length < 10) return null
   return {
@@ -203,7 +203,7 @@ const itemWithComponent: Template = (index, rng) => {
 
 /** "Name a Prismatic augment from Set 11 (Inkborn Fables)" */
 const augmentInSet: Template = (index, rng) => {
-  const sets = index.sets.filter((s) => index.augments.some((a) => a.tiers[s.id]))
+  const sets = index.sets.filter((s) => s.full.includes('augment'))
   if (!sets.length) return null
   const set = pick(rng, sets)
   const tier = pick(rng, [2, 3])

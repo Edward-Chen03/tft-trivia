@@ -56,11 +56,11 @@ class UpdateTest(unittest.TestCase):
         new = copy.deepcopy(SET)
         new['champions'][0]['cost'] = 5
         results, left = self.run_main(new)
-        self.assertEqual((results['changed'], results['dailies'], results['title'], left), ('true', 'false', '', new))
+        self.assertEqual((results['changed'], results['title'], left), ('true', '', new))
 
-    def test_full_data_joins_the_dailies(self):
+    def test_full_data_is_announced(self):
         results, _ = self.run_main({**SET, 'partial': False})
-        self.assertEqual((results['changed'], results['dailies']), ('true', 'true'))
+        self.assertEqual(results['changed'], 'true')
         self.assertIn('Full data', results['title'])
 
     def test_broken_data_stops_the_run(self):

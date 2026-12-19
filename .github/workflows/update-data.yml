@@ -72,7 +72,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          REPLACE: ${{ (steps.data.outputs.dailies == 'true' || inputs.replace_future) && '--replace-future' || '' }}
+          REPLACE: ${{ (steps.data.outputs.changed == 'true' || inputs.replace_future) && '--replace-future' || '' }}
         run: npm run dailies -- $REPLACE
 
       - name: Open an issue if something needs a person

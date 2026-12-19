@@ -43,6 +43,34 @@ describe('daily puzzles', () => {
     }
   })
 
+  it('uses the complete parts of a half-updated set, and nothing else', async () => {
+    // Set 19 launched with names and pictures but no traits, recipes or tiers.
+    const bare = async (id: string): Promise<SetData> => {
+      const set = await load(id)
+      if (id !== '13') return set
+      return {
+        ...set,
+        champions: set.champions.map((c) => ({ ...c, traits: [], ability: null })),
+        traits: set.traits.map((t) => ({ ...t, desc: '', champions: [], breakpoints: [] })),
+        augments: set.augments.map((a) => ({ ...a, tier: null })),
+      }
+    }
+    const days = await Promise.all(dates.slice(0, 200).map((d) => buildDaily(d, summaries, bare)))
+    const kinds = new Set(days.flatMap((d) => d.puzzles.filter((p) => p.setId === '13').map((p) => p.kind)))
+    expect([...kinds].sort()).toEqual(['icon', 'item'])
+    for (const day of days) {
+      expect(day.puzzles).toHaveLength(7)
+      for (const p of day.puzzles) {
+        for (const o of p.options) {
+          expect(o.image, `${p.setLabel} ${o.label}`).toBeTruthy()
+          expect(o.label).not.toMatch(/[<>@]|%i:/)
+          if (p.kind === 'augment') expect(o.facts?.tier).toBeTruthy()
+          if (p.kind === 'trait') expect(o.facts?.units).toBeGreaterThan(0)
+        }
+      }
+    }
+  })
+
   it('is the same puzzle for the same date, and changes day to day', async () => {
     const again = await buildDaily(dates[10], summaries, load)
     expect(JSON.stringify(again)).toBe(JSON.stringify(year[10]))

@@ -30,15 +30,33 @@ def key(name):
     return re.sub(r'[^a-z0-9]', '', name.lower())
 
 
+def readable(name):
+    """Some entries have raw game code for a name: '<b>Spend all %i:Set16Ixtal%'."""
+    return not re.search(r'[<>@{}]|%i:', name)
+
+
+def full_kinds(data):
+    """What this set is complete enough for "name a ... from Set X" prompts, where a valid answer we
+    don't know about would be marked wrong. A few augments without a tier are never offered to players."""
+    champs = [c for c in data['champions'] if 1 <= (c['cost'] or 0) <= 5]
+    augments = [a for a in data['augments'] if readable(a['name'])]
+    out = []
+    if champs and all(c['traits'] for c in champs):
+        out.append('champion')
+    if augments and sum(not a.get('tier') for a in augments) <= len(augments) * 0.25:
+        out.append('augment')
+    return out
+
+
 def main():
     summaries = json.loads((DATA / 'sets' / 'index.json').read_text(encoding='utf-8'))['sets']
-    summaries = [s for s in summaries if not s['partial']]
     summaries.sort(key=lambda s: (s['released'], float(s['id'])))
 
-    champions, traits, items, augments = {}, {}, {}, {}
+    champions, traits, items, augments, full = {}, {}, {}, {}, {}
     for s in summaries:
         sid = s['id']
         data = json.loads((DATA / 'sets' / f'{sid}.json').read_text(encoding='utf-8'))
+        full[sid] = full_kinds(data)
         trait_icons = {t['name']: t.get('icon') for t in data['traits']}
 
         for c in data['champions']:
@@ -68,7 +86,7 @@ def main():
                 entry['sets'].append(sid)
 
         for a in data['augments']:
-            if not a.get('tier') or not a.get('desc'):
+            if not a.get('tier') or not a.get('desc') or not readable(a['name']):
                 continue
             entry = augments.setdefault(key(a['name']), {'name': a['name'], 'icon': None, 'tiers': {}, 'sets': []})
             entry['icon'] = a.get('icon') or entry['icon']
@@ -77,7 +95,8 @@ def main():
                 entry['sets'].append(sid)
 
     out = {
-        'sets': [{'id': s['id'], 'name': s['name'], 'released': s['released']} for s in summaries],
+        'sets': [{'id': s['id'], 'name': s['name'], 'released': s['released'], 'full': full[s['id']]}
+                 for s in summaries if full[s['id']]],
         'champions': sorted(champions.values(), key=lambda e: e['name']),
         'traits': sorted(traits.values(), key=lambda e: e['name']),
         'items': sorted(items.values(), key=lambda e: e['name']),

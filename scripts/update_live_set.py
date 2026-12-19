@@ -55,7 +55,7 @@ def main():
     newest = b.set_number(b.ddragon_champions(b.newest_ddragon()))
     if newest != live['set']:
         return output(
-            changed='false', dailies='false', title=f'New TFT set: Set {newest}',
+            changed='false', title=f'New TFT set: Set {newest}',
             body=f"Riot's data now has Set {newest}, so Set {live['id']} is no longer being updated. In scripts/set_meta.py, "
                  f"give Set {live['id']} its final patch and add Set {newest} (name, release month, accent colour, mechanic) as the live set.")
 
@@ -68,7 +68,7 @@ def main():
     if content(old) == content(new):
         for f, data in before.items():
             f.write_bytes(data)
-        return output(changed='false', dailies='false', title='', body='')
+        return output(changed='false', title='', body='')
 
     if bad := problems(old, new):
         sys.exit('Not publishing the new data: ' + '; '.join(bad))
@@ -76,9 +76,8 @@ def main():
     filled_in = old['partial'] and not new['partial']
     output(
         changed='true',
-        dailies=str(not new['partial']).lower(),  # partial sets aren't used in the daily games
         title=f"Full data for Set {live['id']} has arrived" if filled_in else '',
-        body=f"Set {live['id']} now has traits, stats and abilities, and has joined the daily games. Have a look through it, "
+        body=f"Set {live['id']} now has traits, stats and abilities, so the games can use all of it. Have a look through it, "
              'and add its mechanic to scripts/set_meta.py if it is still missing.' if filled_in else '',
     )
 

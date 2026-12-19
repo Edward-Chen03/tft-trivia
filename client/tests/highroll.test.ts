@@ -44,6 +44,13 @@ describe('daily prompts', () => {
     expect(days.size).toBe(DAYS)
   })
 
+  it('only asks for lists from sets complete enough to know every answer', () => {
+    for (const p of year.flatMap((d) => d.prompts)) {
+      const set = index.sets.find((s) => p.text.includes(`Set ${s.id} (`))
+      if (set) expect(set.full, p.text).toContain(p.kind === 'augment' ? 'augment' : 'champion')
+    }
+  })
+
   it('mixes prompt kinds', () => {
     for (const day of year) {
       expect(new Set(day.prompts.map((p) => p.kind)).size, day.date).toBeGreaterThanOrEqual(3)

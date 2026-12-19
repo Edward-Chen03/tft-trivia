@@ -1,3 +1,4 @@
+import { presentable } from '../data/complete'
 import type { SetData, SetSummary } from '../data/types'
 import { GENERATORS, setMechanic } from './generators'
 import { pick, weightedPick, type Rng } from './rng'
@@ -17,8 +18,9 @@ interface QuizOptions {
  * set. The same subject is never asked twice and the same question type never twice in a row.
  * May return fewer than `count` questions if the data runs out.
  */
-export function generateQuiz(sets: SetData[], { count = QUIZ_LENGTH, rng, summaries }: QuizOptions): Question[] {
-  if (sets.length === 0) return []
+export function generateQuiz(loaded: SetData[], { count = QUIZ_LENGTH, rng, summaries }: QuizOptions): Question[] {
+  if (loaded.length === 0) return []
+  const sets = loaded.map(presentable)
   const questions: Question[] = []
   const used = new Set<string>()
   let lastKind: QuestionKind | null = null
@@ -40,10 +42,10 @@ export function generateQuiz(sets: SetData[], { count = QUIZ_LENGTH, rng, summar
   return questions
 }
 
-/** Sets a quiz can draw from: one set, or every set with full data. */
+/** Sets a quiz can draw from: one set, or all of them. */
 export function quizSetIds(selection: string, summaries: SetSummary[]): string[] {
   if (selection !== 'all') return [selection]
-  return summaries.filter((s) => !s.partial).map((s) => s.id)
+  return summaries.map((s) => s.id)
 }
 
 /** For All Sets mode: only load as many sets as there are questions. */

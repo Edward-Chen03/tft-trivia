@@ -123,8 +123,27 @@ describe.each(sets.map((s) => [s.id, s] as const))('set %s', (_id, set) => {
 describe('all sets mode', () => {
   const full = sets.filter((s) => quizSetIds('all', summaries).includes(s.id))
 
-  it('excludes partial sets', () => {
-    expect(full.length).toBe(summaries.length - summaries.filter((s) => s.partial).length)
+  it('skips what has missing information, not the whole set', () => {
+    // Knock a different field out of every few entries, as in a half-updated set.
+    const set = sets.find((s) => s.id === '13')!
+    const bare = {
+      ...set,
+      champions: set.champions.map((c, i) => (i % 3 === 0 ? { ...c, traits: [], ability: null } : i % 7 === 0 ? { ...c, icon: null } : c)),
+      items: set.items.map((it, i) => (i % 3 === 0 ? { ...it, composition: [], desc: '' } : it)),
+      augments: set.augments.map((a, i) => (i % 3 === 0 ? { ...a, name: '<b>Spend all %i:Set13%</b>' } : a)),
+    }
+    const unknown = new Set(bare.champions.filter((c) => !c.traits.length || !c.icon).map((c) => c.name))
+    for (let seed = 0; seed < 60; seed++) {
+      const quiz = generateQuiz([bare], { rng: createRng(seed) })
+      expect(quiz).toHaveLength(10)
+      for (const q of quiz) {
+        checkShape(q)
+        expect(JSON.stringify(q)).not.toContain('%i:')
+        if (q.kind !== 'trait-champion' && q.kind !== 'champion-ability') continue
+        const wrong = q.choices.filter((_, i) => i !== q.answer)
+        for (const c of wrong) expect(unknown.has(c.label), `${q.prompt} ${c.label}`).toBe(false)
+      }
+    }
   })
 
   it('builds quizzes mixing sets, with cross-set questions', () => {
