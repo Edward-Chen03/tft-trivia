@@ -1,13 +1,14 @@
 import { puzzleNumber } from '../daily/date'
 import type { Engine } from '../game/engine'
 import {
-  examples,
   judge,
+  scoreAnswers,
   SECONDS_PER_PROMPT,
   totalScore,
   type Answer,
   type EntityKind,
   type HighrollDay,
+  type HighrollPrompt,
   type Judgement,
   type NamePools,
   type PromptResult,
@@ -30,15 +31,14 @@ export type HighrollAction =
   | { type: 'answer'; text: string }
   | { type: 'timeout' }
 
-/** A finished prompt, with its answers revealed */
+/** A finished prompt */
 export interface PromptOutcome {
   text: string
   kind: EntityKind
   answer: Answer | null
   points: number
-  validAnswers: number
-  common: Answer[]
-  rare: Answer[]
+  /** Every valid answer, most common first. Only sent once the whole game is over. */
+  answers?: Answer[]
 }
 
 export interface HighrollView {
@@ -63,6 +63,9 @@ function explain({ reason, names }: Extract<Judgement, { ok: false }>, typed: st
   return `"${typed}" isn't ${kind === 'item' || kind === 'augment' ? 'an' : 'a'} ${kind} we know. Check the spelling?`
 }
 
+/** Graded here rather than when the day was stored, so days stored under older rules score the same. */
+const graded = (prompt: HighrollPrompt): HighrollPrompt => ({ ...prompt, answers: scoreAnswers(prompt.answers) })
+
 export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollAction, HighrollView> = {
   empty: { results: [], startedAt: null },
 
@@ -79,7 +82,7 @@ export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollActi
     if (action.type === 'timeout') return { state: miss() }
     if (action.type === 'answer') {
       if (now - startedAt > PROMPT_MS + GRACE_MS) return { state: miss() }
-      const prompt = content.prompts[results.length]
+      const prompt = graded(content.prompts[results.length])
       const verdict = judge(prompt, action.text, content.pools)
       if (verdict.ok) return { state: finish({ answer: verdict.answer.name, points: verdict.answer.points }) }
       return { state, message: explain(verdict, action.text.trim(), prompt.kind) }
@@ -88,20 +91,20 @@ export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollActi
   },
 
   view(content, { results, startedAt }, now) {
+    const over = results.length >= content.prompts.length
     const playing = startedAt !== null ? content.prompts[results.length] : undefined
     return {
       date: content.date,
       number: puzzleNumber(content.date),
       total: content.prompts.length,
       done: results.map((r, i) => {
-        const p = content.prompts[i]
+        const p = graded(content.prompts[i])
         return {
           text: p.text,
           kind: p.kind,
           answer: p.answers.find((a) => a.name === r.answer) ?? null,
           points: r.points,
-          validAnswers: p.answers.length,
-          ...examples(p),
+          answers: over ? p.answers : undefined,
         }
       }),
       current: playing

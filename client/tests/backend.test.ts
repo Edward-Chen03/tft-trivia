@@ -5,7 +5,7 @@ import { generateHighroll, generateTftordle } from '../scripts/generate'
 import { addDays } from '../src/daily/date'
 import type { TftordleView } from '../src/daily/engine'
 import type { DailyPuzzles } from '../src/daily/puzzles'
-import { GRACE_MS, type HighrollContent, type HighrollView } from '../src/highroll/engine'
+import { GRACE_MS, highrollEngine, type HighrollContent, type HighrollView } from '../src/highroll/engine'
 import { SECONDS_PER_PROMPT } from '../src/highroll/prompts'
 import type { GameId } from '../src/game/play'
 import { dateStatus, handlePlay } from '../src/game/server'
@@ -81,6 +81,23 @@ describe('what the server reveals', () => {
     expect(started.view.current).toMatchObject({ text: highroll.prompts[0].text, remainingMs: SECONDS_PER_PROMPT * 1000 })
     expect(JSON.stringify(started)).not.toContain(highroll.prompts[0].answers[0].name)
     expect(JSON.stringify(started)).not.toContain(highroll.prompts[1].text)
+  })
+
+  it('scores days stored under older rules by the current ones', () => {
+    const stored = { ...highroll, prompts: highroll.prompts.map((p) => ({ ...p, answers: p.answers.map((a) => ({ ...a, points: 7, tier: 2, jackpot: true })) })) }
+    const state = { results: highroll.prompts.map(() => ({ answer: null, points: 0 })), startedAt: null }
+    const view = highrollEngine.view(stored as unknown as HighrollContent, state, NOW)
+    expect(view.done.map((p) => p.answers)).toEqual(highroll.prompts.map((p) => p.answers))
+  })
+
+  it('lists every valid Highroll answer only once all the prompts are over', async () => {
+    const user = await t.addUser()
+    for (let i = 0; i < 7; i++) {
+      await playHighroll(user, { type: 'start' })
+      const { view } = await playHighroll(user, { type: 'timeout' })
+      expect(view.done).toHaveLength(i + 1)
+      for (const [n, p] of view.done.entries()) expect(p.answers).toEqual(i < 6 ? undefined : highroll.prompts[n].answers)
+    }
   })
 
   it('keeps TFTordle answers and locked clues back until the puzzle is over', async () => {

@@ -9,16 +9,15 @@ import { distance, match, squash } from '../src/highroll/match'
 import {
   buildHighroll,
   buildSetHighroll,
-  JACKPOT_POINTS,
   judge,
   namePools,
   PROMPTS_PER_DAY,
   rankFor,
   scoreAnswers,
   shareHighroll,
+  TIER_INFO,
   type HighrollPrompt,
 } from '../src/highroll/prompts'
-import { createRng } from '../src/quiz/rng'
 
 const index = JSON.parse(
   readFileSync(fileURLToPath(new URL('../public/data/highroll.json', import.meta.url)), 'utf-8'),
@@ -100,35 +99,49 @@ describe('daily prompts', () => {
     }
   })
 
+  it('shows champions as they looked in a set where they fit the prompt', () => {
+    const champions = new Map(index.champions.map((c) => [c.name, c]))
+    const seen = new Set<string>()
+    for (const p of year.flatMap((d) => d.prompts)) {
+      const trait = p.text.match(/has been an? (.+) in any set$/)?.[1]
+      const cost = p.text.match(/has been a (\d)-cost in at least one set$/)?.[1]
+      if (!trait && !cost) continue
+      seen.add(trait ? 'trait' : 'cost')
+      for (const a of p.answers) {
+        const c = champions.get(a.name)!
+        const pictures = Object.entries(c.sets)
+          .filter(([, s]) => (trait ? s.t.includes(trait) : s.c === Number(cost)))
+          .map(([id]) => c.icons?.[id] ?? c.icon)
+        expect(pictures, `${p.text}: ${a.name}`).toContain(a.image)
+      }
+    }
+    expect(seen.size).toBe(2)
+  })
+
   it('mixes prompt kinds', () => {
     for (const day of year) {
       expect(new Set(day.prompts.map((p) => p.kind)).size, day.date).toBeGreaterThanOrEqual(3)
     }
   })
 
-  it('scores answers by rarity with exactly one jackpot', () => {
+  it('gives every answer the standard points of its tier, and rarer answers never less', () => {
+    const tiers = new Set<number>()
     for (const p of year.flatMap((d) => d.prompts)) {
       expect(p.answers.length, p.text).toBeGreaterThanOrEqual(5)
       expect(new Set(p.answers.map((a) => squash(a.name))).size, p.text).toBe(p.answers.length)
-      const jackpots = p.answers.filter((a) => a.jackpot)
-      expect(jackpots, p.text).toHaveLength(1)
-      const fewest = Math.min(...p.answers.map((a) => a.appearances))
-      expect(jackpots[0].appearances, p.text).toBe(fewest)
-      expect(jackpots[0].points).toBe(JACKPOT_POINTS)
-      for (const a of p.answers) {
-        if (a.jackpot) continue
-        expect(a.points, p.text).toBeGreaterThanOrEqual(10)
-        expect(a.points, p.text).toBeLessThanOrEqual(100)
+      for (const [i, a] of p.answers.entries()) {
+        tiers.add(a.tier)
+        expect(a.points, p.text).toBe(TIER_INFO[a.tier].points)
+        const prev = p.answers[i - 1]
+        if (!prev) continue
+        expect(a.appearances, p.text).toBeLessThanOrEqual(prev.appearances)
+        expect(a.tier, p.text).toBeGreaterThanOrEqual(prev.tier)
+        if (a.appearances === prev.appearances) expect(a.tier, p.text).toBe(prev.tier)
       }
-      // Rarer (fewer appearances) always scores more, jackpot aside. Answers are sorted most common first.
-      const regular = p.answers.filter((a) => !a.jackpot)
-      for (let i = 1; i < regular.length; i++) {
-        const [prev, cur] = [regular[i - 1], regular[i]]
-        expect(cur.appearances, p.text).toBeLessThanOrEqual(prev.appearances)
-        if (cur.appearances < prev.appearances) expect(cur.points, p.text).toBeGreaterThan(prev.points)
-        else expect(cur.points, p.text).toBe(prev.points)
-      }
+      // Prismatic stays special: never more than 30% of the answers.
+      expect(p.answers.filter((a) => a.tier === 7).length / p.answers.length, p.text).toBeLessThanOrEqual(0.3)
     }
+    expect([...tiers].sort()).toEqual([1, 3, 4, 5, 7])
   })
 
   it('accepts every answer typed exactly', () => {
@@ -142,20 +155,17 @@ describe('daily prompts', () => {
 })
 
 describe('scoring helpers', () => {
-  it('gives tied appearances the same points', () => {
-    const answers = scoreAnswers(
-      [
-        { name: 'A', image: null, appearances: 10 },
-        { name: 'B', image: null, appearances: 5 },
-        { name: 'C', image: null, appearances: 5 },
-        { name: 'D', image: null, appearances: 1 },
-      ],
-      createRng(1),
-    )
-    const pts = Object.fromEntries(answers.map((a) => [a.name, a.points]))
-    expect(pts.A).toBe(10)
-    expect(pts.B).toBe(pts.C)
-    expect(pts.D).toBe(JACKPOT_POINTS)
+  const tiersFor = (...appearances: number[]) =>
+    scoreAnswers(appearances.map((n, i) => ({ name: `${i}`, image: null, appearances: n }))).map((a) => a.tier)
+
+  it('sorts answers into 1, 3, 4, 5 and 7-cost rarities', () => {
+    expect(tiersFor(9, 7, 5, 3, 1)).toEqual([1, 1, 3, 5, 7])
+    expect(tiersFor(8, 7, 6, 5, 4, 3, 2, 1)).toEqual([1, 1, 1, 3, 4, 4, 5, 7])
+    expect(tiersFor(10, 5, 5, 1)).toEqual([1, 3, 3, 7])
+  })
+
+  it("doesn't make a big tie for rarest Prismatic", () => {
+    expect(tiersFor(3, 1, 1, 1, 1)).toEqual([1, 4, 4, 4, 4])
   })
 
   it('maps scores to ranks', () => {
@@ -166,10 +176,10 @@ describe('scoring helpers', () => {
 
   it('builds a share line with one square per prompt', () => {
     const day = year[0]
-    const answers = day.prompts.map((p, i) => (i === 0 ? p.answers.find((a) => a.jackpot)! : null))
-    const text = shareHighroll(1, answers, 'https://site/')
-    expect(text.split('\n')[0]).toBe(`TFT Highroll #1 · ${JACKPOT_POINTS} pts · Silver`)
-    expect([...text.split('\n')[1]]).toEqual(['⭐', '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
+    const answers = day.prompts.map((p, i) => (i === 0 ? p.answers.at(-1)! : null))
+    const text = shareHighroll(1, 150, answers, 'https://site/')
+    expect(text.split('\n')[0]).toBe('TFT Highroll #1 · 150 pts · Silver')
+    expect([...text.split('\n')[1]]).toEqual([TIER_INFO[answers[0]!.tier].emoji, '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
     expect(text.split('\n')[2]).toBe('https://site/')
   })
 })
@@ -227,7 +237,6 @@ describe('answer matching', () => {
   it('asks which one when a short name could be several valid answers', () => {
     const answers = scoreAnswers(
       ["Protector's Vow", "Protector's Chestguard", 'Crownguard'].map((name) => ({ name, image: null, appearances: 1 })),
-      createRng(1),
     )
     const prompt: HighrollPrompt = { id: 't', kind: 'item', text: 'test', answers }
     expect(judge(prompt, 'protectors', pools)).toMatchObject({ ok: false, reason: 'unclear' })
@@ -242,7 +251,6 @@ describe('answer matching', () => {
       text: 'test',
       answers: scoreAnswers(
         ['Ahri', 'Jinx', 'Lux', 'Zed', 'Vi'].map((name) => ({ name, image: null, appearances: 1 })),
-        createRng(2),
       ),
     }
     expect(judge(prompt, 'ahri', pools).ok).toBe(true)

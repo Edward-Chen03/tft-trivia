@@ -27,7 +27,7 @@ const generate = (game: GameId, date: string) => (game === 'highroll' ? generate
 
 async function preview(date: string) {
   for (const p of generateHighroll(date).prompts) {
-    console.log(`Highroll  ${p.text}  (${p.answers.length} answers, rarest: ${p.answers.find((a) => a.jackpot)!.name})`)
+    console.log(`Highroll  ${p.text}  (${p.answers.length} answers, rarest: ${p.answers.at(-1)!.name})`)
   }
   for (const p of (await generateTftordle(date)).puzzles) {
     console.log(`TFTordle  ${p.kind} ${p.setLabel ?? ''} => ${p.answer}`)

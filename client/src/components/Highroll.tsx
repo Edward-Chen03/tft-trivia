@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useGame, type GameSession } from '../backend/useGame'
 import { asset, SITE_URL } from '../data/api'
 import { formatDateKey, puzzleNumber } from '../daily/date'
 import { useCountdown, useToday } from '../daily/hooks'
 import { statsFrom, type DayResult } from '../game/stats'
 import type { HighrollView, PromptOutcome } from '../highroll/engine'
-import { RANKS, rankFor, SECONDS_PER_PROMPT, shareHighroll, TIER_INFO, type Answer, type Tier } from '../highroll/prompts'
+import { RANKS, rankFor, SECONDS_PER_PROMPT, shareHighroll, TIER_INFO, TIERS, type Answer, type Tier } from '../highroll/prompts'
 import { GameIcon } from './GameIcon'
 import { PlayerNote } from './PlayerNote'
 import './Highroll.css'
@@ -17,6 +17,7 @@ interface HighrollProps {
   onProfile: () => void
 }
 
+const pointsOf = (done: PromptOutcome[]) => done.reduce((sum, p) => sum + p.points, 0)
 const isFinished = (view: HighrollView) => view.done.length >= view.total
 
 /** The daily game. */
@@ -50,7 +51,7 @@ interface HighrollBoardProps {
   note?: ReactNode
   /** Under the list of answers at the end */
   results: (view: HighrollView) => ReactNode
-  /** For a round that can start by itself: still show the last prompt's answers before the results */
+  /** For a round that can start by itself: still show the last answer's rarity before the results */
   startsRevealed?: boolean
 }
 
@@ -58,6 +59,8 @@ interface HighrollBoardProps {
 export function HighrollBoard({ session, kicker, intro, note, results, startsRevealed = false }: HighrollBoardProps) {
   const { view, receivedAt, error, busy, act } = session
   const [revealOpen, setRevealOpen] = useState(startsRevealed)
+  /** How many answers have had their rarity shown, so the ladder doesn't give one away early */
+  const [shown, setShown] = useState(0)
   const [startError, setStartError] = useState<string | null>(null)
 
   if (error) return <p className="hr-status">{error}</p>
@@ -65,12 +68,13 @@ export function HighrollBoard({ session, kicker, intro, note, results, startsRev
 
   const { done, current } = view
   const finished = isFinished(view)
-  const score = done.reduce((sum, p) => sum + p.points, 0)
 
   const start = async () => {
-    setRevealOpen(true) // so the last prompt's answers are shown before the results
+    setRevealOpen(true) // so the last answer's rarity is shown before the results
     setStartError(await act({ type: 'start' }))
   }
+  const rolling = !current && !!done.at(-1)?.answer && (revealOpen || !finished) && shown < done.length
+  const settled = rolling ? done.slice(0, -1) : done
   const advance = () => (finished ? setRevealOpen(false) : void start())
 
   let body: ReactNode
@@ -95,11 +99,11 @@ export function HighrollBoard({ session, kicker, intro, note, results, startsRev
     )
   } else if (revealOpen || !finished) {
     body = (
-      <Reveal outcome={done[done.length - 1]} number={done.length} total={view.total} last={finished} busy={busy} onNext={advance} />
+      <Reveal outcome={done[done.length - 1]} number={done.length} total={view.total} last={finished} busy={busy} onShown={() => setShown(done.length)} onNext={advance} />
     )
   } else {
     body = (
-      <Results kicker={kicker} view={view} score={score} note={note}>
+      <Results kicker={kicker} view={view} score={pointsOf(done)} note={note}>
         {results(view)}
       </Results>
     )
@@ -115,7 +119,7 @@ export function HighrollBoard({ session, kicker, intro, note, results, startsRev
           </p>
         )}
       </div>
-      <Ladder score={score} answered={done.length} total={view.total} />
+      <Ladder score={pointsOf(settled)} answered={settled.length} total={view.total} />
     </section>
   )
 }
@@ -142,16 +146,14 @@ function Intro({ kicker, total, busy, onStart, children }: IntroProps) {
       </p>
       <p className="hr-intro__how">
         Each prompt asks you to name something from TFT: a champion, trait, item or augment. Any valid answer counts,
-        but the fewer sets it has appeared in, the more it's worth. Find the rarest answer to hit the{' '}
-        <strong>⭐⭐⭐</strong>.
+        but the fewer sets it has appeared in, the more it's worth.
       </p>
       <ul className="hr-legend" aria-label="Rarity tiers">
-        {([1, 2, 3, 4, 5] as Tier[]).map((t) => (
+        {TIERS.map((t) => (
           <li key={t} className={`hr-tier hr-tier--${t}`}>
-            {TIER_INFO[t].name}
+            {TIER_INFO[t].name} +{TIER_INFO[t].points}
           </li>
         ))}
-        <li className="hr-tier hr-tier--jackpot">⭐⭐⭐ 150</li>
       </ul>
       <button type="button" className="btn-primary hr-intro__start" onClick={onStart} disabled={busy} autoFocus>
         Start rolling
@@ -295,12 +297,103 @@ function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }
 
 // --------------------------------------------------------------------------- reveal
 
-function AnswerChip({ answer }: { answer: Answer }) {
+/** Until the server has the current rules, it can still send the old tier 2. */
+const tierOf = ({ tier }: Answer): Tier => (TIER_INFO[tier] ? tier : ((tier + 1) as Tier))
+
+function AnswerChip({ answer, mine = false }: { answer: Answer; mine?: boolean }) {
   return (
-    <span className={`hr-chip hr-tier--${answer.jackpot ? 'jackpot' : answer.tier}`}>
-      {answer.image && <img src={asset(answer.image)} alt="" />}
+    <span className={`hr-chip hr-tier--${tierOf(answer)}${mine ? ' hr-chip--mine' : ''}`}>
+      {answer.image && <img src={asset(answer.image)} alt="" loading="lazy" />}
       {answer.name}
     </span>
+  )
+}
+
+/** Sparks thrown out when the rarity lands. */
+const SPARKS: Record<Tier, number> = { 1: 0, 3: 12, 4: 20, 5: 28, 7: 40 }
+/** Times through all the colours before the rarity lands: longer for rarer answers, none for common ones. */
+const SPINS: Record<Tier, number> = { 1: 0, 3: 1, 4: 2, 5: 3, 7: 4 }
+
+/** The tier colour to show right now: it runs through them all, slowing down, and stops on `tier`. */
+function useRarityRoll(tier: Tier, onLand: () => void): { showing: Tier; landed: boolean } {
+  const still = SPINS[tier] === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const last = still ? 0 : SPINS[tier] * TIERS.length + TIERS.indexOf(tier)
+  const [step, setStep] = useState(0)
+  const landed = step >= last
+  const land = useEffectEvent(onLand)
+
+  useEffect(() => {
+    if (landed) {
+      land()
+      return
+    }
+    const id = setTimeout(() => setStep(step + 1), 45 + 165 * (step / last) ** 2)
+    return () => clearTimeout(id)
+  }, [step, last, landed])
+
+  return { showing: landed ? tier : TIERS[step % TIERS.length], landed }
+}
+
+interface RarityBurstProps {
+  answer: Answer
+  points: number
+  onLand: () => void
+}
+
+/** The answer spins through the rarity colours, then bursts in its own. */
+function RarityBurst({ answer, points, onLand }: RarityBurstProps) {
+  const tier = tierOf(answer)
+  const { showing, landed } = useRarityRoll(tier, onLand)
+  return (
+    <div className={`hr-burst hr-tier--${showing} ${landed ? 'is-landed' : 'is-rolling'}`}>
+      <div className="hr-burst__stage">
+        <div className="hr-burst__fx" aria-hidden="true">
+          <i className="hr-burst__glow" />
+          {landed && tier > 1 && (
+            <>
+              <i className="hr-burst__rays" />
+              <i className="hr-burst__ring" />
+              <i className="hr-burst__ring hr-burst__ring--late" />
+            </>
+          )}
+          {landed &&
+            Array.from({ length: SPARKS[tier] }, (_, i) => (
+              <i
+                key={i}
+                className="hr-burst__spark"
+                style={{ '--angle': `${(360 / SPARKS[tier]) * i}deg`, '--reach': `${105 + ((i * 37) % 60)}px` } as CSSProperties}
+              />
+            ))}
+        </div>
+        <div className="hr-burst__hex">
+          <div>
+            {answer.image ? (
+              <img
+                src={asset(answer.image)}
+                alt=""
+                // Trait icons are 32px and some items 64px: the CSS keeps those from being stretched until they blur.
+                onLoad={(e) => e.currentTarget.style.setProperty('--px', `${e.currentTarget.naturalHeight}px`)}
+              />
+            ) : (
+              answer.name[0]
+            )}
+          </div>
+        </div>
+      </div>
+      <ul className="hr-burst__pips" aria-hidden="true">
+        {TIERS.map((t) => (
+          <li key={t} className={`hr-tier--${t}${t === showing ? ' is-lit' : ''}`} />
+        ))}
+      </ul>
+      <p className="hr-burst__name">{answer.name}</p>
+      <div className="hr-burst__result">
+        <p className="hr-burst__tier">{TIER_INFO[tier].name}</p>
+        <p className="hr-burst__points">+{points}</p>
+        <p className="hr-burst__detail">
+          In {answer.appearances} set{answer.appearances === 1 ? '' : 's'}
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -310,13 +403,15 @@ interface RevealProps {
   total: number
   last: boolean
   busy: boolean
+  /** The rarity has been revealed */
+  onShown: () => void
   onNext: () => void
 }
 
-function Reveal({ outcome, number, total, last, busy, onNext }: RevealProps) {
-  const { answer, common, rare } = outcome
+/** How rare the answer was. The other answers wait for the results page. */
+function Reveal({ outcome, number, total, last, busy, onShown, onNext }: RevealProps) {
   return (
-    <div className="hr-card">
+    <div className="hr-card hr-reveal">
       <div className="hr-card__top">
         <span>
           Prompt {number} of {total}
@@ -324,51 +419,17 @@ function Reveal({ outcome, number, total, last, busy, onNext }: RevealProps) {
       </div>
       <h2 className="hr-card__prompt hr-card__prompt--small">{outcome.text}</h2>
 
-      {answer ? (
-        <div className={`hr-verdict hr-tier--${answer.jackpot ? 'jackpot' : answer.tier}`}>
-          {answer.image && <img src={asset(answer.image)} alt="" />}
-          <div>
-            <p className="hr-verdict__tier">
-              {answer.jackpot ? '⭐⭐⭐ The rarest answer!' : TIER_INFO[answer.tier].name}
-            </p>
-            <p className="hr-verdict__name">{answer.name}</p>
-            <p className="hr-verdict__detail">
-              In {answer.appearances} set{answer.appearances === 1 ? '' : 's'}
-            </p>
-          </div>
-          <p className="hr-verdict__points">+{answer.points}</p>
-        </div>
+      {outcome.answer ? (
+        <RarityBurst answer={outcome.answer} points={outcome.points} onLand={onShown} />
       ) : (
-        <div className="hr-verdict hr-verdict--miss">
-          <div>
-            <p className="hr-verdict__tier">Time's up</p>
-            <p className="hr-verdict__name">No answer</p>
-          </div>
-          <p className="hr-verdict__points">+0</p>
+        <div className="hr-burst hr-burst--miss">
+          <p className="hr-burst__tier">Time's up</p>
+          <p className="hr-burst__name">No answer</p>
+          <p className="hr-burst__points">+0</p>
         </div>
       )}
 
-      <p className="hr-reveal__count">{outcome.validAnswers} valid answers</p>
-      <div className="hr-reveal__lists">
-        <div>
-          <h3>Most common</h3>
-          <div className="hr-reveal__chips">
-            {common.map((a) => (
-              <AnswerChip key={a.name} answer={a} />
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3>Rarest</h3>
-          <div className="hr-reveal__chips">
-            {rare.map((a) => (
-              <AnswerChip key={a.name} answer={a} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <button type="button" className="btn-primary hr-reveal__next" onClick={onNext} disabled={busy} autoFocus>
+      <button type="button" className="btn-primary" onClick={onNext} disabled={busy} autoFocus>
         {last ? 'See results →' : 'Next prompt →'}
       </button>
     </div>
@@ -398,15 +459,47 @@ function Results({ kicker, view, score, note, children }: ResultsProps) {
 
       <ol className="hr-results__rows">
         {view.done.map((p) => (
-          <li key={p.text}>
-            <span className="hr-results__prompt">{p.text}</span>
-            {p.answer ? <AnswerChip answer={p.answer} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
-            <span className="hr-results__points">+{p.points}</span>
-          </li>
+          <ResultRow key={p.text} outcome={p} />
         ))}
       </ol>
       {children}
     </div>
+  )
+}
+
+/** A prompt and the player's answer. Click it to see every valid answer, rarest first. */
+function ResultRow({ outcome }: { outcome: PromptOutcome }) {
+  const { text, answer, answers, points } = outcome
+  const row = (
+    <>
+      <span className="hr-results__prompt">
+        {text}
+        {answers && <span className="hr-results__more">All {answers.length} possible answers</span>}
+      </span>
+      {answer ? <AnswerChip answer={answer} /> : <span className="hr-chip hr-chip--miss">No answer</span>}
+      <span className="hr-results__points">+{points}</span>
+    </>
+  )
+  if (!answers) {
+    return (
+      <li>
+        <div className="hr-results__row">{row}</div>
+      </li>
+    )
+  }
+  return (
+    <li>
+      <details>
+        <summary className="hr-results__row">{row}</summary>
+        <ul className="hr-results__answers">
+          {[...answers].reverse().map((a) => (
+            <li key={a.name}>
+              <AnswerChip answer={a} mine={a.name === answer?.name} />
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
   )
 }
 
@@ -418,7 +511,7 @@ function DailyStats({ view, results }: { view: HighrollView; results: DayResult[
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(shareHighroll(view.number, view.done.map((p) => p.answer), SITE_URL))
+      await navigator.clipboard.writeText(shareHighroll(view.number, pointsOf(view.done), view.done.map((p) => p.answer), SITE_URL))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {

@@ -1,5 +1,5 @@
 import { hashString } from '../daily/date'
-import { createRng, pick, shuffle, type Rng } from '../quiz/rng'
+import { createRng, pick, type Rng } from '../quiz/rng'
 import type { SetData } from '../data/types'
 import type { HighrollIndex, SetIcons } from './types'
 import { match, squash } from './match'
@@ -13,19 +13,24 @@ import { match, squash } from './match'
 
 export const PROMPTS_PER_DAY = 7
 export const SECONDS_PER_PROMPT = 30
-export const JACKPOT_POINTS = 150
 
 export type EntityKind = 'champion' | 'trait' | 'item' | 'augment'
 
-/** Rarity tiers, coloured like champion costs: 1-cost grey (common) to 5-cost gold (rarest). */
-export type Tier = 1 | 2 | 3 | 4 | 5
+/** Rarity tiers, coloured like 1, 3, 4, 5 and 7-cost champions. */
+export type Tier = 1 | 3 | 4 | 5 | 7
+export const TIERS: Tier[] = [1, 3, 4, 5, 7]
 
-export const TIER_INFO: Record<Tier, { name: string; emoji: string }> = {
-  1: { name: 'Common', emoji: '⬜' },
-  2: { name: 'Uncommon', emoji: '🟩' },
-  3: { name: 'Rare', emoji: '🟦' },
-  4: { name: 'Epic', emoji: '🟪' },
-  5: { name: 'Legendary', emoji: '🟨' },
+/**
+ * `top`: how far down a prompt's answers the tier reaches, rarest first. 0.15 is the rarest 15%.
+ * Rarity is judged within the prompt because kinds differ so much: most traits were in one set,
+ * most items in ten or more.
+ */
+export const TIER_INFO: Record<Tier, { name: string; emoji: string; points: number; top: number }> = {
+  1: { name: 'Common', emoji: '⬜', points: 20, top: 1 },
+  3: { name: 'Rare', emoji: '🟦', points: 50, top: 0.65 },
+  4: { name: 'Epic', emoji: '🟪', points: 75, top: 0.45 },
+  5: { name: 'Legendary', emoji: '🟨', points: 100, top: 0.3 },
+  7: { name: 'Prismatic', emoji: '🌈', points: 150, top: 0.15 },
 }
 
 export interface Answer {
@@ -35,8 +40,6 @@ export interface Answer {
   appearances: number
   points: number
   tier: Tier
-  /** The single rarest answer: the ⭐⭐⭐ */
-  jackpot: boolean
 }
 
 export interface HighrollPrompt {
@@ -56,41 +59,26 @@ export interface HighrollDay {
 
 const setLabel = (s: { id: string; name: string }) => `Set ${s.id} (${s.name})`
 
-interface Candidate {
+export interface Candidate {
   name: string
   image: string | null
   appearances: number
 }
 
 /**
- * Score answers by rarity. Rank by appearances (ties share their average rank), map the rank
- * onto 10..100 points, and mark one of the rarest as the jackpot.
+ * Put answers into rarity tiers, most common first. Answers in equally many sets share the middle of
+ * their places, so they always score the same, and a big tie for rarest isn't an easy Prismatic.
  */
-export function scoreAnswers(candidates: Candidate[], rng: Rng): Answer[] {
-  const sorted = [...candidates].sort((a, b) => b.appearances - a.appearances || a.name.localeCompare(b.name))
-  const n = sorted.length
-  const rankOf = new Map<number, number>()
-  for (let i = 0; i < n; ) {
-    let j = i
-    while (j + 1 < n && sorted[j + 1].appearances === sorted[i].appearances) j++
-    rankOf.set(sorted[i].appearances, (i + j) / 2)
-    i = j + 1
-  }
-  const fewest = sorted[n - 1].appearances
-  const rarest = sorted.filter((c) => c.appearances === fewest)
-  const jackpot = pick(rng, rarest).name
-
-  return sorted.map((c) => {
-    const pct = n > 1 ? rankOf.get(c.appearances)! / (n - 1) : 1
-    const tier: Tier = pct < 0.2 ? 1 : pct < 0.45 ? 2 : pct < 0.7 ? 3 : pct < 0.9 ? 4 : 5
-    const isJackpot = c.name === jackpot
-    return {
-      ...c,
-      points: isJackpot ? JACKPOT_POINTS : Math.round(10 + 90 * pct),
-      tier: isJackpot ? 5 : tier,
-      jackpot: isJackpot,
-    }
-  })
+export function scoreAnswers(candidates: Candidate[]): Answer[] {
+  return candidates
+    .map(({ name, image, appearances }) => {
+      const rarer = candidates.filter((c) => c.appearances < appearances).length
+      const tied = candidates.filter((c) => c.appearances === appearances).length
+      const place = (rarer + tied / 2) / candidates.length
+      const tier = [...TIERS].reverse().find((t) => place <= TIER_INFO[t].top)!
+      return { name, image, appearances, points: TIER_INFO[tier].points, tier }
+    })
+    .sort((a, b) => b.appearances - a.appearances || a.name.localeCompare(b.name))
 }
 
 type Template = (index: HighrollIndex, rng: Rng) => Omit<HighrollPrompt, 'answers' | 'id'> & { candidates: Candidate[] } | null
@@ -106,6 +94,13 @@ const champCandidate = (c: HighrollIndex['champions'][number], setId?: string): 
   image: iconIn(c, setId),
   appearances: appearancesOf(c),
 })
+
+/** The newest set where the champion fits the prompt, so its picture is from a set that makes it a right answer. */
+const lastSetWhere = (
+  index: HighrollIndex,
+  c: HighrollIndex['champions'][number],
+  fits: (inSet: { c: number; t: string[] }) => boolean,
+) => index.sets.filter((s) => c.sets[s.id] && fits(c.sets[s.id])).at(-1)?.id
 
 // --------------------------------------------------------------------------- templates
 
@@ -125,7 +120,7 @@ const championWithTraitEver: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been ${withArticle(t.name)} in any set`,
-    candidates: holders.get(t.name)!.map((c) => champCandidate(c)),
+    candidates: holders.get(t.name)!.map((c) => champCandidate(c, lastSetWhere(index, c, (s) => s.t.includes(t.name)))),
   }
 }
 
@@ -176,7 +171,7 @@ const championEverCost: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been a ${cost}-cost in at least one set`,
-    candidates: champs.map((c) => champCandidate(c)),
+    candidates: champs.map((c) => champCandidate(c, lastSetWhere(index, c, (s) => s.c === cost))),
   }
 }
 
@@ -308,7 +303,7 @@ export function buildHighroll(date: string, index: HighrollIndex, seed = date, s
         id: `${slot}`,
         kind: built.kind,
         text: built.text,
-        answers: scoreAnswers([...unique.values()], rng),
+        answers: scoreAnswers([...unique.values()]),
       })
       break
     }
@@ -373,16 +368,7 @@ export function totalScore(results: PromptResult[]): number {
   return results.reduce((sum, r) => sum + r.points, 0)
 }
 
-export function shareHighroll(number: number, answers: (Answer | null)[], url: string): string {
-  const score = answers.reduce((sum, a) => sum + (a?.points ?? 0), 0)
-  const squares = answers.map((a) => (!a ? '⬛' : a.jackpot ? '⭐' : TIER_INFO[a.tier].emoji)).join('')
+export function shareHighroll(number: number, score: number, answers: (Answer | null)[], url: string): string {
+  const squares = answers.map((a) => (a ? TIER_INFO[a.tier].emoji : '⬛')).join('')
   return `TFT Highroll #${number} · ${score} pts · ${rankFor(score).name}\n${squares}\n${url}`
-}
-
-/** Reorder helper kept separate so the UI can show a few examples of each end. */
-export function examples(prompt: HighrollPrompt, count = 3): { common: Answer[]; rare: Answer[] } {
-  const common = prompt.answers.slice(0, count)
-  const jackpot = prompt.answers.find((a) => a.jackpot)!
-  const rest = shuffle(createRng(hashString(prompt.text)), prompt.answers.filter((a) => a.tier === 5 && !a.jackpot))
-  return { common, rare: [jackpot, ...rest].slice(0, count) }
 }
