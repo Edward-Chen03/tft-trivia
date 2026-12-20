@@ -79,6 +79,22 @@ describe('unlimited prompts for one set', () => {
 })
 
 describe('daily prompts', () => {
+  it('accepts every item that was ever built with the component, however its recipe changed', () => {
+    const everBuilt = new Map<string, Set<string>>()
+    for (const item of index.sets.flatMap((s) => readSet(s.id).items)) {
+      if (item.category !== 'combined' || item.composition.length !== 2) continue
+      for (const c of item.composition.map(squash)) everBuilt.set(c, (everBuilt.get(c) ?? new Set()).add(squash(item.name)))
+    }
+    const asked = new Set<string>()
+    for (const p of year.flatMap((d) => d.prompts)) {
+      const component = p.text.match(/built with an? (.+) in any set$/)?.[1]
+      if (!component || asked.has(component)) continue
+      asked.add(component)
+      expect(new Set(p.answers.map((a) => squash(a.name))), p.text).toEqual(everBuilt.get(squash(component)))
+    }
+    expect(asked).toContain('B.F. Sword')
+  })
+
   it('has 7 distinct prompts every day for a year', () => {
     for (const day of year) {
       expect(day.prompts, day.date).toHaveLength(PROMPTS_PER_DAY)

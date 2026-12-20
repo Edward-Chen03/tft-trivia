@@ -187,7 +187,7 @@ const traitInSet: Template = (index, rng) => {
   }
 }
 
-/** "Name a combined item built with a Recurve Bow" */
+/** "Name a combined item built with a Recurve Bow in any set" */
 const itemWithComponent: Template = (index, rng) => {
   const components = [...new Set(index.items.flatMap((i) => i.components))]
   const component = pick(rng, components)
@@ -195,7 +195,7 @@ const itemWithComponent: Template = (index, rng) => {
   if (items.length < 6) return null
   return {
     kind: 'item',
-    text: `Name a combined item built with ${/^[AEIOU]/i.test(component) ? 'an' : 'a'} ${component}`,
+    text: `Name a combined item built with ${/^[AEIOU]/i.test(component) ? 'an' : 'a'} ${component} in any set`,
     candidates: items.map((i) => ({ name: i.name, image: i.icon, appearances: i.sets.length })),
   }
 }
@@ -236,7 +236,7 @@ const championLetterInSet: Template = (index, rng) => {
 /** "Name a combined item from Set 4 (Fates) built with a Recurve Bow" */
 const itemInSet: Template = (index, rng) => {
   const built = itemWithComponent(index, rng)
-  return built && { ...built, text: built.text.replace('combined item', `combined item from ${setLabel(index.sets[0])}`) }
+  return built && { ...built, text: built.text.replace(' in any set', '').replace('combined item', `combined item from ${setLabel(index.sets[0])}`) }
 }
 
 /** One template per slot (or a choice between a few), so every day has a mix. */

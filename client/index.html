@@ -4,19 +4,47 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TFT Rolldown</title>
-    <meta name="description" content="Daily Teamfight Tactics trivia: name the rarest answers in Highroll, or solve 7 guess-the-answer puzzles in TFTordle." />
+    <title>TFT Trivia: Daily Teamfight Tactics Quiz | TFT Rolldown</title>
+    <meta name="description" content="Free daily TFT trivia. Name the rarest answers in Highroll, solve 7 guess-the-answer puzzles in TFTordle, or quiz yourself on any Teamfight Tactics set." />
+    <!-- Proves to Google Search Console that this site is ours. Keep it: removing it undoes the verification. -->
+    <meta name="google-site-verification" content="meomTMI3R49Ugjd6f2cuT6dkNZNkvt3FJ9VnJ3tyWjc" />
     <meta name="theme-color" content="#010a13" />
-    <meta property="og:title" content="TFT Rolldown" />
+    <meta property="og:title" content="TFT Rolldown: Daily TFT Trivia" />
+    <meta property="og:site_name" content="TFT Rolldown" />
     <meta property="og:description" content="Daily Teamfight Tactics trivia. How much do you remember from every set?" />
     <meta property="og:type" content="website" />
-    <!-- Link previews need full addresses: change these if the site moves. -->
+    <!-- These need full addresses. If the site moves, change them here and in public/robots.txt and public/sitemap.xml. -->
+    <link rel="canonical" href="https://tft-rolldown-trivia.pages.dev/" />
     <meta property="og:url" content="https://tft-rolldown-trivia.pages.dev/" />
     <meta property="og:image" content="https://tft-rolldown-trivia.pages.dev/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- The name search engines show for the site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TFT Rolldown",
+        "alternateName": "TFT Rolldown Trivia",
+        "url": "https://tft-rolldown-trivia.pages.dev/"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Outside the app, so search engines can read it without running any JavaScript -->
+    <section class="about">
+      <h2>Free daily TFT trivia</h2>
+      <p>
+        TFT Rolldown is a free Teamfight Tactics trivia game covering the champions, traits, items and augments of every
+        set, from Set 1 to today. Two new games open every day at midnight, and you don't need an account to play.
+      </p>
+      <h3>Highroll</h3>
+      <p>Seven prompts, 30 seconds each. Any valid answer counts, but the rarer it is, the more it scores.</p>
+      <h3>TFTordle</h3>
+      <p>Seven Wordle-style puzzles a day: guess the champion, trait, item, augment, ability or set from its clues.</p>
+      <h3>TFT quizzes for any set</h3>
+      <p>Pick a set in Explore and play as much Highroll, TFTordle or multiple-choice trivia as you like.</p>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

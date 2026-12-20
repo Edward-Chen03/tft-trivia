@@ -169,10 +169,38 @@ h1 {
   vertical-align: -0.4em;
 }
 
+/* Keeps the description in index.html below the screen while the app loads. */
+#root {
+  min-height: 100vh;
+}
+
+.about {
+  max-width: 1100px;
+  margin: 0 auto;
+  /* leaves room for the fixed start bar on the set picker */
+  padding: 0 1.5rem 6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.about h2,
+.about h3 {
+  margin: 1rem 0 0.2rem;
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.about h3 {
+  font-size: 0.9rem;
+}
+
+.about p {
+  max-width: 46rem;
+  margin: 0;
+}
+
 /* Riot's required notice for fan projects ("Legal Jibber Jabber") */
 .app-footer {
-  /* leaves room for the fixed start bar on the set picker */
-  margin-bottom: 5rem;
   padding: 1.5rem 0;
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -185,6 +213,10 @@ h1 {
 
 /* Six tabs don't fit beside the logo on small screens: they go underneath and wrap. */
 @media (max-width: 820px) {
+  .about {
+    padding: 0 1rem 8rem;
+  }
+
   .app {
     padding: 0 1rem;
   }

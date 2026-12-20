@@ -7,6 +7,7 @@ export interface HighrollIndex {
   sets: { id: string; name: string; released: string; full: ('champion' | 'augment')[] }[]
   champions: { name: string; icon: string | null; icons?: SetIcons; sets: Record<string, { c: number; t: string[] }> }[]
   traits: { name: string; icon: string | null; icons?: SetIcons; sets: string[] }[]
+  /** `components`: everything it has been built with in any set */
   items: { name: string; icon: string | null; icons?: SetIcons; components: string[]; sets: string[] }[]
   augments: { name: string; icon: string | null; icons?: SetIcons; tiers: Record<string, number>; sets: string[] }[]
 }

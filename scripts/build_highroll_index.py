@@ -100,7 +100,11 @@ def main():
                 continue
             entry = items.setdefault(key(i['name']), {'name': i['name'], 'icon': None, 'icons': {}, 'components': [], 'sets': []})
             add_icon(entry, sid, i.get('icon'))
-            entry['components'] = i['composition']
+            # Every component it has ever been built with: some recipes changed (Youmuu's Ghostblade, Red Buff).
+            for c in i['composition']:
+                c = c.replace('B. F. Sword', 'B.F. Sword')  # the spelling up to Set 4
+                if c not in entry['components']:
+                    entry['components'].append(c)
             if sid not in entry['sets']:
                 entry['sets'].append(sid)
 
