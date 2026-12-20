@@ -4,7 +4,6 @@ import {
   judge,
   scoreAnswers,
   SECONDS_PER_PROMPT,
-  totalScore,
   type Answer,
   type EntityKind,
   type HighrollDay,
@@ -66,6 +65,10 @@ function explain({ reason, names }: Extract<Judgement, { ok: false }>, typed: st
 /** Graded here rather than when the day was stored, so days stored under older rules score the same. */
 const graded = (prompt: HighrollPrompt): HighrollPrompt => ({ ...prompt, answers: scoreAnswers(prompt.answers) })
 
+/** The player's answer to a prompt, worth what its rarity is worth now: games from before the standard scores saved odd ones. */
+const answerIn = (prompt: HighrollPrompt, result: PromptResult) =>
+  prompt.answers.find((a) => a.name === result.answer) ?? null
+
 export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollAction, HighrollView> = {
   empty: { results: [], startedAt: null },
 
@@ -99,11 +102,12 @@ export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollActi
       total: content.prompts.length,
       done: results.map((r, i) => {
         const p = graded(content.prompts[i])
+        const answer = answerIn(p, r)
         return {
           text: p.text,
           kind: p.kind,
-          answer: p.answers.find((a) => a.name === r.answer) ?? null,
-          points: r.points,
+          answer,
+          points: answer?.points ?? 0,
           answers: over ? p.answers : undefined,
         }
       }),
@@ -113,5 +117,8 @@ export const highrollEngine: Engine<HighrollContent, HighrollState, HighrollActi
     }
   },
 
-  score: (content, { results }) => (results.length >= content.prompts.length ? totalScore(results) : null),
+  score: (content, { results }) =>
+    results.length >= content.prompts.length
+      ? results.reduce((sum, r, i) => sum + (answerIn(graded(content.prompts[i]), r)?.points ?? 0), 0)
+      : null,
 }

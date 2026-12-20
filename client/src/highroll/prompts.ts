@@ -96,11 +96,11 @@ const champCandidate = (c: HighrollIndex['champions'][number], setId?: string): 
 })
 
 /** The newest set where the champion fits the prompt, so its picture is from a set that makes it a right answer. */
-const lastSetWhere = (
-  index: HighrollIndex,
-  c: HighrollIndex['champions'][number],
-  fits: (inSet: { c: number; t: string[] }) => boolean,
-) => index.sets.filter((s) => c.sets[s.id] && fits(c.sets[s.id])).at(-1)?.id
+const lastSetWhere = (c: HighrollIndex['champions'][number], fits: (inSet: { c: number; t: string[] }) => boolean) =>
+  Object.keys(c.sets)
+    .filter((id) => fits(c.sets[id]))
+    .sort((a, b) => Number(a) - Number(b))
+    .at(-1)
 
 // --------------------------------------------------------------------------- templates
 
@@ -120,7 +120,7 @@ const championWithTraitEver: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been ${withArticle(t.name)} in any set`,
-    candidates: holders.get(t.name)!.map((c) => champCandidate(c, lastSetWhere(index, c, (s) => s.t.includes(t.name)))),
+    candidates: holders.get(t.name)!.map((c) => champCandidate(c, lastSetWhere(c, (s) => s.t.includes(t.name)))),
   }
 }
 
@@ -171,7 +171,7 @@ const championEverCost: Template = (index, rng) => {
   return {
     kind: 'champion',
     text: `Name a champion who has been a ${cost}-cost in at least one set`,
-    candidates: champs.map((c) => champCandidate(c, lastSetWhere(index, c, (s) => s.c === cost))),
+    candidates: champs.map((c) => champCandidate(c, lastSetWhere(c, (s) => s.c === cost))),
   }
 }
 
@@ -347,25 +347,22 @@ export interface PromptResult {
   points: number
 }
 
+/** Every 100 points: all Commons is 140, all Legendaries 700, and a perfect day about 1000. */
 export const RANKS = [
   { name: 'Iron', min: 0 },
-  { name: 'Bronze', min: 60 },
-  { name: 'Silver', min: 130 },
-  { name: 'Gold', min: 200 },
-  { name: 'Platinum', min: 270 },
-  { name: 'Emerald', min: 340 },
-  { name: 'Diamond', min: 410 },
-  { name: 'Master', min: 480 },
-  { name: 'Grandmaster', min: 550 },
-  { name: 'Challenger', min: 630 },
+  { name: 'Bronze', min: 100 },
+  { name: 'Silver', min: 200 },
+  { name: 'Gold', min: 300 },
+  { name: 'Platinum', min: 400 },
+  { name: 'Emerald', min: 500 },
+  { name: 'Diamond', min: 600 },
+  { name: 'Master', min: 700 },
+  { name: 'Grandmaster', min: 800 },
+  { name: 'Challenger', min: 900 },
 ] as const
 
 export function rankFor(score: number): (typeof RANKS)[number] {
   return [...RANKS].reverse().find((r) => score >= r.min) ?? RANKS[0]
-}
-
-export function totalScore(results: PromptResult[]): number {
-  return results.reduce((sum, r) => sum + r.points, 0)
 }
 
 export function shareHighroll(number: number, score: number, answers: (Answer | null)[], url: string): string {

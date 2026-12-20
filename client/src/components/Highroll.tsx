@@ -297,12 +297,9 @@ function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }
 
 // --------------------------------------------------------------------------- reveal
 
-/** Until the server has the current rules, it can still send the old tier 2. */
-const tierOf = ({ tier }: Answer): Tier => (TIER_INFO[tier] ? tier : ((tier + 1) as Tier))
-
 function AnswerChip({ answer, mine = false }: { answer: Answer; mine?: boolean }) {
   return (
-    <span className={`hr-chip hr-tier--${tierOf(answer)}${mine ? ' hr-chip--mine' : ''}`}>
+    <span className={`hr-chip hr-tier--${answer.tier}${mine ? ' hr-chip--mine' : ''}`}>
       {answer.image && <img src={asset(answer.image)} alt="" loading="lazy" />}
       {answer.name}
     </span>
@@ -342,7 +339,7 @@ interface RarityBurstProps {
 
 /** The answer spins through the rarity colours, then bursts in its own. */
 function RarityBurst({ answer, points, onLand }: RarityBurstProps) {
-  const tier = tierOf(answer)
+  const tier = answer.tier
   const { showing, landed } = useRarityRoll(tier, onLand)
   return (
     <div className={`hr-burst hr-tier--${showing} ${landed ? 'is-landed' : 'is-rolling'}`}>

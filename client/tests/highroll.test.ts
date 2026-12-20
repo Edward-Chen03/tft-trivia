@@ -1,4 +1,5 @@
 // Builds a year of Highroll days from the real index and checks prompts, scoring and matching.
+import { highrollEngine } from '../src/highroll/engine'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -140,7 +141,7 @@ describe('daily prompts', () => {
     }
   })
 
-  it('shows champions as they looked in a set where they fit the prompt', () => {
+  it('shows champions as they looked in the last set where they fit the prompt', () => {
     const champions = new Map(index.champions.map((c) => [c.name, c]))
     const seen = new Set<string>()
     for (const p of year.flatMap((d) => d.prompts)) {
@@ -152,8 +153,9 @@ describe('daily prompts', () => {
         const c = champions.get(a.name)!
         const pictures = Object.entries(c.sets)
           .filter(([, s]) => (trait ? s.t.includes(trait) : s.c === Number(cost)))
+          .sort(([x], [y]) => Number(x) - Number(y))
           .map(([id]) => c.icons?.[id] ?? c.icon)
-        expect(pictures, `${p.text}: ${a.name}`).toContain(a.image)
+        expect(a.image, `${p.text}: ${a.name}`).toBe(pictures.at(-1))
       }
     }
     expect(seen.size).toBe(2)
@@ -211,15 +213,25 @@ describe('scoring helpers', () => {
 
   it('maps scores to ranks', () => {
     expect(rankFor(0).name).toBe('Iron')
-    expect(rankFor(205).name).toBe('Gold')
+    expect(rankFor(299).name).toBe('Silver')
+    expect(rankFor(300).name).toBe('Gold')
     expect(rankFor(10_000).name).toBe('Challenger')
+  })
+
+  it('scores games saved under the old rules with the standard points', () => {
+    const { prompts } = year[0]
+    const results = prompts.map((p) => ({ answer: p.answers[0].name, points: 82 }))
+    const content = { ...year[0], pools }
+    const { done } = highrollEngine.view(content, { results, startedAt: null }, 0)
+    for (const d of done) expect(d.points).toBe(TIER_INFO[d.answer!.tier].points)
+    expect(highrollEngine.score(content, { results, startedAt: null })).toBe(done.reduce((sum, d) => sum + d.points, 0))
   })
 
   it('builds a share line with one square per prompt', () => {
     const day = year[0]
     const answers = day.prompts.map((p, i) => (i === 0 ? p.answers.at(-1)! : null))
     const text = shareHighroll(1, 150, answers, 'https://site/')
-    expect(text.split('\n')[0]).toBe('TFT Highroll #1 · 150 pts · Silver')
+    expect(text.split('\n')[0]).toBe('TFT Highroll #1 · 150 pts · Bronze')
     expect([...text.split('\n')[1]]).toEqual([TIER_INFO[answers[0]!.tier].emoji, '⬛', '⬛', '⬛', '⬛', '⬛', '⬛'])
     expect(text.split('\n')[2]).toBe('https://site/')
   })
