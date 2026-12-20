@@ -44,7 +44,7 @@ describe('unlimited prompts for one set', () => {
       for (const p of prompts) {
         expect(p.text).toContain(`Set ${id} (`)
         expect(p.answers.length, p.text).toBeGreaterThanOrEqual(5)
-        const component = p.text.match(/built with an? (.+)$/)?.[1]
+        const component = p.text.match(/built with an? (.+?)(?: in any set)?, other than emblems$/)?.[1]
         if (!component) continue
         for (const a of p.answers) expect(recipes.get(squash(a.name)), `${p.text}: ${a.name}`).toContain(component)
       }
@@ -78,6 +78,31 @@ describe('unlimited prompts for one set', () => {
   })
 })
 
+describe('what the index knows', () => {
+  it.each(index.sets.map((s) => s.id))('Set %s has every trait, champion and normal item of the set', (id) => {
+    const set = readSet(id)
+    const named = (list: { name: string; sets: string[] | Record<string, unknown> }[]) =>
+      new Set(list.filter((e) => (Array.isArray(e.sets) ? e.sets.includes(id) : id in e.sets)).map((e) => squash(e.name)))
+    const traits = named(index.traits)
+    for (const t of set.traits) expect(traits, t.name).toContain(squash(t.name))
+    const items = named(index.items)
+    for (const i of set.items) if (i.category === 'combined') expect(items, i.name).toContain(squash(i.name))
+    const champions = named(index.champions)
+    for (const c of set.champions) {
+      const name = squash(c.name.replace(/\s*\(.*?\)\s*$/, ''))
+      if (c.cost! <= 10) expect(champions, c.name).toContain(name === 'nunu' ? 'nunuwillump' : name)
+    }
+  })
+
+  it('has the ones that were missed before', () => {
+    const trait = (name: string) => index.traits.find((t) => t.name === name)?.sets
+    expect(trait('Exalted')).toEqual(['11']) // its champions are random, so no champion lists it
+    expect(trait('Avatar')).toContain('2') // only on 7-cost Lux
+    expect(index.items.find((i) => i.name === 'Shroud of Stillness')?.sets).toContain('4')
+    expect(index.augments.find((a) => a.name === 'Portable Forge')?.tiers['11']).toEqual([2])
+  })
+})
+
 describe('daily prompts', () => {
   it('accepts every item that was ever built with the component, however its recipe changed', () => {
     const everBuilt = new Map<string, Set<string>>()
@@ -87,7 +112,7 @@ describe('daily prompts', () => {
     }
     const asked = new Set<string>()
     for (const p of year.flatMap((d) => d.prompts)) {
-      const component = p.text.match(/built with an? (.+) in any set$/)?.[1]
+      const component = p.text.match(/built with an? (.+?)(?: in any set)?, other than emblems$/)?.[1]
       if (!component || asked.has(component)) continue
       asked.add(component)
       expect(new Set(p.answers.map((a) => squash(a.name))), p.text).toEqual(everBuilt.get(squash(component)))

@@ -123,7 +123,7 @@
    },
    "ability": {
     "name": "Gadagadagada!",
-    "desc": "Passive: Gain 0.08 Attack Speed for each attack against the same target, up to ? .\n\nActive: For 6 seconds, gain 90% Attack Damage and grant two nearby allies 20/25/35% Attack Damage, prioritizing Attack champions.",
+    "desc": "Passive: Gain 0.08 Attack Speed for each attack against the same target, up to ?.\n\nActive: For 6 seconds, gain 90% Attack Damage and grant two nearby allies 20/25/35% Attack Damage, prioritizing Attack champions.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_gnar/hud/icons2d/tft15_gnar_passive.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_gnar/hud/tft15_gnar_square.tft_set15.png",
@@ -214,7 +214,7 @@
    },
    "ability": {
     "name": "Eye of the Hurricane",
-    "desc": "Heal ? , then deal ? magic damage to the 2 nearest enemies and Stun them for 1 seconds.",
+    "desc": "Heal ?, then deal ? magic damage to the 2 nearest enemies and Stun them for 1 seconds.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_kennen/hud/icons2d/tft15_kennen_q.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_kennen/hud/tft15_kennen_square.tft_set15.png",
@@ -757,7 +757,7 @@
    },
    "ability": {
     "name": "Shining Knuckle Explosion",
-    "desc": "Passive: Gain 2 for each component equipped to your team.\n\nActive: Heal ? , deal 150/225/350 physical damage in a 1-hex radius centered on the target, and 20% Sunder enemies hit for 4 seconds.\n\nSunder: Reduce Armor",
+    "desc": "Passive: Gain 2 for each component equipped to your team.\n\nActive: Heal ?, deal 150/225/350 physical damage in a 1-hex radius centered on the target, and 20% Sunder enemies hit for 4 seconds.\n\nSunder: Reduce Armor",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_vi/hud/icons2d/tft15_vipassive.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_vi/hud/tft15_vi_square.tft_set15.png",
@@ -817,7 +817,7 @@
    },
    "ability": {
     "name": "Guarding Crescent",
-    "desc": "Heal ? , deal ? physical damage to enemies in a 2-hex radius, and mark the current target. For 3 seconds, take 40% reduced damage from unmarked enemies.",
+    "desc": "Heal ?, deal ? physical damage to enemies in a 2-hex radius, and mark the current target. For 3 seconds, take 40% reduced damage from unmarked enemies.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_xinzhao/hud/icons2d/tft15_xinzhaor.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_xinzhao/hud/tft15_xinzhao_square.tft_set15.png",
@@ -907,7 +907,7 @@
    },
    "ability": {
     "name": "Grand Guillotine",
-    "desc": "Heal ? , then deal ? physical damage to the current target, increased by 60% against Tanks. If the target dies, immediately recast dealing 75% damage.",
+    "desc": "Heal ?, then deal ? physical damage to the current target, increased by 60% against Tanks. If the target dies, immediately recast dealing 75% damage.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_darius/hud/icons2d/tft15_darius_icon_decimate.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_darius/hud/tft15_darius_square.tft_set15.png",
@@ -1174,7 +1174,7 @@
    },
    "ability": {
     "name": "Glittering Plumage Regalia",
-    "desc": "Gain ? max Health, then deal ? magic damage every second to enemies in a 2-hex radius.\n\nSubsequent casts heal ? and increase the damage by 6/9/14 .",
+    "desc": "Gain ? max Health, then deal ? magic damage every second to enemies in a 2-hex radius.\n\nSubsequent casts heal ? and increase the damage by 6/9/14.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_swain/hud/icons2d/tft15_swain_r.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_swain/hud/tft15_swain_square.tft_set15.png",
@@ -1416,7 +1416,7 @@
    },
    "ability": {
     "name": "Star Rocket Blast Off!",
-    "desc": "Passive: Attacks grant ?% stacking Attack Speed, up to 60/60/300% . Critical strikes instead grant ?% .\n\nActive: Deal ? physical damage to the target and ? physical damage split across a 2-hex radius centered on the target.",
+    "desc": "Passive: Attacks grant ?% stacking Attack Speed, up to 60/60/300%. Critical strikes instead grant ?%.\n\nActive: Deal ? physical damage to the target and ? physical damage split across a 2-hex radius centered on the target.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_jinx/hud/icons2d/tft15_jinx_r.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_jinx/hud/tft15_jinx_square.tft_set15.png",
@@ -1446,7 +1446,7 @@
    },
    "ability": {
     "name": "Breakout Force",
-    "desc": "Passive (ALL OUT): On first death instead heal to full, gain 125/125/300% Attack Speed, convert 50% of Armor and Magic Resist into Attack Damage, and set max mana to 30. Then dash through the target and briefly Stun them. While ALL OUT, lose 6/6/0% Health each second and heal ? on kill.\n\nActive: Gain 0.45/0.5/0.85 Durability for 3 seconds, then deal ? physical damage to the target.\n\nActive (ALL OUT): . Deal ? physical damage to the target.",
+    "desc": "Passive (ALL OUT): On first death instead heal to full, gain 125/125/300% Attack Speed, convert 50% of Armor and Magic Resist into Attack Damage, and set max mana to 30. Then dash through the target and briefly Stun them. While ALL OUT, lose 6/6/0% Health each second and heal ? on kill.\n\nActive: Gain 0.45/0.5/0.85 Durability for 3 seconds, then deal ? physical damage to the target.\n\nActive (ALL OUT):. Deal ? physical damage to the target.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_ksante/hud/icons2d/icons_tft15_ksante_r2.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_ksante/hud/tft15_ksante_square.tft_set15.png",
@@ -1597,7 +1597,7 @@
    },
    "ability": {
     "name": "Soul Shot / Inner Arsenal Unleashed",
-    "desc": "Passive: After casting, gain 1 Style and @VampBonus*100%@% Omnivamp, up to 4 stacks. At max stacks, the next cast is Inner Arsenal Unleashed.\n\nSoul Shot: Deal 105/160/650 physical damage to the target and dash a short distance.\n\nInner Arsenal Unleashed: Double the passive bonus and leap to a nearby group of enemies, dealing ? to all enemies in a 2-hex radius. Reset your Style to 0.",
+    "desc": "Passive: After casting, gain 1 Style and 5% Omnivamp, up to 4 stacks. At max stacks, the next cast is Inner Arsenal Unleashed.\n\nSoul Shot: Deal 105/160/650 physical damage to the target and dash a short distance.\n\nInner Arsenal Unleashed: Double the passive bonus and leap to a nearby group of enemies, dealing ? to all enemies in a 2-hex radius. Reset your Style to 0.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_samira/hud/icons2d/tft15_samirae.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_samira/hud/tft15_samira_square.tft_set15.png",
@@ -1807,7 +1807,7 @@
    },
    "ability": {
     "name": "Ultimate Friendship Bomb",
-    "desc": "Passive: Ultimate Friendship Bomb's damage scales on Power of Friendship, which is based on all of your team's bonus stats . Stats on Seraphine contribute more.\n\nActive: Fire a friendship bomb towards the largest group of enemies within ? hexes, dealing ? (Power of Friendship) magic damage in a 2-hex radius.",
+    "desc": "Passive: Ultimate Friendship Bomb's damage scales on Power of Friendship, which is based on all of your team's bonus stats. Stats on Seraphine contribute more.\n\nActive: Fire a friendship bomb towards the largest group of enemies within ? hexes, dealing ? (Power of Friendship) magic damage in a 2-hex radius.",
     "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_seraphine/hud/icons2d/tft15_seraphine_e1.tft_set15.png"
    },
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_seraphine/hud/tft15_seraphine_square.tft_set15.png",
@@ -1939,7 +1939,7 @@
   {
    "apiName": "TFT15_Bastion",
    "name": "Bastion",
-   "desc": "Your team gains 10 Armor and Magic Resist.\n\nBastions gain more, and the value doubles in the first 10 seconds of combat.\n\n(2) 18\n(4) 40\n(6) 75 ; Non-Bastions gain an additional 25 .",
+   "desc": "Your team gains 10 Armor and Magic Resist.\n\nBastions gain more, and the value doubles in the first 10 seconds of combat.\n\n(2) 18 Armor & Magic Resist\n(4) 40 Armor & Magic Resist\n(6) 75 Armor & Magic Resist; Non-Bastions gain an additional 25 Armor & Magic Resist.",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -1972,7 +1972,7 @@
   {
    "apiName": "TFT15_BattleAcademia",
    "name": "Battle Academia",
-   "desc": "Battle Academia champions upgrade their abilities and gain Potential . Potential improves their abilities.\n\nPrismatic: Field 7 Battle Academia champions, then earn 140 points by equipping items on champions.\n\nPrismatic: Earn 1 point for every Completed item a champions uses in combat. Graduate at 140 points. (?/140).\n\nTrue Potential Unlocked: +10\n\n(3) 3\n(3) 3\n(3) 3",
+   "desc": "Battle Academia champions upgrade their abilities and gain Potential. Potential improves their abilities.\n\nPrismatic: Field 7 Battle Academia champions, then earn 140 points by equipping items on champions.\n\nPrismatic: Earn 1 point for every Completed item a champions uses in combat. Graduate at 140 points. (?/140).\n\nTrue Potential Unlocked: +10\n\n(3) 3\n(3) 3\n(3) 3",
    "breakpoints": [
     {
      "minUnits": 3,
@@ -2011,7 +2011,7 @@
   {
    "apiName": "TFT15_GemForce",
    "name": "Crystal Gambit",
-   "desc": "Kills and losses during player combats earn Gem Power. Every 3 player combats choose to convert Gem Power into rewards or Double Down.\n\nWhile Double Down is active losses grant 100% more Gem Power, but wins lose 50% Gem Power and cash out immediately.\n\nGem Power gains increase at stages 3 and 4.\n\n(3) ? per kill; ? per loss\n(3) AND every ? kills, gain bonus loot and reroll a new kill number. (Kills: ?)\n(3) 130% rewards. Crystal Gambit units gain 300 and 15% .",
+   "desc": "Kills and losses during player combats earn Gem Power. Every 3 player combats choose to convert Gem Power into rewards or Double Down.\n\nWhile Double Down is active losses grant 100% more Gem Power, but wins lose 50% Gem Power and cash out immediately.\n\nGem Power gains increase at stages 3 and 4.\n\n(3) ? per kill; ? per loss\n(3) AND every ? kills, gain bonus loot and reroll a new kill number. (Kills: ?)\n(3) 130% rewards. Crystal Gambit units gain 300 Health and 15% Damage Amp.",
    "breakpoints": [
     {
      "minUnits": 3,
@@ -2048,7 +2048,7 @@
   {
    "apiName": "TFT15_Duelist",
    "name": "Duelist",
-   "desc": "Duelists gain Attack Speed on each attack, stacking up to 12 times.\n\n(2) 4%\n(4) 7%\n(6) 10% ; Duelists gain 12%",
+   "desc": "Duelists gain Attack Speed on each attack, stacking up to 12 times.\n\n(2) 4% Attack Speed\n(4) 7% Attack Speed\n(6) 10% Attack Speed; Duelists gain 12% Durability",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2080,7 +2080,7 @@
   {
    "apiName": "TFT15_Edgelord",
    "name": "Edgelord",
-   "desc": "Edgelords gain Omnivamp and Attack Damage. While attacking enemies under 50% Health, they gain 40% Attack Speed.\n\n(2) 10% , 15%\n(4) 12% , 30%\n(6) 15% , 60%",
+   "desc": "Edgelords gain Omnivamp and Attack Damage. While attacking enemies under 50% Health, they gain 40% Attack Speed.\n\n(2) 10% Omnivamp, 15% Attack Damage\n(4) 12% Omnivamp, 30% Attack Damage\n(6) 15% Omnivamp, 60% Attack Damage",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2113,7 +2113,7 @@
   {
    "apiName": "TFT15_Destroyer",
    "name": "Executioner",
-   "desc": "Executioners gain Critical Strike Chance and Critical Strike Damage. Their Ability can critically strike.\n\n(2) 25% ; 10%\n(3) 35% ; 12%\n(4) 50% ; 18%\n(5) 55% ; 28%",
+   "desc": "Executioners gain Critical Strike Chance and Critical Strike Damage. Their Ability can critically strike.\n\n(2) 25% Crit Chance; 10% Crit Damage\n(3) 35% Crit Chance; 12% Crit Damage\n(4) 50% Crit Chance; 18% Crit Damage\n(5) 55% Crit Chance; 28% Crit Damage",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2181,7 +2181,7 @@
   {
    "apiName": "TFT15_Juggernaut",
    "name": "Juggernaut",
-   "desc": "Juggernauts gain Durability, increased above 50% health. When a Juggernaut dies, other Juggernauts heal for 10% of their max Health.\n\n(2) 15% or 25%\n(4) 20% or 30%\n(6) 25% or 35%",
+   "desc": "Juggernauts gain Durability, increased above 50% health. When a Juggernaut dies, other Juggernauts heal for 10% of their max Health.\n\n(2) 15% or 25% Durability\n(4) 20% or 30% Durability\n(6) 25% or 35% Durability",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2213,7 +2213,7 @@
   {
    "apiName": "TFT15_Luchador",
    "name": "Luchador",
-   "desc": "Luchadors gain bonus Attack Damage.\n\nAt 50% health, Luchadors cleanse negative effects, heal, and leap back into the fight, Stunning enemies in a 1-hex radius for 1 seconds.\n\n(2) 15% ; 25% heal\n(4) 40% ; 50% heal",
+   "desc": "Luchadors gain bonus Attack Damage.\n\nAt 50% health, Luchadors cleanse negative effects, heal, and leap back into the fight, Stunning enemies in a 1-hex radius for 1 seconds.\n\n(2) 15% Attack Damage; 25% heal\n(4) 40% Attack Damage; 50% heal",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2326,7 +2326,7 @@
   {
    "apiName": "TFT15_Prodigy",
    "name": "Prodigy",
-   "desc": "Your team gains Mana Regen. Prodigies gain more.\n\n(2) 1 | 3\n(3) 1 | 4\n(4) 1 | 6\n(5) 1 | 7 | Prodigy abilities heal an ally for 12% of the damage dealt.",
+   "desc": "Your team gains Mana Regen. Prodigies gain more.\n\n(2) 1 | 3 Mana Regen\n(3) 1 | 4 Mana Regen\n(4) 1 | 6 Mana Regen\n(5) 1 | 7 | Prodigy abilities heal an ally for 12% of the damage dealt.",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2428,7 +2428,7 @@
   {
    "apiName": "TFT15_Sniper",
    "name": "Sniper",
-   "desc": "Snipers gain Damage Amp, increased against targets farther away.\n\n(2) 13% ; +3% per hex\n(3) 18% ; +5% per hex\n(4) 25% ; +7% per hex\n(5) 25% ; +10% per hex",
+   "desc": "Snipers gain Damage Amp, increased against targets farther away.\n\n(2) 13% Damage Amp; +3% Damage Amp per hex\n(3) 18% Damage Amp; +5% Damage Amp per hex\n(4) 25% Damage Amp; +7% Damage Amp per hex\n(5) 25% Damage Amp; +10% Damage Amp per hex",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2465,7 +2465,7 @@
   {
    "apiName": "TFT15_Spellslinger",
    "name": "Sorcerer",
-   "desc": "Sorcerers gain bonus Ability Power.\n\nWhen an enemy dies after being damaged by a Sorcerer, they deal a percentage of that enemy's maximum Health to another enemy.\n\n(2) 20% ; 8% max\n(4) 55% ; 10% max\n(6) 80% ; 12% max to 2 enemies",
+   "desc": "Sorcerers gain bonus Ability Power.\n\nWhen an enemy dies after being damaged by a Sorcerer, they deal a percentage of that enemy's maximum Health to another enemy.\n\n(2) 20% Ability Power; 8% max\n(4) 55% Ability Power; 10% max\n(6) 80% Ability Power; 12% max to 2 enemies",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2498,7 +2498,7 @@
   {
    "apiName": "TFT15_SoulFighter",
    "name": "Soul Fighter",
-   "desc": "Soul Fighters gain bonus Health, and gain Attack Damage and Ability Power every second up to 8 stacks. At max stacks deal bonus true damage.\n\nPrismatic: Field 8, then win 10 combats.\n\nPrismatic: Defeat 10 players in combat. (?)\n\nMAXIMUM SOUL POWER.\n\n(2) 120 , 1% , +10% damage\n(2) 120 , 1% , +10% damage\n(2) 120 , 1% , +10% damage\n(2) 120 , 1% , +10% damage",
+   "desc": "Soul Fighters gain bonus Health, and gain Attack Damage and Ability Power every second up to 8 stacks. At max stacks deal bonus true damage.\n\nPrismatic: Field 8, then win 10 combats.\n\nPrismatic: Defeat 10 players in combat. (?)\n\nMAXIMUM SOUL POWER.\n\n(2) 120 Health, 1% Attack Damage & Ability Power, +10% damage\n(2) 120 Health, 1% Attack Damage & Ability Power, +10% damage\n(2) 120 Health, 1% Attack Damage & Ability Power, +10% damage\n(2) 120 Health, 1% Attack Damage & Ability Power, +10% damage",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2638,7 +2638,7 @@
   {
    "apiName": "TFT15_Strategist",
    "name": "Strategist",
-   "desc": "Combat Start: Allies in the front 2 rows gain a shield for 15 seconds. Allies in the back 2 rows gain Damage Amp. Strategists gain triple.\n\n(2) 150 Shield; 4%\n(3) 200 Shield; 6%\n(4) 300 Shield; 10%\n(5) 400 Shield; 14%",
+   "desc": "Combat Start: Allies in the front 2 rows gain a shield for 15 seconds. Allies in the back 2 rows gain Damage Amp. Strategists gain triple.\n\n(2) 150 Shield; 4% Damage Amp\n(3) 200 Shield; 6% Damage Amp\n(4) 300 Shield; 10% Damage Amp\n(5) 400 Shield; 14% Damage Amp",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2673,7 +2673,7 @@
   {
    "apiName": "TFT15_SupremeCells",
    "name": "Supreme Cells",
-   "desc": "The Cell who dealt the most damage last combat is Supreme. When the Supreme Cell dies, the Cell with the highest current damage becomes Supreme.\n\nCells gain Damage Amp. The Supreme Cell gains more and executes enemies under 10% Health.\n\n(2) 8% | 12%\n(3) 18% | 30%\n(4) 28% | 50% . Gain a second Supreme",
+   "desc": "The Cell who dealt the most damage last combat is Supreme. When the Supreme Cell dies, the Cell with the highest current damage becomes Supreme.\n\nCells gain Damage Amp. The Supreme Cell gains more and executes enemies under 10% Health.\n\n(2) 8% | 12% Damage Amp\n(3) 18% | 30% Damage Amp\n(4) 28% | 50% Damage Amp. Gain a second Supreme",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -3425,7 +3425,7 @@
   {
    "apiName": "TFT15_Item_BattleAcademiaEmblemItem",
    "name": "Battle Academia Emblem",
-   "desc": "The holder gains the Battle Academia trait, and 120 Health and 6% Damage Amp per .",
+   "desc": "The holder gains the Battle Academia trait, and 120 Health and 6% Damage Amp per.",
    "category": "emblem",
    "composition": [
     "Spatula",
@@ -4460,7 +4460,7 @@
   {
    "apiName": "TFT15_HiddenTech_ItemData",
    "name": "Hidden Technique",
-   "desc": "TFT15_HiddenTech_ShopData_Description",
+   "desc": "",
    "category": "mechanic",
    "composition": [],
    "unique": false,
@@ -4470,7 +4470,7 @@
   {
    "apiName": "TFT15_MechanicTrait_BloodFury_Consumable",
    "name": "A Hungry Snack",
-   "desc": "Consume 3 player health for Health , Attack Damage and Ability Power .",
+   "desc": "Consume 3 player health for Health, Attack Damage and Ability Power.",
    "category": "consumable",
    "composition": [],
    "unique": false,
@@ -4639,8 +4639,8 @@
   },
   {
    "apiName": "TFT_Consumable_PocketRecombobulator",
-   "name": "Pocket Recombobulator<br><br>",
-   "desc": "Use on a 1 or 2 cost champion to upgrade them to a unit of 1 higher cost.\n\nNot for use on living, mechanical, experimental, imaginary, or reanimated creatures . Keep out of reach of Yordles.",
+   "name": "Pocket Recombobulator",
+   "desc": "Use on a 1 or 2 cost champion to upgrade them to a unit of 1 higher cost.\n\nNot for use on living, mechanical, experimental, imaginary, or reanimated creatures. Keep out of reach of Yordles.",
    "category": "consumable",
    "composition": [],
    "unique": false,
@@ -4808,66 +4808,6 @@
    "icon": "data/icons/15/items/tft15_setmechanic_consumable_2.png"
   },
   {
-   "apiName": "TFT15_General_Consumable_BenchedUnitInCombat",
-   "name": "tft15_General_itemname_BenchedUnitInCombat",
-   "desc": "tft15_General_itemdescription_BenchedUnitInCombat",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_benchedunitincombat.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_benchedunitincombat.png"
-  },
-  {
-   "apiName": "TFT15_General_Consumable_Debuff",
-   "name": "tft15_General_itemname_Debuff",
-   "desc": "tft15_General_itemdescription_Debuff",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_debuff.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_debuff.png"
-  },
-  {
-   "apiName": "TFT15_General_Consumable_GoldOnKill",
-   "name": "tft15_General_itemname_GoldOnKill",
-   "desc": "tft15_General_itemdescription_GoldOnKill",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_goldonkill.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_goldonkill.png"
-  },
-  {
-   "apiName": "TFT15_General_Consumable_IncreaseThreat",
-   "name": "tft15_General_itemname_IncreaseThreat",
-   "desc": "tft15_General_itemdescription_IncreaseThreat",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_increasethreat.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_increasethreat.png"
-  },
-  {
-   "apiName": "TFT15_General_Consumable_JumpToBackline",
-   "name": "tft15_General_itemname_JumpToBackline",
-   "desc": "tft15_General_itemdescription_JumpToBackline",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_jumptobackline.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_jumptobackline.png"
-  },
-  {
-   "apiName": "TFT15_General_Consumable_ReduceThreat",
-   "name": "tft15_General_itemname_ReduceThreat",
-   "desc": "tft15_General_itemdescription_ReduceThreat",
-   "category": "consumable",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft15_commandmoditems/tft15_item_icon_commandmod_reducethreat.tft_set15.png",
-   "icon": "data/icons/15/items/tft15_general_consumable_reducethreat.png"
-  },
-  {
    "apiName": "TFT15_RoboRanger_Core",
    "name": "Combination Core",
    "desc": "Mighty Mech champions heal The Mighty Mech for ?% of the damage they deal.\n\nBy our powers combined!",
@@ -4910,7 +4850,7 @@
   {
    "apiName": "TFT15_Item_DragonFistFighterStance",
    "name": "Duelist Stance",
-   "desc": "Passive: On attack, deal 40 physical damage to a nearby enemy.\n\nActive: Strike swiftly, sending 10 afterimages to the nearest 2 enemies. Each deals 65 physical damage and reduces armor by 5 .",
+   "desc": "Passive: On attack, deal 40 physical damage to a nearby enemy.\n\nActive: Strike swiftly, sending 10 afterimages to the nearest 2 enemies. Each deals 65 physical damage and reduces armor by 5.",
    "category": "other",
    "composition": [],
    "unique": false,
@@ -5076,26 +5016,6 @@
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/characters/tft15_smolder/hud/tft15_smolder_square.tft_set15.png",
    "icon": "data/icons/15/items/tft15_monstertrainerchoice_smolder.png"
-  },
-  {
-   "apiName": "TFT15_Item_LimitBreak",
-   "name": "tft15_LimitBreak_Item_name",
-   "desc": "tft15_LimitBreak_Item_description",
-   "category": "other",
-   "composition": [],
-   "unique": true,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/events/sf/tft_event_sf_soulcrown_tournament.png",
-   "icon": "data/icons/15/items/tft15_item_limitbreak.png"
-  },
-  {
-   "apiName": "TFT15_Item_BattleQueen_Crown",
-   "name": "tft15_itemname_BattleQueenCrown",
-   "desc": "tft15_itemdescription_BattleQueenCrown",
-   "category": "other",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/particles/tft/item_icons/tft12/tft12_faeriecrown.tft_set12.png",
-   "icon": "data/icons/15/items/tft15_item_battlequeen_crown.png"
   }
  ],
  "augments": [
@@ -5114,6 +5034,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/powerup_i.tft_set13.png",
    "icon": "data/icons/15/augments/tft_augment_powerup.png"
+  },
+  {
+   "apiName": "TFT7_Augment_BandOfThieves1",
+   "name": "Band of Thieves I",
+   "desc": "Gain 1 Thief's Gloves.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/bandthieves1.png",
+   "icon": "data/icons/15/augments/tft7_augment_bandofthieves1.png"
   },
   {
    "apiName": "TFT7_Augment_BestFriends1",
@@ -5162,6 +5090,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png",
    "icon": "data/icons/15/augments/tft9_augment_bardplaybook1.png"
+  },
+  {
+   "apiName": "TFT_Augment_Changeling_GlamourItemTier1",
+   "name": "Changing Glamour",
+   "desc": "Use this on the Changeling to transform them into a new unit!\n\nRefreshes each round",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/items/hexcore/tft_augment_changeling_glamouritemtier1.tft_set15.png",
+   "icon": "data/icons/15/augments/tft_augment_changeling_glamouritemtier1.png"
   },
   {
    "apiName": "TFT_Augment_ChaosEvolution",
@@ -5300,6 +5236,14 @@
    "icon": "data/icons/15/augments/tft_augment_itemcollector1.png"
   },
   {
+   "apiName": "TFT6_Augment_ItemGrabBag1",
+   "name": "Item Grab Bag I",
+   "desc": "Gain 1 random completed item.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
+   "icon": "data/icons/15/augments/tft6_augment_itemgrabbag1.png"
+  },
+  {
    "apiName": "TFT6_Augment_Keepers1",
    "name": "Keepers I",
    "desc": "Combat start: Grant units with adjacent allies a 130 Health Shield for 8 seconds. This Shield stacks.",
@@ -5394,6 +5338,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandoras-bench-i.png",
    "icon": "data/icons/15/augments/tft7_augment_pandorasbench.png"
+  },
+  {
+   "apiName": "TFT6_Augment_PandorasItems",
+   "name": "Pandora's Items",
+   "desc": "Round start: items on your bench are randomized.\n\nGain 1 random component.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora1.png",
+   "icon": "data/icons/15/augments/tft6_augment_pandorasitems.png"
   },
   {
    "apiName": "TFT_Augment_PatienceIsAVirtue",
@@ -5564,6 +5516,14 @@
    "icon": "data/icons/15/augments/tft9_augment_dravenspoilsofwar.png"
   },
   {
+   "apiName": "TFT6_Augment_Diversify1",
+   "name": "Stand United I",
+   "desc": "Gain 1.5% Attack Damage and 1.5% Ability Power for each non-unique Trait active across your team.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/standunited1.png",
+   "icon": "data/icons/15/augments/tft6_augment_diversify1.png"
+  },
+  {
    "apiName": "TFT_Augment_Survivor",
    "name": "Survivor",
    "desc": "After 3 players are eliminated, gain 92 gold.",
@@ -5610,6 +5570,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/titanictitan_i.tft_set13.png",
    "icon": "data/icons/15/augments/tft_augment_titanictitan.png"
+  },
+  {
+   "apiName": "TFT_Augment_Underdogs",
+   "name": "Underdogs",
+   "desc": "Whenever your team has fewer allies alive than your opponent, regenerate 4% missing Health each second (Max: 150).",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/underdogs1.png",
+   "icon": "data/icons/15/augments/tft_augment_underdogs.png"
   },
   {
    "apiName": "TFT9_Augment_YoungAndWildAndFree",
@@ -5692,6 +5660,14 @@
    "icon": "data/icons/15/augments/tft_augment_anotheroneplus.png"
   },
   {
+   "apiName": "TFT9_Augment_Commander_Ascension",
+   "name": "Ascension",
+   "desc": "After 15 seconds of combat, gain 60% Damage Amp.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/ascension2.png",
+   "icon": "data/icons/15/augments/tft9_augment_commander_ascension.png"
+  },
+  {
    "apiName": "TFT_Augment_AuraFarming",
    "name": "Aura Farming",
    "desc": "Gain a 2-star 5-cost champion. You cannot field it until 4-3.",
@@ -5772,6 +5748,14 @@
    "icon": "data/icons/15/augments/tft15_augment_udyrcarry.png"
   },
   {
+   "apiName": "TFT6_Augment_CalculatedLoss",
+   "name": "Calculated Loss",
+   "desc": "After losing your combat, gain 2 gold and a free Shop reroll.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/calculatedloss2.png",
+   "icon": "data/icons/15/augments/tft6_augment_calculatedloss.png"
+  },
+  {
    "apiName": "TFT_Augment_HomeCooking",
    "name": "Care Package",
    "desc": "Now and at the start of the next 2 stages, receive a care package with loot and 3 gold.",
@@ -5788,12 +5772,28 @@
    "icon": "data/icons/15/augments/tft9_augment_bardplaybook2.png"
   },
   {
+   "apiName": "TFT_Augment_Changeling_GlamourItemTier2",
+   "name": "Changing Glamour",
+   "desc": "Use this on the Changeling to transform them into a new unit!\n\nRefreshes each round",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/items/hexcore/tft_augment_changeling_glamouritemtier2.tft_set15.png",
+   "icon": "data/icons/15/augments/tft_augment_changeling_glamouritemtier2.png"
+  },
+  {
    "apiName": "TFT15_Augment_BattleAcademia_ClassPresident",
    "name": "Class President",
    "desc": "Combat start: Powered Up Battle Academia champions and allies adjacent to one gain 70 Health, 8% AD, and 8% AP. Battle Academia units gain double. Gain a Katarina",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/class-president_ii.tft_set15.png",
    "icon": "data/icons/15/augments/tft15_augment_battleacademia_classpresident.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ClearMind",
+   "name": "Clear Mind",
+   "desc": "If there are no champions on your bench at the end of player combat, gain 3 XP.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/clearmind2.png",
+   "icon": "data/icons/15/augments/tft6_augment_clearmind.png"
   },
   {
    "apiName": "TFT_Augment_ClimbTheLadder2",
@@ -5862,7 +5862,7 @@
   {
    "apiName": "TFT15_Augment_Sorcerer_DazzlingDisplay",
    "name": "Dazzling Display",
-   "desc": "Enemies who take damage from Sorcerer Abilities deal @DamageReduction*100%@% less damage for 6 seconds. Gain a Lux and a Lucian.",
+   "desc": "Enemies who take damage from Sorcerer Abilities deal 20% less damage for 6 seconds. Gain a Lux and a Lucian.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/dazzlingdisplay_ii.tft_set15.png",
    "icon": "data/icons/15/augments/tft15_augment_sorcerer_dazzlingdisplay.png"
@@ -5942,7 +5942,7 @@
   {
    "apiName": "TFT15_Augment_TheCrew_EscapeVelocity",
    "name": "Escape Velocity",
-   "desc": "Gain 1 Velocity per reroll, and 10 when you level up. Crew units gain @AS*100%@% Attack Speed for every 3 Velocity.\n\n(Velocity: ?)",
+   "desc": "Gain 1 Velocity per reroll, and 10 when you level up. Crew units gain 1% Attack Speed for every 3 Velocity.\n\n(Velocity: ?)",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/escapevelocity_ii.tft_set15.png",
    "icon": "data/icons/15/augments/tft15_augment_thecrew_escapevelocity.png"
@@ -6156,6 +6156,14 @@
    "icon": "data/icons/15/augments/tft_augment_howlinggale.png"
   },
   {
+   "apiName": "TFT6_Augment_HyperRoll",
+   "name": "Hustler",
+   "desc": "You earn no interest, but gain 3 gold at the start of every player combat round. Gain 3 gold now.\n\nInterest is extra gold you gain per 10g saved.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
+   "icon": "data/icons/15/augments/tft6_augment_hyperroll.png"
+  },
+  {
    "apiName": "TFT15_Augment_SentaiRanger_BeTheHead_Gold",
    "name": "I'll Be The Head",
    "desc": "The Mighty Mech gains 25% Attack Speed. Gain a Gangplank.\n\nField 7 Mighty Mech with a total of 14 Star Levels and reach level 10 to activate MECHA-MERGE PROTOCOL.",
@@ -6284,6 +6292,14 @@
    "icon": "data/icons/15/augments/tft_augment_pairoffours.png"
   },
   {
+   "apiName": "TFT9_Augment_PandorasItems2",
+   "name": "Pandora's Items II",
+   "desc": "Round start: items on your bench are randomized.\n\nGain 2 random components.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora2.png",
+   "icon": "data/icons/15/augments/tft9_augment_pandorasitems2.png"
+  },
+  {
    "apiName": "TFT9_Augment_LearningFromExperience2",
    "name": "Patient Study",
    "desc": "After player combat, gain 2 XP if you won or 3 XP if you lost.",
@@ -6314,6 +6330,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/plotarmor_ii.tft_set15.png",
    "icon": "data/icons/15/augments/tft_augment_plotarmor.png"
+  },
+  {
+   "apiName": "TFT6_Augment_PortableForge",
+   "name": "Portable Forge",
+   "desc": "Choose 1 of 4 Artifacts.\n\nArtifacts are more powerful items with a unique effect.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
+   "icon": "data/icons/15/augments/tft6_augment_portableforge.png"
   },
   {
    "apiName": "TFT15_Augment_MightyMech_PowerUpload",
@@ -6460,6 +6484,22 @@
    "icon": "data/icons/15/augments/tft15_augment_heavyweight_ringthebell.png"
   },
   {
+   "apiName": "TFT6_Augment_SalvageBin",
+   "name": "Salvage Bin",
+   "desc": "Gain 1 random completed item now, and 1 component after 7 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+   "icon": "data/icons/15/augments/tft6_augment_salvagebin.png"
+  },
+  {
+   "apiName": "TFT8_Augment_SalvageBinPlus",
+   "name": "Salvage Bin+",
+   "desc": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+   "icon": "data/icons/15/augments/tft8_augment_salvagebinplus.png"
+  },
+  {
    "apiName": "TFT_Augment_SatedSpellweaver",
    "name": "Sated Spellweaver",
    "desc": "After casting an Ability, champions gain 15% Omnivamp for 3 seconds. Excess healing is converted to a shield up to 500 Health.",
@@ -6588,6 +6628,14 @@
    "icon": "data/icons/15/augments/tft9_augment_starsareborn.png"
   },
   {
+   "apiName": "TFT6_Augment_SunfireBoard",
+   "name": "Sunfire Board",
+   "desc": "Combat Start: Burn all enemies for 15% of their max Health over 15 seconds and reduce healing received by 33%.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/sunfireboard2.png",
+   "icon": "data/icons/15/augments/tft6_augment_sunfireboard.png"
+  },
+  {
    "apiName": "TFT15_Augment_SupremeCellsCrest",
    "name": "Supreme Cells Crest",
    "desc": "Gain a Supreme Cells Emblem.",
@@ -6698,6 +6746,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/towerdefense_ii.tft_set13.png",
    "icon": "data/icons/15/augments/tft_augment_towerdefense.png"
+  },
+  {
+   "apiName": "TFT6_Augment_TradeSector",
+   "name": "Trade Sector",
+   "desc": "Gain a free Shop reroll every round. Gain 4 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
+   "icon": "data/icons/15/augments/tft6_augment_tradesector.png"
   },
   {
    "apiName": "TFT15_Augment_BattleAcademia_TransferStudents",
@@ -6908,6 +6964,14 @@
    "icon": "data/icons/15/augments/tft9_augment_bardplaybook3.png"
   },
   {
+   "apiName": "TFT_Augment_Changeling_GlamourItemTier3",
+   "name": "Changing Glamour",
+   "desc": "Use this on the Changeling to transform them into a new unit!\n\nRefreshes each round",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/items/hexcore/tft_augment_changeling_glamouritemtier3.tft_set15.png",
+   "icon": "data/icons/15/augments/tft_augment_changeling_glamouritemtier3.png"
+  },
+  {
    "apiName": "TFT_Augment_Coronation",
    "name": "Coronation",
    "desc": "Gain a Tactician's Crown. Tactician's Crown, Shield, and Cape grant the holder an additional 20% Attack Speed, 25% Attack Damage, and 30% Ability Power.",
@@ -6996,6 +7060,14 @@
    "icon": "data/icons/15/augments/tft_augment_expectedunexpectedness.png"
   },
   {
+   "apiName": "TFT9_Augment_Commander_FinalAscension",
+   "name": "Final Ascension",
+   "desc": "Your team gains 15% Damage Amp. After 15 seconds, this increases to 45% Damage Amp.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/ascension3.png",
+   "icon": "data/icons/15/augments/tft9_augment_commander_finalascension.png"
+  },
+  {
    "apiName": "TFT_Augment_Flexible",
    "name": "Flexible",
    "desc": "Gain 1 random emblem. At the start of every Stage, gain a random emblem. Your team gains 20 Health for each emblem they are holding.",
@@ -7034,6 +7106,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/crown_heavyweight_iii.tft_set15.png",
    "icon": "data/icons/15/augments/tft15_augment_heavyweightcirclet.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HedgeFund",
+   "name": "Hedge Fund",
+   "desc": "Gain 25 gold. Your max interest is increased to 10.\n\nInterest is extra gold you gain per 10g saved.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+   "icon": "data/icons/15/augments/tft9_augment_hedgefund.png"
   },
   {
    "apiName": "TFT_Augment_HoldTheLine",
@@ -7090,6 +7170,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/crown_juggernaut_iii.tft_set15.png",
    "icon": "data/icons/15/augments/tft15_augment_juggernautcirclet.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MaxLevel10",
+   "name": "Level Up!",
+   "desc": "When you buy XP, gain an additional 2. Gain 12 immediately.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/levelup3.png",
+   "icon": "data/icons/15/augments/tft6_augment_maxlevel10.png"
   },
   {
    "apiName": "TFT7_Augment_LivingForge",
@@ -7156,12 +7244,28 @@
    "icon": "data/icons/15/augments/tft_augment_onebufftwobuff.png"
   },
   {
+   "apiName": "TFT9_Augment_PandorasRadiantBox",
+   "name": "Pandora's Items III",
+   "desc": "Round start: items on your bench are randomized.\n\nGain 1 random Radiant item.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
+   "icon": "data/icons/15/augments/tft9_augment_pandorasradiantbox.png"
+  },
+  {
    "apiName": "TFT_Augment_PrismaticDestiny",
    "name": "Prismatic Destiny",
    "desc": "Gain a random Prismatic Augment and 5 gold.",
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/prismaticdestiny_iii.tft_set15.png",
    "icon": "data/icons/15/augments/tft_augment_prismaticdestiny.png"
+  },
+  {
+   "apiName": "TFT6_Augment_GachaAddict",
+   "name": "Prismatic Ticket",
+   "desc": "Each time your Shop is rerolled, you have a 45% chance to gain a free reroll.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
+   "icon": "data/icons/15/augments/tft6_augment_gachaaddict.png"
   },
   {
    "apiName": "TFT15_Augment_ProdigyCirclet",
@@ -7250,6 +7354,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.tft_set12.png",
    "icon": "data/icons/15/augments/tft_augment_shimmerscaleessence.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HighEndSector",
+   "name": "Shopping Spree",
+   "desc": "When you level up, gain a number of free shop refreshes equal to your level+1. Gain 2 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
+   "icon": "data/icons/15/augments/tft9_augment_highendsector.png"
   },
   {
    "apiName": "TFT15_Augment_SniperCirclet",
@@ -7380,6 +7492,14 @@
    "icon": "data/icons/15/augments/tft6_augment_thegoldenegg.png"
   },
   {
+   "apiName": "TFT9_Augment_TiniestTitanPlus",
+   "name": "Tiniest Titan+",
+   "desc": "Gain 2 player health and 1 gold after every player combat. Your Tactician also moves faster. Gain 15 gold now.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/tiniest-titaniii.png",
+   "icon": "data/icons/15/augments/tft9_augment_tiniesttitanplus.png"
+  },
+  {
    "apiName": "TFT11_Augment_TinyButDeadly",
    "name": "Tiny, but Deadly",
    "desc": "Your team is 50% smaller, but moves and attacks 30% faster.",
@@ -7468,84 +7588,12 @@
    "icon": "data/icons/15/augments/tft15_augment_empyreancrown.png"
   },
   {
-   "apiName": "TFT9_Augment_Commander_Ascension",
-   "name": "Ascension",
-   "desc": "After 15 seconds of combat, gain 60% Damage Amp.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/ascension2.png",
-   "icon": "data/icons/15/augments/tft9_augment_commander_ascension.png"
-  },
-  {
-   "apiName": "TFT7_Augment_BandOfThieves1",
-   "name": "Band of Thieves I",
-   "desc": "Gain 1 Thief's Gloves.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/bandthieves1.png",
-   "icon": "data/icons/15/augments/tft7_augment_bandofthieves1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CalculatedLoss",
-   "name": "Calculated Loss",
-   "desc": "After losing your combat, gain 2 gold and a free Shop reroll.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/calculatedloss2.png",
-   "icon": "data/icons/15/augments/tft6_augment_calculatedloss.png"
-  },
-  {
-   "apiName": "TFT_Augment_Changeling_GlamourItemTier1",
+   "apiName": "TFT_Augment_Changeling_GlamourItemTier4",
    "name": "Changing Glamour",
    "desc": "Use this on the Changeling to transform them into a new unit!\n\nRefreshes each round",
    "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/items/hexcore/tft_augment_changeling_glamouritemtier1.tft_set15.png",
-   "icon": "data/icons/15/augments/tft_augment_changeling_glamouritemtier1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ClearMind",
-   "name": "Clear Mind",
-   "desc": "If there are no champions on your bench at the end of player combat, gain 3 XP.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/clearmind2.png",
-   "icon": "data/icons/15/augments/tft6_augment_clearmind.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_FinalAscension",
-   "name": "Final Ascension",
-   "desc": "Your team gains 15% Damage Amp. After 15 seconds, this increases to 45% Damage Amp.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/ascension3.png",
-   "icon": "data/icons/15/augments/tft9_augment_commander_finalascension.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HedgeFund",
-   "name": "Hedge Fund",
-   "desc": "Gain 25 gold. Your max interest is increased to 10.\n\nInterest is extra gold you gain per 10g saved.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
-   "icon": "data/icons/15/augments/tft9_augment_hedgefund.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HyperRoll",
-   "name": "Hustler",
-   "desc": "You earn no interest, but gain 3 gold at the start of every player combat round. Gain 3 gold now.\n\nInterest is extra gold you gain per 10g saved.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
-   "icon": "data/icons/15/augments/tft6_augment_hyperroll.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ItemGrabBag1",
-   "name": "Item Grab Bag I",
-   "desc": "Gain 1 random completed item.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
-   "icon": "data/icons/15/augments/tft6_augment_itemgrabbag1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MaxLevel10",
-   "name": "Level Up!",
-   "desc": "When you buy XP, gain an additional 2. Gain 12 immediately.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/levelup3.png",
-   "icon": "data/icons/15/augments/tft6_augment_maxlevel10.png"
+   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/items/hexcore/tft_augment_changeling_glamouritemtier4.tft_set15.png",
+   "icon": "data/icons/15/augments/tft_augment_changeling_glamouritemtier4.png"
   },
   {
    "apiName": "TFT15_CrystalRose_Cashout",
@@ -7556,116 +7604,12 @@
    "icon": "data/icons/15/augments/tft15_crystalrose_cashout.png"
   },
   {
-   "apiName": "TFT6_Augment_PandorasItems",
-   "name": "Pandora's Items",
-   "desc": "Round start: items on your bench are randomized.\n\nGain 1 random component.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora1.png",
-   "icon": "data/icons/15/augments/tft6_augment_pandorasitems.png"
-  },
-  {
-   "apiName": "TFT9_Augment_PandorasItems2",
-   "name": "Pandora's Items II",
-   "desc": "Round start: items on your bench are randomized.\n\nGain 2 random components.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora2.png",
-   "icon": "data/icons/15/augments/tft9_augment_pandorasitems2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_PandorasRadiantBox",
-   "name": "Pandora's Items III",
-   "desc": "Round start: items on your bench are randomized.\n\nGain 1 random Radiant item.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
-   "icon": "data/icons/15/augments/tft9_augment_pandorasradiantbox.png"
-  },
-  {
    "apiName": "TFT15_Augment_CrystalGambit_DiamondHands_Continue",
    "name": "Play it Safe",
    "desc": "",
    "tier": null,
    "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/choiceui/admin_armorery_icon.png",
    "icon": "data/icons/15/augments/tft15_augment_crystalgambit_diamondhands_continue.png"
-  },
-  {
-   "apiName": "TFT6_Augment_PortableForge",
-   "name": "Portable Forge",
-   "desc": "Choose 1 of 4 Artifacts.\n\nArtifacts are more powerful items with a unique effect.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
-   "icon": "data/icons/15/augments/tft6_augment_portableforge.png"
-  },
-  {
-   "apiName": "TFT6_Augment_GachaAddict",
-   "name": "Prismatic Ticket",
-   "desc": "Each time your Shop is rerolled, you have a 45% chance to gain a free reroll.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
-   "icon": "data/icons/15/augments/tft6_augment_gachaaddict.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SalvageBin",
-   "name": "Salvage Bin",
-   "desc": "Gain 1 random completed item now, and 1 component after 7 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
-   "icon": "data/icons/15/augments/tft6_augment_salvagebin.png"
-  },
-  {
-   "apiName": "TFT8_Augment_SalvageBinPlus",
-   "name": "Salvage Bin+",
-   "desc": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
-   "icon": "data/icons/15/augments/tft8_augment_salvagebinplus.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HighEndSector",
-   "name": "Shopping Spree",
-   "desc": "When you level up, gain a number of free shop refreshes equal to your level+1. Gain 2 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
-   "icon": "data/icons/15/augments/tft9_augment_highendsector.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Diversify1",
-   "name": "Stand United I",
-   "desc": "Gain 1.5% Attack Damage and 1.5% Ability Power for each non-unique Trait active across your team.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/standunited1.png",
-   "icon": "data/icons/15/augments/tft6_augment_diversify1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SunfireBoard",
-   "name": "Sunfire Board",
-   "desc": "Combat Start: Burn all enemies for 15% of their max Health over 15 seconds and reduce healing received by 33%.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/sunfireboard2.png",
-   "icon": "data/icons/15/augments/tft6_augment_sunfireboard.png"
-  },
-  {
-   "apiName": "TFT9_Augment_TiniestTitanPlus",
-   "name": "Tiniest Titan+",
-   "desc": "Gain 2 player health and 1 gold after every player combat. Your Tactician also moves faster. Gain 15 gold now.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/tiniest-titaniii.png",
-   "icon": "data/icons/15/augments/tft9_augment_tiniesttitanplus.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TradeSector",
-   "name": "Trade Sector",
-   "desc": "Gain a free Shop reroll every round. Gain 4 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
-   "icon": "data/icons/15/augments/tft6_augment_tradesector.png"
-  },
-  {
-   "apiName": "TFT_Augment_Underdogs",
-   "name": "Underdogs",
-   "desc": "Whenever your team has fewer allies alive than your opponent, regenerate 4% missing Health each second (Max: 150).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/15.23/game/assets/maps/tft/icons/augments/hexcore/underdogs1.png",
-   "icon": "data/icons/15/augments/tft_augment_underdogs.png"
   }
  ],
  "source": {

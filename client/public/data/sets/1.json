@@ -2363,7 +2363,7 @@
  "items": [
   {
    "apiName": "Legacy_b_f_sword_1",
-   "name": "B. F. Sword",
+   "name": "B.F. Sword",
    "desc": "+15 Attack Damage",
    "category": "component",
    "composition": [],
@@ -2470,7 +2470,7 @@
    "desc": "Basic Attacks heal the wearer for 40% of the damage dealt.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Negatron Cloak"
    ],
    "unique": false,
@@ -2509,8 +2509,8 @@
    "desc": "Whenever the wearer kills or participates in killing an enemy, gain +15 Attack Damage for the remainder of combat.\n\nThis effect can stack any number of times. Starts with 1 stacks.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
-    "B. F. Sword"
+    "B.F. Sword",
+    "B.F. Sword"
    ],
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/9.21/game/assets/maps/particles/tft/tft_item_deathblade.tft.png",
@@ -2574,7 +2574,7 @@
    "desc": "The wearer's basic attacks deal an additional 5% of the target's Maximum Health as true damage.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Recurve Bow"
    ],
    "unique": false,
@@ -2587,7 +2587,7 @@
    "desc": "When the wearer dies, they cleanse negative effects and revive with up to 500 Health after a 2 second delay.\n\nThis effect can trigger once per combat.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Chain Vest"
    ],
    "unique": false,
@@ -2626,7 +2626,7 @@
    "desc": "Basic Attacks and spells heal the wearer for 25% of the damage dealt.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Needlessly Large Rod"
    ],
    "unique": false,
@@ -2665,7 +2665,7 @@
    "desc": "The wearer gains +125% Critical Strike Damage.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Sparring Gloves"
    ],
    "unique": false,
@@ -2873,7 +2873,7 @@
    "desc": "After casting their spell, the wearer's Basic Attacks restore 18% of their Maximum Mana.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Tear of the Goddess"
    ],
    "unique": false,
@@ -2977,7 +2977,7 @@
    "desc": "Extra +15\nWearer is also an Assassin\n\n[Unique - Only One Per Champion]",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Spatula"
    ],
    "unique": false,
@@ -3003,7 +3003,7 @@
    "desc": "When combat begins, the wearer and all allies within 2 hexes in the same row gain +15% Attack Speed for the rest of combat.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Giant's Belt"
    ],
    "unique": false,

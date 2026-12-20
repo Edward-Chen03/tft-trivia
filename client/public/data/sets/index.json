@@ -81,7 +81,7 @@
    "counts": {
     "champions": 58,
     "traits": 26,
-    "items": 56,
+    "items": 57,
     "augments": 0
    }
   },
@@ -98,7 +98,7 @@
    "counts": {
     "champions": 58,
     "traits": 27,
-    "items": 70,
+    "items": 71,
     "augments": 0
    }
   },
@@ -148,9 +148,9 @@
    "patch": "12.2",
    "counts": {
     "champions": 59,
-    "traits": 27,
-    "items": 129,
-    "augments": 176
+    "traits": 28,
+    "items": 126,
+    "augments": 162
    }
   },
   {
@@ -166,7 +166,7 @@
    "counts": {
     "champions": 60,
     "traits": 28,
-    "items": 132,
+    "items": 129,
     "augments": 206
    }
   },
@@ -217,8 +217,8 @@
    "counts": {
     "champions": 59,
     "traits": 27,
-    "items": 140,
-    "augments": 360
+    "items": 139,
+    "augments": 359
    }
   },
   {
@@ -234,8 +234,8 @@
    "counts": {
     "champions": 59,
     "traits": 28,
-    "items": 142,
-    "augments": 363
+    "items": 141,
+    "augments": 362
    }
   },
   {
@@ -283,9 +283,9 @@
    "partial": false,
    "patch": "14.5",
    "counts": {
-    "champions": 62,
+    "champions": 60,
     "traits": 29,
-    "items": 143,
+    "items": 142,
     "augments": 191
    }
   },
@@ -301,7 +301,7 @@
    "patch": "14.14",
    "counts": {
     "champions": 61,
-    "traits": 27,
+    "traits": 28,
     "items": 166,
     "augments": 238
    }
@@ -319,8 +319,8 @@
    "counts": {
     "champions": 60,
     "traits": 27,
-    "items": 297,
-    "augments": 281
+    "items": 296,
+    "augments": 261
    }
   },
   {
@@ -353,7 +353,7 @@
    "counts": {
     "champions": 60,
     "traits": 26,
-    "items": 266,
+    "items": 265,
     "augments": 337
    }
   },
@@ -370,8 +370,8 @@
    "counts": {
     "champions": 64,
     "traits": 26,
-    "items": 213,
-    "augments": 321
+    "items": 205,
+    "augments": 324
    }
   },
   {
@@ -385,10 +385,10 @@
    "partial": false,
    "patch": "16.7",
    "counts": {
-    "champions": 101,
+    "champions": 100,
     "traits": 48,
     "items": 269,
-    "augments": 309
+    "augments": 312
    }
   },
   {
@@ -403,9 +403,9 @@
    "patch": "16.15",
    "counts": {
     "champions": 63,
-    "traits": 36,
+    "traits": 35,
     "items": 386,
-    "augments": 284
+    "augments": 287
    }
   },
   {
@@ -421,8 +421,8 @@
    "counts": {
     "champions": 74,
     "traits": 35,
-    "items": 375,
-    "augments": 402
+    "items": 373,
+    "augments": 404
    }
   },
   {

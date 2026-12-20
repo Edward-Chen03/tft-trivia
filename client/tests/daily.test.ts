@@ -128,6 +128,20 @@ describe('daily puzzles', () => {
     expect(leaks).toEqual([])
   })
 
+  it('gives clues that are finished, fair, and free of parts of the name', () => {
+    for (const p of year.flatMap((d) => d.puzzles)) {
+      for (const c of p.clues) {
+        expect(c.text ?? '', p.answer).not.toMatch(/[:,]$|\w_[A-Z]|\s[.,](\s|$)|%i:|@/)
+        if (p.kind !== 'ability' && !(p.kind === 'champion' && c.quote)) continue
+        // "Jarvan IV" is called just "Jarvan" in his ability's text
+        for (const word of p.answer.replace(/\s*\(.*/, '').split(/[\s&]+/)) {
+          if (word.length >= 4) expect(c.text ?? '').not.toMatch(new RegExp(`\\b${word}\\b`, 'i'))
+        }
+      }
+      if (p.kind === 'augment') expect(p.options.find((o) => o.label === p.answer)?.facts?.tier).toBe(p.answerFacts.tier)
+    }
+  })
+
   it('spreads the 7 puzzles across different sets', () => {
     for (const daily of year) {
       const ids = daily.puzzles.map((p) => p.setId).filter(Boolean)
@@ -150,7 +164,7 @@ describe('daily puzzles', () => {
         for (const chip of feedback(p, o)) {
           if (!chip.arrow) continue
           const [gv, av] =
-            g?.cost != null && chip.label.endsWith('gold')
+            g?.cost != null && chip.label.endsWith('-cost')
               ? [g.cost, a.cost!]
               : g?.units != null && chip.label.endsWith('champions')
                 ? [g.units, a.units!]

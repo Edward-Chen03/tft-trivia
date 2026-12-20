@@ -1,7 +1,9 @@
 import { presentable } from '../data/complete'
-import type { Champion, Item, SetData, SetSummary, Trait } from '../data/types'
+import type { Augment, Champion, Item, SetData, SetSummary, Trait } from '../data/types'
 import {
+  breakpointsOf,
   champions,
+  cutOff,
   firstSentence,
   norm,
   quotable,
@@ -126,7 +128,7 @@ function shapeClue(name: string): Clue {
 /** Description text safe to show: one sentence or a quotable line, with the answer redacted. */
 function safeDesc(desc: string, ...names: string[]): string | null {
   const text = quotable(desc) ?? (desc ? firstSentence(desc) : '')
-  if (!text || text.length < 20 || text.includes('?') || text.length > 260) return null
+  if (!text || text.length < 20 || text.includes('?') || text.length > 260 || cutOff(text)) return null
   return names.reduce((t, n) => (n ? redact(t, n) : t), text)
 }
 
@@ -148,10 +150,16 @@ function realChampions(set: SetData): Champion[] {
   return champions(set).filter((c) => c.cost !== null && c.cost >= 1 && c.cost <= 5 && c.traits.length > 0)
 }
 
+/** What gives a champion away in a text: "Jarvan IV" is just "Jarvan" in his ability, "Lux (Fae)" is "Lux". */
+function nameParts(name: string): string[] {
+  const plain = name.replace(/\s*\(.*\)$/, '')
+  return [name, plain, ...plain.split(/[\s&]+/).filter((w) => w.length >= 4)]
+}
+
 /** Ability name worth showing: unique in the set and not containing the champion's name. */
 function usableAbilityName(c: Champion, champs: Champion[]): string | null {
   const name = c.ability?.name?.trim() ?? ''
-  if (name.length < 2 || norm(name).includes(norm(c.name))) return null
+  if (name.length < 2 || nameParts(c.name).some((n) => norm(name).includes(norm(n)))) return null
   if (champs.filter((o) => norm(o.ability?.name ?? '') === norm(name)).length !== 1) return null
   return name
 }
@@ -168,14 +176,14 @@ const championPuzzle: Builder = (set, rng, { summary }) => {
   const range = c.stats.range
   const role = prettyRole(c.role)
   const abilityName = usableAbilityName(c, champs)
-  const abilityDesc = c.ability ? safeDesc(c.ability.desc, c.name, abilityName ?? '') : null
+  const abilityDesc = c.ability ? safeDesc(c.ability.desc, ...nameParts(c.name), abilityName ?? '') : null
 
   const hints: Clue[] = []
   if (range) {
     const reach = range <= 1 ? 'Melee' : 'Ranged'
-    hints.push({ label: 'Range', text: `${reach} · ${range} hex${range === 1 ? '' : 'es'}${role ? ` · ${role}` : ''}` })
+    hints.push({ label: 'Range', text: `${reach} · ${range >= 10 ? 'whole board' : `${range} hex${range === 1 ? '' : 'es'}`}${role ? ` · ${role}` : ''}` })
   }
-  hints.push({ label: 'Cost', text: `${c.cost} gold` })
+  hints.push({ label: 'Cost', text: `${c.cost}-cost` })
   hints.push({ label: 'Trait', text: traits[0] })
   if (abilityName) hints.push({ label: 'Ability name', text: abilityName })
   if (abilityDesc) hints.push({ label: 'Ability', text: abilityDesc, quote: true })
@@ -209,7 +217,7 @@ const traitPuzzle: Builder = (set, rng, { summary }) => {
   const t = pick(rng, pool)
   const members = t.champions.filter((n) => champByName.has(n))
   const shown = shuffle(rng, showable(t))
-  const steps = [...new Set(t.breakpoints.map((b) => b.minUnits).filter((n): n is number => !!n))].sort((a, b) => a - b)
+  const steps = breakpointsOf(t)
   const champClue = (c: Champion, label: string): Clue => ({
     label,
     text: c.name,
@@ -285,15 +293,21 @@ const itemPuzzle: Builder = (set, rng, { summary }) => {
 }
 
 const augmentPuzzle: Builder = (set, rng, { summary }) => {
-  const descCount = new Map<string, number>()
-  for (const a of set.augments) descCount.set(norm(a.desc), (descCount.get(norm(a.desc)) ?? 0) + 1)
+  const count = (key: (a: Augment) => string) => {
+    const counts = new Map<string, number>()
+    for (const a of set.augments) counts.set(key(a), (counts.get(key(a)) ?? 0) + 1)
+    return (a: Augment) => counts.get(key(a))!
+  }
+  const named = count((a) => norm(a.name)) // "Pandora's Bench" comes in two tiers
+  const described = count((a) => `${a.tier} ${norm(safeDesc(a.desc) ?? a.apiName)}`)
   const pool = set.augments.filter(
     (a) =>
       a.icon &&
       a.tier &&
       a.name.length >= 4 &&
       !norm(`${TIER_NAMES[a.tier]} augment`).includes(norm(a.name)) && // "Silver Augment" is one
-      descCount.get(norm(a.desc)) === 1 &&
+      named(a) === 1 &&
+      described(a) === 1 &&
       safeDesc(a.desc, augmentFamily(a.name)),
   )
   if (pool.length < 20) return null
@@ -326,9 +340,9 @@ const abilityPuzzle: Builder = (set, rng, { summary }) => {
   const c = pick(rng, pool)
   const abilityName = usableAbilityName(c, champs)!
   const clues: Clue[] = [
-    { label: 'Ability', text: safeDesc(c.ability!.desc, c.name, abilityName)!, quote: true },
+    { label: 'Ability', text: safeDesc(c.ability!.desc, ...nameParts(c.name), abilityName)!, quote: true },
     { label: 'Ability name', text: abilityName },
-    { label: 'Cost', text: `${c.cost} gold` },
+    { label: 'Cost', text: `${c.cost}-cost` },
     { label: 'Trait', text: pick(rng, c.traits) },
   ]
   if (c.icon) clues.push({ label: 'Blurry picture', images: images(img(c.icon, 'Mystery champion')), blur: 7 })
@@ -350,7 +364,10 @@ const ZOOM_STEPS = [6, 4.2, 3, 2.2, 1.6, 1]
 
 const iconPuzzle: Builder = (set, rng, { summary }) => {
   const champs = realChampions(set).filter((c) => c.icon)
-  const items = set.items.filter((i) => i.icon && (i.category === 'combined' || i.category === 'radiant' || i.category === 'artifact'))
+  const items = set.items
+    .filter((i) => i.icon && (i.category === 'combined' || i.category === 'radiant' || i.category === 'artifact'))
+    // Set 18's Spirit Visage and its Radiant version have the same picture.
+    .filter((i, _, all) => all.filter((o) => o.iconSource === i.iconSource).length === 1)
   const useChampion = items.length < 10 || (champs.length >= 15 && rng() < 0.5)
   if (useChampion && champs.length < 15) return null
 
@@ -536,7 +553,7 @@ export function feedback(puzzle: Puzzle, guess: GuessOption): Chip[] {
   const a = puzzle.answerFacts
   if (!g) return []
   const chips: Chip[] = []
-  if (g.cost != null && a.cost != null) chips.push(compare(`${g.cost} gold`, g.cost, a.cost))
+  if (g.cost != null && a.cost != null) chips.push(compare(`${g.cost}-cost`, g.cost, a.cost))
   if (g.traits && a.traits) {
     const answerTraits = new Set(a.traits.map(norm))
     for (const t of g.traits) chips.push({ label: t, state: answerTraits.has(norm(t)) ? 'hit' : 'miss' })

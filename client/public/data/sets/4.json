@@ -2522,7 +2522,7 @@
  "items": [
   {
    "apiName": "Legacy_b_f_sword_1",
-   "name": "B. F. Sword",
+   "name": "B.F. Sword",
    "desc": "+15 Attack Damage",
    "category": "component",
    "composition": [],
@@ -2629,7 +2629,7 @@
    "desc": "Basic attacks heal the holder for 40% of the damage dealt.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Negatron Cloak"
    ],
    "unique": false,
@@ -2681,8 +2681,8 @@
    "desc": "Contributing to a kill grants the holder +20 additional Attack Damage for the rest of combat.\n\nThis effect can stack any number of times (starting at 1).",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
-    "B. F. Sword"
+    "B.F. Sword",
+    "B.F. Sword"
    ],
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/11.1/game/assets/maps/particles/tft/tft_item_deathblade.png",
@@ -2772,7 +2772,7 @@
    "desc": "The holder's spells and basic attacks do 10% bonus damage. If the target has more than 1750 maximum Health, the bonus increases to 90%.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Recurve Bow"
    ],
    "unique": false,
@@ -2785,7 +2785,7 @@
    "desc": "Prevents the wearer's first death, placing them in stasis instead. After 2 seconds, they return with 400 Health and shed all negative effects.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Chain Vest"
    ],
    "unique": false,
@@ -2824,7 +2824,7 @@
    "desc": "The holder's spells heal them for 33% of the damage dealt. Excess healing fuels a shield that protects the holder against up to 400 damage.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Needlessly Large Rod"
    ],
    "unique": false,
@@ -2837,7 +2837,7 @@
    "desc": "Grants 75% Critical Strike Chance (including components). Each point of Critical Strike Chance above 100% becomes +1% Critical Strike Damage.\n\n[Unique - Only One Per Champion]",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Sparring Gloves"
    ],
    "unique": true,
@@ -3001,12 +3001,25 @@
    "icon": "data/icons/4/items/legacy_runaan_s_hurricane_26.png"
   },
   {
+   "apiName": "Legacy_shroud_of_stillness_59",
+   "name": "Shroud of Stillness",
+   "desc": "When combat begins, shoots a beam straight ahead that delays affected enemies' first spellcast, increasing their max Mana by 33% until they cast.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Sparring Gloves"
+   ],
+   "unique": true,
+   "iconSource": "https://raw.communitydragon.org/11.1/game/assets/maps/particles/tft/tft_item_shroud.tft_set3.png",
+   "icon": "data/icons/4/items/legacy_shroud_of_stillness_59.png"
+  },
+  {
    "apiName": "Legacy_spear_of_shojin_14",
    "name": "Spear of Shojin",
    "desc": "The holder's basic attacks restore 5 Mana on-hit.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Tear of the Goddess"
    ],
    "unique": false,
@@ -3046,7 +3059,7 @@
    "category": "combined",
    "composition": [
     "Spatula",
-    "B. F. Sword"
+    "B.F. Sword"
    ],
    "unique": true,
    "iconSource": "https://raw.communitydragon.org/11.1/game/assets/maps/particles/tft/tft_item_set4divine.tft_set4.png",
@@ -3149,7 +3162,7 @@
    "desc": "When combat begins, the wearer and all allies within 1 hexes in the same row gain +35% Attack Speed for the rest of combat.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Giant's Belt"
    ],
    "unique": false,

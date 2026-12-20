@@ -195,7 +195,7 @@ const itemWithComponent: Template = (index, rng) => {
   if (items.length < 6) return null
   return {
     kind: 'item',
-    text: `Name a combined item built with ${/^[AEIOU]/i.test(component) ? 'an' : 'a'} ${component} in any set`,
+    text: `Name a combined item built with ${component.endsWith('Gloves') ? component : withArticle(component)} in any set, other than emblems`,
     candidates: items.map((i) => ({ name: i.name, image: i.icon, appearances: i.sets.length })),
   }
 }
@@ -206,7 +206,7 @@ const augmentInSet: Template = (index, rng) => {
   if (!sets.length) return null
   const set = pick(rng, sets)
   const tier = pick(rng, [2, 3])
-  const augments = index.augments.filter((a) => a.tiers[set.id] === tier)
+  const augments = index.augments.filter((a) => a.tiers[set.id]?.includes(tier))
   if (augments.length < 15) return null
   return {
     kind: 'augment',

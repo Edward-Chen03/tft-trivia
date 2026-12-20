@@ -137,7 +137,7 @@ class Vars:
         return None
 
 
-PLACEHOLDER = re.compile(r'@([A-Za-z0-9_.:{}]+?)(?:\*([0-9.]+))?@')
+PLACEHOLDER = re.compile(r'@([A-Za-z0-9_.:{}]+?)(?:\*([0-9.]+)%?)?@')
 
 
 def resolve(text: str, vars: Vars, star_values: bool = False) -> str:
@@ -158,19 +158,42 @@ def resolve(text: str, vars: Vars, star_values: bool = False) -> str:
     return PLACEHOLDER.sub(sub, text)
 
 
-def clean(text: str) -> str:
-    """Turn Riot's tooltip markup into plain text."""
+# What the little pictures in tooltips stand for.
+STAT_ICONS = {
+    'scaleAP': 'Ability Power', 'scaleAD': 'Attack Damage', 'scaleHealth': 'Health', 'scaleArmor': 'Armor',
+    'scaleMR': 'Magic Resist', 'scaleMana': 'Mana', 'scaleAS': 'Attack Speed', 'scaleRange': 'Range',
+    'scaleCrit': 'Crit Chance', 'scaleCritMult': 'Crit Damage', 'scaleDA': 'Damage Amp', 'scaleSV': 'Omnivamp',
+    'scaleDR': 'Durability', 'scaleHPRegen': 'Health Regen', 'TFTManaRegen': 'Mana Regen', 'goldCoins': 'gold',
+    'scaleSouls': 'Souls', 'scaleSerpents': 'Silver Serpents',
+}
+
+
+def name_icons(m) -> str:
+    """"gain 20% <icon>." has only the picture to say what is gained; "<icon> Attack Damage" says it anyway."""
+    before, after = m.string[:m.start()].rstrip(), m.string[m.end():]
+    lone = re.search(r'[\d%]$', before) and re.match(r'[.,;:)\n]|$|(?:and|per|for|until|while|when|if)\b', after)
+    names = [STAT_ICONS[i] for i in re.findall(r'%i:(\w+)%', m.group()) if i in STAT_ICONS]
+    return f" {' & '.join(names)} " if lone else ' '
+
+
+def clean(text: str, icon_names: bool = True) -> str:
+    """Turn Riot's tooltip markup into plain text. In champion abilities an icon only says which
+    stat a number grows with, so those pass `icon_names=False`."""
     t = text or ''
     t = re.sub(r'<br\s*/?>', '\n', t, flags=re.I)
+    if icon_names:
+        t = re.sub(r'(?:%i:\w+%[ \t]*)+', name_icons, re.sub(r'<[^>]+>', '', t.replace('&nbsp;', ' ')))
     t = re.sub(r'%i:[A-Za-z0-9_]+%', '', t)
     t = re.sub(r'\{\{[^}]*\}\}', '', t)
     t = re.sub(r'<[^>]+>', '', t)
     t = t.replace('&nbsp;', ' ').replace('&amp;', '&')
     t = re.sub(r'\(\s*\)', '', t)
     t = re.sub(r'[ \t]+', ' ', t)
+    t = re.sub(r' +([.,;:])(?=\s|$)', r'\1', t)
     t = re.sub(r' *\n *', '\n', t)
     t = re.sub(r'\n{3,}', '\n\n', t)
-    return t.strip()
+    t = t.strip()
+    return '' if re.fullmatch(r'\w+_\w+', t) else t  # a text that was never written shows as its key
 
 
 def trait_desc(trait: dict) -> str:
@@ -207,16 +230,34 @@ def good_name(name: str | None) -> bool:
     if not name or not name.strip():
         return False
     n = name.strip()
-    return not (n.lower().startswith(('tft_', 'game_', 'tft2_', 'tft3_', 'tft4_', 'tft5_')) or n.startswith('@'))
+    # Text that was never written shows as its key: "TFT6_Augment_Overclock_Name".
+    return not re.match(r'(tft\d*|game)_|@', n, re.I) and not n.endswith(':')
+
+
+def tidy_name(name: str) -> str:
+    name = re.sub(r'(<br>)+$', '', name.strip())  # "Slayer Emblem<br>"
+    return name.replace('B. F. Sword', 'B.F. Sword')  # the spelling up to Set 4
+
+
+# From Set 13 on, augments carry their tier as a hashed tag: Silver, Gold, Prismatic.
+TIER_TAGS = {'{d11fd6d5}': 1, '{ce1fd21c}': 2, '{cf1fd3af}': 3}
+ROMAN = {'I': 1, 'II': 2, 'III': 3}
 
 
 def augment_tier(entry: dict) -> int | None:
+    tagged = {TIER_TAGS[t] for t in entry.get('tags') or [] if t in TIER_TAGS}
+    if len(tagged) == 1:
+        return tagged.pop()
+    # Otherwise it's in the icon's file name, written in one of several ways.
+    icon = (entry.get('icon') or '').split('/')[-1].split('.')[0]
     hay = f"{entry.get('icon') or ''} {entry.get('apiName') or ''}"
-    m = re.search(r'[-_](III|II|I)(?=[._\s]|$)', hay, flags=re.I) or re.search(r'[-_]?T([123])(?=[._\s]|$)', hay)
-    if not m:
-        return None
-    g = m.group(1).upper()
-    return {'I': 1, 'II': 2, 'III': 3}.get(g, int(g) if g.isdigit() else None)
+    if m := re.search(r'[-_](III|II|I)(?=[._\s]|$)', hay, flags=re.I):
+        return ROMAN[m.group(1).upper()]
+    if m := re.search(r'[-_]?T([123])(?=[._\s]|$)', hay) or re.search(r'(?<!\d)([123])$', icon):  # PortableForge2
+        return int(m.group(1))
+    if m := re.search(r'-(III|II|I)-[A-Z]$', icon) or re.search(r'[a-z](III|II)$', icon):  # Meditation-II-A, TitanIII
+        return ROMAN[m.group(1)]
+    return None
 
 
 def is_component(api: str, all_components: set[str]) -> bool:
@@ -243,7 +284,8 @@ def item_category(api: str, name: str, comp: list[str], all_components: set[str]
         return 'support'
     if 'shimmerscale' in a:
         return 'shimmerscale'
-    if 'spatula' in a or 'emblem' in a or name.endswith('Emblem'):
+    # Set 6's mercenary loot ("JACKPOT") and two grab bags have "Spatula" or "Emblem" in their ids too.
+    if ('spatula' in a or 'emblem' in a or name.endswith('Emblem')) and not re.search('merc|tomeoftraits|sentinelswarm', a):
         return 'emblem'
     if len(comp) == 2 and all(is_component(c, all_components) for c in comp):
         return 'combined'
@@ -269,7 +311,7 @@ def tidy_items(items: list[dict]) -> list[dict]:
         keep.append(i)
     best: dict[tuple[str, str], dict] = {}
     for i in keep:
-        key = (i['name'].lower(), i['category'])
+        key = (re.sub(r"['.]", '', i['name'].lower()), i['category'])  # "Tacticians Crown" too
         cur = best.get(key)
         # Prefer the copy with a description, then one with a recipe, then the shortest id.
         rank = (not i['desc'], not i['composition'], len(i['apiName']))
@@ -283,7 +325,7 @@ def tidy_items(items: list[dict]) -> list[dict]:
 def build_champions(raw_champs: list[dict], patch: str) -> list[dict]:
     out, seen = [], set()
     for c in raw_champs:
-        traits = [t for t in (c.get('traits') or []) if t]
+        traits = [t.strip() for t in (c.get('traits') or []) if t]  # Set 6 has 'Academy '
         if not traits or not good_name(c.get('name')):
             continue
         api = c.get('apiName') or f"Legacy_{slug(c['name'])}"
@@ -303,7 +345,7 @@ def build_champions(raw_champs: list[dict], patch: str) -> list[dict]:
             'stats': stats,
             'ability': {
                 'name': (ab.get('name') or '').strip(),
-                'desc': clean(resolve(ab.get('desc') or '', ab_vars, star_values=True)),
+                'desc': clean(resolve(ab.get('desc') or '', ab_vars, star_values=True), icon_names=False),
                 'iconSource': cdragon_asset_url(patch, ab.get('icon')),
             },
             'iconSource': cdragon_asset_url(patch, icon_path),
@@ -312,8 +354,9 @@ def build_champions(raw_champs: list[dict], patch: str) -> list[dict]:
     return sorted(out, key=lambda c: (c['cost'] or 0, c['name']))
 
 
-def build_traits(raw_traits: list[dict], champions: list[dict], patch: str) -> list[dict]:
-    by_trait: dict[str, list[str]] = {}
+def build_traits(raw_traits: list[dict], champions: list[dict], patch: str, extra: list[str]) -> list[dict]:
+    """Traits with no champions are leftovers or other mechanics, except the ones named in `extra`."""
+    by_trait: dict[str, list[str]] = {name: [] for name in extra}
     for c in champions:
         for t in c['traits']:
             by_trait.setdefault(t, []).append(c['name'])
@@ -342,7 +385,7 @@ def item_entry(i: dict, patch: str, id_to_api: dict, components: set[str], names
     api = i.get('apiName') or f"Legacy_{slug(i['name'])}_{i.get('id')}"
     comp = i.get('composition') or [id_to_api.get(x) for x in (i.get('from') or [])]
     comp = [c for c in comp if c]
-    name = i['name'].strip()
+    name = tidy_name(i['name'])
     return {
         'apiName': api,
         'name': name,
@@ -382,8 +425,10 @@ def legacy_items(data: dict, patch: str, set_num: int, trait_names: list[str], d
         frm = i.get('from') or []
         # Spatula + component = an item that grants a trait (Force of Nature is Spatula + Spatula).
         is_trait_item = 'SpatulaItem' in api or i['name'].endswith('Emblem') or (8 in frm and frm != [8, 8])
+        # Shroud of Stillness kept its Set 3 picture: two normal components always make a normal item.
+        is_standard = len(frm) == 2 and all(1 <= c <= 9 and c != 8 for c in frm)
         tag = set_tag(i)
-        if tag is not None and tag != set_num and not is_trait_item:
+        if tag is not None and tag != set_num and not is_trait_item and not is_standard:
             continue  # another set's special item (Ornn artifacts, Kayn's forms, ...)
         if is_trait_item:
             if not (trait_re and trait_re.search(f"{i['name']} {i.get('desc', '')}")):
@@ -408,7 +453,7 @@ def legacy_items(data: dict, patch: str, set_num: int, trait_names: list[str], d
         if i['id'] < 10:
             id_to_api.setdefault(i['id'], i.get('apiName') or f"Legacy_{slug(i['name'])}_{i['id']}")
     components = set(id_to_api.values()) | COMPONENTS
-    names = {(i.get('apiName') or f"Legacy_{slug(i['name'])}_{i['id']}"): i['name'].strip() for i in pool}
+    names = {(i.get('apiName') or f"Legacy_{slug(i['name'])}_{i['id']}"): tidy_name(i['name']) for i in pool}
     out, seen = [], set()
     for i in pool:
         e = item_entry(i, patch, id_to_api, components, names)
@@ -427,7 +472,7 @@ def listed_items(api_names: list[str], sources: list[tuple[str, dict]]) -> tuple
         for i in data['items']:
             if i.get('apiName'):
                 lookup[i['apiName']] = (patch, i)
-    names = {k: v[1]['name'].strip() for k, v in lookup.items() if v[1].get('name')}
+    names = {k: tidy_name(v[1]['name']) for k, v in lookup.items() if v[1].get('name')}
     # Patches before 12.22 write recipes as component ids ('from': [1, 9]).
     id_to_api = {v[1]['id']: k for k, v in lookup.items() if k in COMPONENTS and v[1].get('id')}
     items, augments, seen = [], [], set()
@@ -476,8 +521,13 @@ def build_cdragon_set(meta: dict) -> dict:
             raise RuntimeError(f"{meta['id']}: mutator {mutator} not in patch {patch}")
         raw = matches[0]
 
-    champions = build_champions(raw['champions'], patch)
-    traits = build_traits(raw['traits'], champions, patch)
+    # Cost 11 is for summons that come with a trait: Tibbers, the Disco Ball.
+    champions = [c for c in build_champions(raw['champions'], patch) if (c['cost'] or 0) <= 10]
+    # "Choose Trait" (Set 17) is what Miss Fortune shows until you pick one.
+    stand_ins = {(t.get('name') or '').strip() for t in raw['traits'] if not t.get('effects')}
+    for c in champions:
+        c['traits'] = [t for t in c['traits'] if t not in stand_ins]
+    traits = build_traits(raw['traits'], champions, patch, meta.get('extraTraits', []))
     trait_names = [t['name'] for t in traits]
 
     if raw.get('items'):

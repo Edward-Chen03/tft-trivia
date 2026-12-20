@@ -54,10 +54,13 @@ export function redact(text: string, name: string): string {
   return text.replace(new RegExp(`(?<![A-Za-z0-9])${pattern}(?![A-Za-z0-9])`, 'gi'), '____')
 }
 
+/** "At the start of combat, they gain:" introduces a list we don't show. */
+export const cutOff = (text: string) => /[:,]$/.test(text)
+
 /** A description short and clean enough to quote: no unresolved values, not too long. */
 export function quotable(text: string, min = 25, max = 240): string | null {
   const t = text.split('\n')[0].trim()
-  if (t.length < min || t.length > max || t.includes('?')) return null
+  if (t.length < min || t.length > max || t.includes('?') || cutOff(t)) return null
   return t
 }
 
@@ -102,7 +105,9 @@ export const TIER_NAMES: Record<number, string> = { 1: 'Silver', 2: 'Gold', 3: '
 // --------------------------------------------------------------------------- champions
 
 export const championCost: Generator = (set, rng) => {
-  const pool = champions(set).filter((c) => c.cost !== null && c.cost >= 1 && c.cost <= 5)
+  // A Set 7 Dragon is bought for more than its cost tier: 4-cost Idas took 8 gold, and 7 in Set 7.5.
+  const pricey = (c: Champion) => set.set === 7 && c.traits.includes('Dragon')
+  const pool = champions(set).filter((c) => c.cost !== null && c.cost >= 1 && c.cost <= 5 && !pricey(c))
   if (pool.length === 0) return null
   const c = pick(rng, pool)
   const label = (n: number) => `${n} gold`
@@ -325,15 +330,22 @@ export const traitDescription: Generator = (set, rng) => {
   }
 }
 
+/** Units needed for each step. Some steps are listed twice (Battle Academia 3/5/7/7). */
+export function breakpointsOf(t: Trait): number[] {
+  return [...new Set(t.breakpoints.map((b) => b.minUnits).filter((n): n is number => !!n))].sort((a, b) => a - b)
+}
+
 export const traitBreakpoint: Generator = (set, rng) => {
   const pool = set.traits.filter((t) => {
-    const mins = t.breakpoints.map((b) => b.minUnits ?? 0)
+    const mins = breakpointsOf(t)
     // Unique one-champion traits (minimum of 1) make dull questions.
-    return mins.length >= 2 && mins[0] >= 2 && mins[0] <= 9
+    // Set 7.5's Terra has Monolith (3) all alone, because Dragons count as 3.
+    const enough = t.champions.length === 0 || t.champions.length >= mins[0]
+    return mins.length >= 2 && mins[0] >= 2 && mins[0] <= 9 && enough
   })
   if (pool.length === 0) return null
   const t = pick(rng, pool)
-  const mins = t.breakpoints.map((b) => b.minUnits!)
+  const mins = breakpointsOf(t)
   const first = mins[0]
   const options = [first - 2, first - 1, first + 1, first + 2, first + 3].filter((n) => n >= 1)
   const correct: Choice = { label: String(first), image: null }
@@ -360,12 +372,11 @@ function augmentFamily(name: string): string {
 }
 
 export const augmentDescription: Generator = (set, rng) => {
-  const descCount = new Map<string, number>()
-  for (const a of set.augments) descCount.set(norm(a.desc), (descCount.get(norm(a.desc)) ?? 0) + 1)
-  const pool = set.augments
+  // Only texts one augment has: counted as shown, since the rest of the description may differ.
+  const shown = set.augments
     .map((a) => ({ a, text: quotable(a.desc, 30, 220) }))
     .filter((x): x is { a: (typeof set.augments)[number]; text: string } => x.text !== null)
-    .filter(({ a }) => descCount.get(norm(a.desc)) === 1)
+  const pool = shown.filter((x) => shown.filter((o) => norm(o.text) === norm(x.text)).length === 1)
   if (pool.length === 0) return null
   const { a, text } = pick(rng, pool)
   const family = augmentFamily(a.name)

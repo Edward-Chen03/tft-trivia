@@ -56,13 +56,13 @@ def drop_repeated_icons(entries):
 
 def full_kinds(data):
     """What this set is complete enough for "name a ... from Set X" prompts, where a valid answer we
-    don't know about would be marked wrong. A few augments without a tier are never offered to players."""
+    don't know about would be marked wrong. A few augments without a tier are quests and other leftovers."""
     champs = [c for c in data['champions'] if 1 <= (c['cost'] or 0) <= 5]
     augments = [a for a in data['augments'] if readable(a['name'])]
     out = []
     if champs and all(c['traits'] for c in champs):
         out.append('champion')
-    if augments and sum(not a.get('tier') for a in augments) <= len(augments) * 0.25:
+    if augments and sum(not a.get('tier') for a in augments) <= len(augments) * 0.05:
         out.append('augment')
     return out
 
@@ -76,10 +76,10 @@ def main():
         sid = s['id']
         data = json.loads((DATA / 'sets' / f'{sid}.json').read_text(encoding='utf-8'))
         full[sid] = full_kinds(data)
-        trait_icons = {t['name']: t.get('icon') for t in data['traits']}
 
         for c in data['champions']:
-            if not c['traits'] or not c['cost'] or not 1 <= c['cost'] <= 5:
+            # A new set's champions count before their traits are known: they still have a name and a cost.
+            if not c['cost'] or c['name'] == 'Tibbers':
                 continue
             name = base_name(c['name'])
             # "Nunu & Willump" and plain "Nunu" (Set 12) are one champion. Other pairs
@@ -89,11 +89,13 @@ def main():
             add_icon(entry, sid, c.get('icon'))
             per_set = entry['sets'].setdefault(sid, {'c': c['cost'], 't': []})
             per_set['t'] = sorted(set(per_set['t']) | set(c['traits']))
-            for t in c['traits']:
-                tentry = traits.setdefault(key(t), {'name': t, 'icon': None, 'icons': {}, 'sets': []})
-                add_icon(tentry, sid, trait_icons.get(t))
-                if sid not in tentry['sets']:
-                    tentry['sets'].append(sid)
+
+        # Not taken from the champions: Exalted (Set 11) has none of its own. A new set's traits wait for its champions'.
+        for t in data['traits'] if 'champion' in full[sid] else []:
+            entry = traits.setdefault(key(t['name']), {'name': t['name'], 'icon': None, 'icons': {}, 'sets': []})
+            add_icon(entry, sid, t.get('icon'))
+            if sid not in entry['sets']:
+                entry['sets'].append(sid)
 
         for i in data['items']:
             if i['category'] != 'combined' or len(i['composition']) != 2:
@@ -102,18 +104,19 @@ def main():
             add_icon(entry, sid, i.get('icon'))
             # Every component it has ever been built with: some recipes changed (Youmuu's Ghostblade, Red Buff).
             for c in i['composition']:
-                c = c.replace('B. F. Sword', 'B.F. Sword')  # the spelling up to Set 4
                 if c not in entry['components']:
                     entry['components'].append(c)
             if sid not in entry['sets']:
                 entry['sets'].append(sid)
 
         for a in data['augments']:
-            if not a.get('tier') or not a.get('desc') or not readable(a['name']):
+            if not a.get('tier') or not a.get('desc') or not readable(a['name']) or 'MarketOffering' in a['apiName']:
                 continue
             entry = augments.setdefault(key(a['name']), {'name': a['name'], 'icon': None, 'icons': {}, 'tiers': {}, 'sets': []})
             add_icon(entry, sid, a.get('icon'))
-            entry['tiers'][sid] = a['tier']
+            tiers = entry['tiers'].setdefault(sid, [])  # a few come in two tiers: Pandora's Bench
+            if a['tier'] not in tiers:
+                tiers.append(a['tier'])
             if sid not in entry['sets']:
                 entry['sets'].append(sid)
 

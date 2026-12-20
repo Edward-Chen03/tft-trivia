@@ -2381,7 +2381,7 @@
  "items": [
   {
    "apiName": "Legacy_b_f_sword_1",
-   "name": "B. F. Sword",
+   "name": "B.F. Sword",
    "desc": "+15 Attack Damage",
    "category": "component",
    "composition": [],
@@ -2488,7 +2488,7 @@
    "desc": "The wearer gains the Blademaster trait.\n\n[Unique - Only One Per Champion]",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Spatula"
    ],
    "unique": true,
@@ -2501,7 +2501,7 @@
    "desc": "Basic attacks heal the holder for 45% of the damage dealt.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Negatron Cloak"
    ],
    "unique": false,
@@ -2579,8 +2579,8 @@
    "desc": "Contributing to a kill grants the holder +25 Attack Damage for the rest of combat.\n\nThis effect can stack any number of times (starting at 1).",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
-    "B. F. Sword"
+    "B.F. Sword",
+    "B.F. Sword"
    ],
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/10.18/game/assets/maps/particles/tft/tft_item_deathblade.png",
@@ -2631,7 +2631,7 @@
    "desc": "The holder's spells and basic attacks do 20% bonus damage. If the target has more than 1750 maximum Health, the bonus increases to 80%.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Recurve Bow"
    ],
    "unique": false,
@@ -2644,7 +2644,7 @@
    "desc": "Prevents the wearer's first death, placing them in stasis instead. After 2 seconds, they return with 400 Health and shed all negative effects.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Chain Vest"
    ],
    "unique": false,
@@ -2683,7 +2683,7 @@
    "desc": "The holder's spells heal them for 45% of the damage dealt. Excess healing fuels a shield that protects the holder against up to 400 damage.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Needlessly Large Rod"
    ],
    "unique": false,
@@ -2709,7 +2709,7 @@
    "desc": "The holder gains 20% bonus critical strike damage, and their critical strike chance becomes 100%.\n\n[Unique - Only One Per Champion]",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Sparring Gloves"
    ],
    "unique": true,
@@ -2917,7 +2917,7 @@
    "desc": "After first casting their spell, the holder's basic attacks restore 18% of their maximum mana on-hit.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Tear of the Goddess"
    ],
    "unique": false,
@@ -3021,7 +3021,7 @@
    "desc": "When combat begins, the wearer and all allies within 1 hexes in the same row gain +30% Attack Speed for the rest of combat.",
    "category": "combined",
    "composition": [
-    "B. F. Sword",
+    "B.F. Sword",
     "Giant's Belt"
    ],
    "unique": false,

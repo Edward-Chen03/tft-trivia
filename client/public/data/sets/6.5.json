@@ -1632,7 +1632,7 @@
    },
    "ability": {
     "name": "Super Mega Death Rocket",
-    "desc": "Jinx rides her rocket into the sky, then comes crashing down near the center-most enemy, dealing 450/700/8888 magic damage to enemies around the epicenter, and 50% to all other enemies in a large area. The epicenter burns every unit except Jinx for 5 seconds, dealing 2/3/4% of the target's maximum Health as true damage, and reducing healing by 50% for the duration.\n\nShe then swaps to her rocket launcher and targets random units for the rest of combat. Her attacks now explode for ? physical damage (@RocketLauncherPercentAD*100%@% of her Attack Damage ) in a small area around her target.",
+    "desc": "Jinx rides her rocket into the sky, then comes crashing down near the center-most enemy, dealing 450/700/8888 magic damage to enemies around the epicenter, and 50% to all other enemies in a large area. The epicenter burns every unit except Jinx for 5 seconds, dealing 2/3/4% of the target's maximum Health as true damage, and reducing healing by 50% for the duration.\n\nShe then swaps to her rocket launcher and targets random units for the rest of combat. Her attacks now explode for ? physical damage (210/220/888% of her Attack Damage ) in a small area around her target.",
     "iconSource": "https://raw.communitydragon.org/12.10/game/assets/characters/jinx/hud/icons2d/jinx_r.png"
    },
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/ux/tft/championsplashes/tft6b_jinx.png",
@@ -3338,16 +3338,6 @@
    "icon": "data/icons/6_5/items/tft6_item_enforceremblemitem.png"
   },
   {
-   "apiName": "TFT6_5MercSpatula",
-   "name": "Golden Spatula",
-   "desc": "Gain a Tactician's Crown",
-   "category": "emblem",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/mercenary/mercenaryloot.tft_set6.png",
-   "icon": "data/icons/6_5/items/tft6_5mercspatula.png"
-  },
-  {
    "apiName": "TFT6_Item_HextechEmblemItem",
    "name": "Hextech Emblem",
    "desc": "The holder gains the Hextech trait.\n\n[Unique - only 1 per champion]",
@@ -3369,36 +3359,6 @@
    "unique": true,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/spatula/set6/innovator.tft_set6.png",
    "icon": "data/icons/6_5/items/tft6_item_innovatoremblemitem.png"
-  },
-  {
-   "apiName": "TFT6_Merc_Fish_Spatula",
-   "name": "JACKPOT",
-   "desc": "A Spatula has been added to your chest.",
-   "category": "emblem",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/mercenary/mercenaryloot.tft_set6.png",
-   "icon": "data/icons/6_5/items/tft6_merc_fish_spatula.png"
-  },
-  {
-   "apiName": "TFT6_Merc_X_Spatula",
-   "name": "Large Prize",
-   "desc": "1 Spatula has been added to your chest.",
-   "category": "emblem",
-   "composition": [],
-   "unique": false,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/mercenary/mercenarylootsilver.tft_set6.png",
-   "icon": "data/icons/6_5/items/tft6_merc_x_spatula.png"
-  },
-  {
-   "apiName": "TFT6_Item_MercenaryEmblemItem",
-   "name": "Mercenary Emblem",
-   "desc": "The holder gains the Mercenary trait.\n\n[Unique - only 1 per champion\nElusive - cannot be crafted.]",
-   "category": "emblem",
-   "composition": [],
-   "unique": true,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/spatula/set6/mercenary.tft_set6.png",
-   "icon": "data/icons/6_5/items/tft6_item_mercenaryemblemitem.png"
   },
   {
    "apiName": "TFT6_Item_MutantEmblemItem",
@@ -4057,6 +4017,16 @@
    "icon": "data/icons/6_5/items/tft6_5mercsoldier.png"
   },
   {
+   "apiName": "TFT6_5MercSpatula",
+   "name": "Golden Spatula",
+   "desc": "Gain a Tactician's Crown",
+   "category": "other",
+   "composition": [],
+   "unique": false,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/mercenary/mercenaryloot.tft_set6.png",
+   "icon": "data/icons/6_5/items/tft6_5mercspatula.png"
+  },
+  {
    "apiName": "TFT6_5MercSword",
    "name": "Golden Sword",
    "desc": "Gain 1 5-cost champion and 12 gold.",
@@ -4087,6 +4057,16 @@
    "icon": "data/icons/6_5/items/tft6_merc_bag_ship.png"
   },
   {
+   "apiName": "TFT6_Item_MercenaryEmblemItem",
+   "name": "Mercenary Emblem",
+   "desc": "The holder gains the Mercenary trait.\n\n[Unique - only 1 per champion\nElusive - cannot be crafted.]",
+   "category": "other",
+   "composition": [],
+   "unique": true,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/spatula/set6/mercenary.tft_set6.png",
+   "icon": "data/icons/6_5/items/tft6_item_mercenaryemblemitem.png"
+  },
+  {
    "apiName": "TFT6_Merc_X_X",
    "name": "No Prize",
    "desc": "Yarr!!! You got nothing. Try again next round.",
@@ -4105,19 +4085,65 @@
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/mercenary/mercenarylootsilver.tft_set6.png",
    "icon": "data/icons/6_5/items/tft6_merc_x_bag.png"
-  },
-  {
-   "apiName": "TFT6_Item_EliteSpotlight",
-   "name": "TFT6_Item_Name_EliteSpotlight",
-   "desc": "TFT6_Item_Description_EliteSpotlight",
-   "category": "other",
-   "composition": [],
-   "unique": true,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/tft_item_magicdust.png",
-   "icon": "data/icons/6_5/items/tft6_item_elitespotlight.png"
   }
  ],
  "augments": [
+  {
+   "apiName": "TFT6_Augment_TomeOfTraits1",
+   "name": "Ancient Archives",
+   "desc": "Gain 1 Tome of Traits.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ancientarchives1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_tomeoftraits1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistTrait",
+   "name": "Arcanist Heart",
+   "desc": "Your team counts as having 1 additional Arcanist. Gain a Swain.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanisttrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_EnchanterArdentCenser",
+   "name": "Ardent Censer",
+   "desc": "Allies healed or shielded by Enchanters gain 45% stacking Attack Speed for the rest of combat (maximum once every 3 seconds). Gain a Lulu.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ardentcenser1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_enchanterardentcenser.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Ascension",
+   "name": "Ascension",
+   "desc": "After 15 seconds of combat, your units deal 50% more damage.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ascension1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_ascension.png"
+  },
+  {
+   "apiName": "TFT6_Augment_AssassinTrait",
+   "name": "Assassin Heart",
+   "desc": "Your team counts as having 1 additional Assassin. Gain a Talon.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_assassintrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Backfoot1",
+   "name": "Backfoot I",
+   "desc": "Your units that start combat in the back 2 rows gain 20% Attack Speed.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-i-b.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_backfoot1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Battlemage1",
+   "name": "Battlemage I",
+   "desc": "Your units that start combat in the front 2 rows gain 25 Ability Power.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-i-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_battlemage1.png"
+  },
   {
    "apiName": "TFT6_Augment_BlueBattery1",
    "name": "Blue Battery I",
@@ -4127,12 +4153,100 @@
    "icon": "data/icons/6_5/augments/tft6_augment_bluebattery1.png"
   },
   {
+   "apiName": "TFT6_Augment_HeroTrait",
+   "name": "Bodyguard Heart",
+   "desc": "Your team counts as having 1 additional Bodyguard. Gain a Blitzcrank.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_herotrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_BruteTrait",
+   "name": "Bruiser Heart",
+   "desc": "Your team counts as having 1 additional Bruiser. Gain a Sejuani.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiserheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_brutetrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Traitless1",
+   "name": "Built Different I",
+   "desc": "Your units with no Traits active gain 300 Health and 55% Attack Speed.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_traitless1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CalculatedLoss",
+   "name": "Calculated Loss",
+   "desc": "After losing your combat, gain 2 gold and a free Shop refresh.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/calculatedloss1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_calculatedloss.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CelestialBlessing1",
+   "name": "Celestial Blessing I",
+   "desc": "Your units heal for 12% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 300 Health.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChallengerTrait",
+   "name": "Challenger Heart",
+   "desc": "Your team counts as having 1 additional Challenger. Gain a Quinn.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengerheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_challengertrait.png"
+  },
+  {
    "apiName": "TFT6_Augment_ChallengerForAllUnits",
    "name": "Challenger Unity",
    "desc": "The Challenger trait grants its bonuses to all of your Champions. This does not increase your number of Challengers. Gain a Quinn.",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/study-the-blade-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_challengerforallunits.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechOverload1",
+   "name": "Chemical Overload I",
+   "desc": "Chemtechs explode on death, dealing 20% of their max Health as magic damage to enemies within 2 hexes. Gain a Warwick.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemicaloverlord1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechoverload1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechTrait",
+   "name": "Chemtech Heart",
+   "desc": "Your team counts as having 1 additional Chemtech. Gain a Warwick.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechtrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ClockworkTrait",
+   "name": "Clockwork Heart",
+   "desc": "Your team counts as having 1 additional Clockwork. Gain a Zilean.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clockworkheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_clockworktrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_AssassinCutthroat",
+   "name": "Cutthroat",
+   "desc": "Assassins Mana Reave the first unit they attack, increasing their maximum Mana by 50% until they cast. Gain a Talon.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cutthroat1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_assassincutthroat.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CyberneticImplants1",
+   "name": "Cybernetic Implants I",
+   "desc": "Your champions holding an item gain 125 Health and 10 Attack Damage.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants1.png"
   },
   {
    "apiName": "TFT6_Augment_CyberneticShell1",
@@ -4159,6 +4273,14 @@
    "icon": "data/icons/6_5/augments/tft6_augment_disintegrator1.png"
   },
   {
+   "apiName": "TFT6_Augment_Dominance",
+   "name": "Dominance",
+   "desc": "After winning your player combat, gain 1 bonus gold for every 2 surviving units.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/dominance1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_dominance.png"
+  },
+  {
    "apiName": "TFT6_Augment_Twins1",
    "name": "Double Trouble I",
    "desc": "If you have exactly 2 copies of a champion on your board, they both gain 25 Attack Damage, Ability Power, Armor, and Magic Resist. When you 3-star, gain a 2-star copy.",
@@ -4167,12 +4289,68 @@
    "icon": "data/icons/6_5/augments/tft6_augment_twins1.png"
   },
   {
+   "apiName": "TFT6_Augment_SocialiteDuet",
+   "name": "Duet",
+   "desc": "Summon 1 additional Socialite spotlight. Spotlighted units gain 200 Health. Gain a Senna.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/duet1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_socialiteduet.png"
+  },
+  {
    "apiName": "TFT6_Augment_Electrocharge1",
    "name": "Electrocharge I",
    "desc": "When your units receive critical strikes, they deal 60-105 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/electrocharge-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_electrocharge1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChallengerEnGarde",
+   "name": "En Garde",
+   "desc": "The first time an enemy is attacked by a Challenger, they are Disarmed for 2.5 seconds. Gain a Warwick.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enguarde1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_challengerengarde.png"
+  },
+  {
+   "apiName": "TFT6_Augment_EnchanterTrait",
+   "name": "Enchanter Heart",
+   "desc": "Your team counts as having 1 additional Enchanter. Gain a Lulu.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enchanterheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_enchantertrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_EnforcerTrait",
+   "name": "Enforcer Heart",
+   "desc": "Your team counts as having 1 additional Enforcer. Gain a Sejuani.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enforcerheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_enforcertrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Distancing",
+   "name": "Exiles",
+   "desc": "Your units that start combat with no adjacent allies gain a 30% maximum Health shield for 8 seconds.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_distancing.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Featherweights1",
+   "name": "Featherweights I",
+   "desc": "Your 1 and 2 cost champions gain 25% Attack Speed and Move Speed.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_featherweights1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_FirstAidKit",
+   "name": "First Aid Kit",
+   "desc": "All healing and shielding on your units is increased by 35%.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/firstaidkit1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_firstaidkit.png"
   },
   {
    "apiName": "TFT6_Augment_FourScore",
@@ -4191,12 +4369,44 @@
    "icon": "data/icons/6_5/augments/tft6_augment_hextechhexnova.png"
   },
   {
+   "apiName": "TFT6_Augment_HyperRoll",
+   "name": "Hyper Roll",
+   "desc": "If you have less than 10 gold at the end of a round, gain 2 gold.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/hyperroll1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_hyperroll.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ItemGrabBag1",
+   "name": "Item Grab Bag I",
+   "desc": "Gain 1 random completed item.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/itemgrabbag1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_itemgrabbag1.png"
+  },
+  {
    "apiName": "TFT6_Augment_Keepers1",
    "name": "Keepers I",
    "desc": "At the start of combat, your units grant adjacent allies a 160 health shield for 8 seconds.",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/keepers-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_keepers1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MeleeStarBlade1",
+   "name": "Knife's Edge I",
+   "desc": "Your units that start combat in the front 2 rows gain 30 Attack Damage.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScholarLearning",
+   "name": "Lifelong Learning",
+   "desc": "Scholars permanently gain 2 Ability Power after each combat, and an additional 3 if they survived. Gain a Syndra.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/lifelonglearner1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scholarlearning.png"
   },
   {
    "apiName": "TFT6_Augment_LudensEcho1",
@@ -4207,12 +4417,68 @@
    "icon": "data/icons/6_5/augments/tft6_augment_ludensecho1.png"
   },
   {
+   "apiName": "TFT6_Augment_MakeshiftArmor1",
+   "name": "Makeshift Armor I",
+   "desc": "Your units without items equipped gain 35 Armor and Magic Resist.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Meditation1",
+   "name": "Meditation I",
+   "desc": "Your units without items equipped restore 5 Mana per second.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-i-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meditation1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MercenaryTrait",
+   "name": "Mercenary Heart",
+   "desc": "Your team counts as having 1 additional Mercenary.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenaryheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mercenarytrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ExperimentalTrait",
+   "name": "Mutant Heart",
+   "desc": "Your team counts as having 1 additional Mutant. Gain a Rek'Sai.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_experimentaltrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SyndicateOneForAll",
+   "name": "One For All",
+   "desc": "When your Syndicates die, they grant your other Syndicates 15 Attack Damage and Ability Power. Gain an Ashe.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/oneforall1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_syndicateoneforall.png"
+  },
+  {
    "apiName": "TFT6_Augment_StrikerOverpower",
    "name": "Overpower",
    "desc": "After every 2 attacks, Strikers gain 75% Critical Strike Chance for their next attack. Gain a Rek'sai.",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/overpowered-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_strikeroverpower.png"
+  },
+  {
+   "apiName": "TFT6_Augment_PandorasItems",
+   "name": "Pandora's Items",
+   "desc": "Gain a random component. At the start of each round, items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/pandora1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_pandorasitems.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SyndicatePayday",
+   "name": "Payday",
+   "desc": "After winning your combat, gain 1 bonus gold for each surviving Syndicate. Gain an Ashe.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/payday1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_syndicatepayday.png"
   },
   {
    "apiName": "TFT6_Augment_Phalanx1",
@@ -4223,12 +4489,52 @@
    "icon": "data/icons/6_5/augments/tft6_augment_phalanx1.png"
   },
   {
+   "apiName": "TFT6_Augment_TargetDummies",
+   "name": "Phony Frontline",
+   "desc": "Gain 2 Target Dummies.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/phonyfrontline1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_targetdummies.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MercenaryPirates",
+   "name": "Pirates",
+   "desc": "Mercenary units have a 66% chance to drop 1 gold when they kill an enemy. Gain a Quinn.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/pirates1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mercenarypirates.png"
+  },
+  {
    "apiName": "TFT6_Augment_Recombobulator",
    "name": "Recombobulator",
    "desc": "Champions on your board permanently transform into random champions that cost 1 more. Gain 2 Magnetic Removers.",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/recombobulator-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_recombobulator.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistRunicShield1",
+   "name": "Runic Shield I",
+   "desc": "Arcanists start combat with a shield equal to 300% of their Ability Power for 8 seconds. Gain a Swain.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/runicshield1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanistrunicshield1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScholarTrait",
+   "name": "Scholar Heart",
+   "desc": "Your team counts as having 1 additional Scholar. Gain a Zyra.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scholarheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scholartrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScrapTrait",
+   "name": "Scrap Heart",
+   "desc": "Your team counts as having 1 additional Scrap. Gain a Blitzcrank.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scraptrait.png"
   },
   {
    "apiName": "TFT6_Augment_SecondWind1",
@@ -4239,12 +4545,76 @@
    "icon": "data/icons/6_5/augments/tft6_augment_secondwind1.png"
   },
   {
+   "apiName": "TFT6_Augment_InnovatorSelfRepair",
+   "name": "Self Repair",
+   "desc": "When the Innovation dies, it will become untargetable and repair itself if an Innovator is still alive. Gain a Zilean.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/selfrepair1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_innovatorselfrepair.png"
+  },
+  {
+   "apiName": "TFT6_Augment_BrawlerHPRegen1",
+   "name": "Shrug It Off",
+   "desc": "Bruisers regenerate 2.5% of their maximum Health each second. Gain a Sejuani.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/shrugoff1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_brawlerhpregen1.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SniperTrait",
+   "name": "Sniper Heart",
+   "desc": "Your team counts as having 1 additional Sniper. Gain an Ashe.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_snipertrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SocialiteTrait",
+   "name": "Socialite Heart",
+   "desc": "Your team counts as having 1 additional Socialite.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/socialiteheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_socialitetrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_HeroStandBehindMe",
+   "name": "Stand Behind Me",
+   "desc": "Bodyguards' Armor bonus is increased by 25%. At the start of combat, Bodyguards grant 100% of their Armor bonus to non-Bodyguard allies directly behind them (does not stack). Gain a Blitzcrank.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standbehind1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_herostandbehindme.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Diversify1",
+   "name": "Stand United I",
+   "desc": "Your units gain 2 Attack Damage and Ability Power per Trait active across your army.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_diversify1.png"
+  },
+  {
    "apiName": "TFT6_Augment_HextechStoredPower",
    "name": "Stored Power",
    "desc": "Your Hextech champions permanently gain 1 Ability Power each time they are hit by your Hexcore's pulses. Gain a Swain.",
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/stored-power-i.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_hextechstoredpower.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SyndicateTrait",
+   "name": "Syndicate Heart",
+   "desc": "Your team counts as having 1 additional Syndicate. Gain a Zyra.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_syndicatetrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ThrillOfTheHunt1",
+   "name": "Thrill of the Hunt I",
+   "desc": "Your units heal 400 Health on kill.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/thrillhunt1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_thrillofthehunt1.png"
   },
   {
    "apiName": "TFT6_Augment_TinyTitans",
@@ -4279,6 +4649,46 @@
    "icon": "data/icons/6_5/augments/tft6_augment_enforcerswiftjustice.png"
   },
   {
+   "apiName": "TFT6_Augment_TwinshotTrait",
+   "name": "Twinshot Heart",
+   "desc": "Your team counts as having 1 additional Twinshot. Gain a Corki.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/twinshotheart1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_twinshottrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Underdogs",
+   "name": "Underdogs",
+   "desc": "Whenever your team has fewer units alive than your opponent, your units regenerate 9% Health each second (maximum: 150).",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/underdogs1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_underdogs.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MutantUnstableEvolution",
+   "name": "Unstable Evolution",
+   "desc": "Mutants randomly gain one of the following when they reach 2 star: 500 Health, 30% Attack Speed, 30 Attack Damage, or 30 Ability Power. These bonuses stack. Gain a Rek'Sai.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/unstableevolution1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mutantunstableevolution.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Weakspot",
+   "name": "Weakspot I",
+   "desc": "Your units' attacks ignore 20% of the target's Armor and reduce healing received by 50% for 5 seconds.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot1.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_weakspot.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistEmblem",
+   "name": "Arcane Crest",
+   "desc": "Gain an Arcanist Emblem and a Swain.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanistemblem.png"
+  },
+  {
    "apiName": "TFT6_Augment_Archangel2",
    "name": "Archangel's Embrace",
    "desc": "Upon casting their Ability, your units gain Ability Power equal to 25% of their maximum Mana.",
@@ -4287,12 +4697,124 @@
    "icon": "data/icons/6_5/augments/tft6_augment_archangel2.png"
   },
   {
+   "apiName": "TFT6_Augment_ColossusArmorPlating",
+   "name": "Armor Plating",
+   "desc": "Colossus become invulnerable for 3 seconds when their Health drops to 50%. Gain a Cho'Gath.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/armorplating2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_colossusarmorplating.png"
+  },
+  {
+   "apiName": "TFT6_Augment_AssassinEmblem",
+   "name": "Assassin Crest",
+   "desc": "Gain an Assassin Emblem and a Talon.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_assassinemblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Backfoot2",
+   "name": "Backfoot II",
+   "desc": "Your units that start combat in the back 2 rows gain 30% Attack Speed.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-ii-b.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_backfoot2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Battlemage2",
+   "name": "Battlemage II",
+   "desc": "Your units that start combat in the front 2 rows gain 35 Ability Power.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-ii-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_battlemage2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_BinaryAirdrop",
+   "name": "Binary Airdrop",
+   "desc": "Your champions equipped with 2 items temporarily gain a random completed item at the start of combat.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/binaryairdrop2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_binaryairdrop.png"
+  },
+  {
+   "apiName": "TFT6_Augment_HeroEmblem",
+   "name": "Bodyguard Crest",
+   "desc": "Gain a Bodyguard Emblem and a Darius.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_heroemblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ClockworkBrokenStopwatch",
+   "name": "Broken Stopwatch",
+   "desc": "5 seconds into combat, all enemies and non-Clockwork units are frozen in time for 4 seconds. Gain a Zilean.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/brokenstopwatch2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_clockworkbrokenstopwatch.png"
+  },
+  {
+   "apiName": "TFT6_Augment_BruteEmblem",
+   "name": "Bruiser Crest",
+   "desc": "Gain a Bruiser Emblem and a Sejuani.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiseremblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_bruteemblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Traitless2",
+   "name": "Built Different II",
+   "desc": "Your units with no Traits active gain 400 Health and 60% Attack Speed.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_traitless2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CelestialBlessing2",
+   "name": "Celestial Blessing II",
+   "desc": "Your units heal for 20% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 450 Health.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChallengerEmblem",
+   "name": "Challenger Crest",
+   "desc": "Gain a Challenger Emblem and a Quinn.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengeremblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_challengeremblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechOverload2",
+   "name": "Chemical Overload II",
+   "desc": "Chemtechs explode on death, dealing 30% of their max Health as magic damage to enemies within 2 hexes. Gain a Zac.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemicaloverlord2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechoverload2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechEmblem",
+   "name": "Chemtech Crest",
+   "desc": "Gain a Chemtech Emblem and a Warwick.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechemblem.png"
+  },
+  {
    "apiName": "TFT6_Augment_ChemtechForAllUnits",
    "name": "Chemtech Unity",
    "desc": "The Chemtech trait grants its bonuses to all of your Champions. This does not increase your number of Chemtech units. Gain a Warwick.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/free-healthcare-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_chemtechforallunits.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ClearMind",
+   "name": "Clear Mind",
+   "desc": "If you have no champions on your bench at the end of a round, gain 3 experience points.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clearmind2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_clearmind.png"
   },
   {
    "apiName": "TFT6_Augment_ComponentGrabBag",
@@ -4309,6 +4831,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/concussive-blows-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_strikerconcussiveblows.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CyberneticImplants2",
+   "name": "Cybernetic Implants II",
+   "desc": "Your champions holding an item gain 200 Health and 20 Attack Damage.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants2.png"
   },
   {
    "apiName": "TFT6_Augment_CyberneticShell2",
@@ -4351,12 +4881,36 @@
    "icon": "data/icons/6_5/augments/tft6_augment_electrocharge2.png"
   },
   {
+   "apiName": "TFT6_Augment_Distancing2",
+   "name": "Exiles II",
+   "desc": "Your units that start combat with no adjacent allies gain a 45% maximum Health shield for 8 seconds.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_distancing2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Featherweights2",
+   "name": "Featherweights II",
+   "desc": "Your 1 and 2 cost champions gain 35% Attack Speed and Move Speed.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_featherweights2.png"
+  },
+  {
    "apiName": "TFT6_Augment_FuturePeepers",
    "name": "Future Sight",
    "desc": "Know who you will fight next. Gain a Zephyr.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/future-sight-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_futurepeepers.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MercenaryGoldReserves",
+   "name": "Gold Reserves",
+   "desc": "Mercenaries deal 2% more damage per 1 gold you have (Maximum +50%). Gain a Quinn.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/goldreserves2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mercenarygoldreserves.png"
   },
   {
    "apiName": "TFT6_Augment_GoldenGifts1",
@@ -4383,6 +4937,22 @@
    "icon": "data/icons/6_5/augments/tft6_augment_highfive.png"
   },
   {
+   "apiName": "TFT6_Augment_InnovatorTrait",
+   "name": "Innovator Heart",
+   "desc": "Your team counts as having 1 additional Innovator.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/innovatorheart2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_innovatortrait.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechInjection",
+   "name": "Instant Injection",
+   "desc": "Chemtechs now additionally trigger their bonuses at the start of combat. Gain a Warwick.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/instantinjection2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechinjection.png"
+  },
+  {
    "apiName": "TFT6_Augment_DebonairIrresistible",
    "name": "Irresistible Charm",
    "desc": "Debonair champions take 15% less damage. Gain a Leona.",
@@ -4399,12 +4969,28 @@
    "icon": "data/icons/6_5/augments/tft6_augment_jeweledlotus.png"
   },
   {
+   "apiName": "TFT6_Augment_ScrapDumpsterDiving",
+   "name": "Junkyard",
+   "desc": "Gain a random component every 4 combat rounds with the Scrap Trait active. Gain an Ezreal.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/junkyard2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scrapdumpsterdiving.png"
+  },
+  {
    "apiName": "TFT6_Augment_Keepers2",
    "name": "Keepers II",
    "desc": "At the start of combat, your units grant adjacent allies a 240 health shield for 8 seconds.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/keepers-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_keepers2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MeleeStarBlade2",
+   "name": "Knife's Edge II",
+   "desc": "Your units that start combat in the front 2 rows gain 40 Attack Damage.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade2.png"
   },
   {
    "apiName": "TFT6_Augment_LudensEcho2",
@@ -4415,6 +5001,46 @@
    "icon": "data/icons/6_5/augments/tft6_augment_ludensecho2.png"
   },
   {
+   "apiName": "TFT6_Augment_MakeshiftArmor2",
+   "name": "Makeshift Armor II",
+   "desc": "Your units without items equipped gain 55 Armor and Magic Resist.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Meditation2",
+   "name": "Meditation II",
+   "desc": "Your units without items equipped restore 7 Mana per second.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-ii-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meditation2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MercenaryEmblem",
+   "name": "Mercenary Crest",
+   "desc": "Gain a Mercenary Emblem and 3 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenaryemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mercenaryemblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MetabolicAccelerator",
+   "name": "Metabolic Accelerator",
+   "desc": "Your Tactician moves faster and heals 2 Health after a PvP round.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/metabolicaccel2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_metabolicaccelerator.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ExperimentalEmblem",
+   "name": "Mutant Crest",
+   "desc": "Gain a Mutant Emblem and a Kassadin.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_experimentalemblem.png"
+  },
+  {
    "apiName": "TFT6_Augment_Phalanx2",
    "name": "Phalanx II",
    "desc": "Your units that start combat in the back 2 rows gain 35 Armor and Magic Resist.",
@@ -4423,12 +5049,116 @@
    "icon": "data/icons/6_5/augments/tft6_augment_phalanx2.png"
   },
   {
+   "apiName": "TFT6_Augment_PortableForge",
+   "name": "Portable Forge",
+   "desc": "Open an Armory and choose 1 of 3 unique Artifacts crafted by Ornn.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/portableforge2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_portableforge.png"
+  },
+  {
+   "apiName": "TFT6_Augment_RichGetRicher",
+   "name": "Rich Get Richer",
+   "desc": "Gain 14 gold. Your maximum interest is increased to 7.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/richgetricher2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_richgetricher.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistRunicShield2",
+   "name": "Runic Shield II",
+   "desc": "Arcanists start combat with a shield equal to 450% of their Ability Power for 8 seconds. Gain a Vex.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/runicshield2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanistrunicshield2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SalvageBin",
+   "name": "Salvage Bin",
+   "desc": "Gain a random completed item. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/salvage2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_salvagebin.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScrapEmblem",
+   "name": "Scrap Crest",
+   "desc": "Gain a Scrap Emblem and a Blitzcrank.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scrapemblem.png"
+  },
+  {
    "apiName": "TFT6_Augment_SecondWind2",
    "name": "Second Wind II",
    "desc": "After 10 seconds of combat, your units heal 75% of their missing Health.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/second--wind-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_secondwind2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_AssassinSmokeBomb",
+   "name": "Smoke Bomb",
+   "desc": "The first time an Assassin drops to 70% health, they briefly enter stealth, becoming untargetable and shedding all negative effects. Any excess damage is reduced by 60%. Gain a Talon.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/smokebomb2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_assassinsmokebomb.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SniperEmblem",
+   "name": "Sniper Crest",
+   "desc": "Gain a Sniper Emblem and an Ashe.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_sniperemblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SniperNest",
+   "name": "Sniper's Nest",
+   "desc": "Snipers gain +8% damage for each round fought from the same starting hex (Maximum +32%). Gain an Ashe.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/snipersnest2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_snipernest.png"
+  },
+  {
+   "apiName": "TFT6_Augment_YordleSoSmall",
+   "name": "So Small",
+   "desc": "Yordles gain 25% Dodge Chance. Gain a Corki.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sosmall2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_yordlesosmall.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistSpellBlade",
+   "name": "Spell Blade",
+   "desc": "After casting their Ability, Arcanists' next attack deals bonus magic damage equal to 180% of their Ability Power. Gain a Swain.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/spellblade2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanistspellblade.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Diversify2",
+   "name": "Stand United II",
+   "desc": "Your units gain 3 Attack Damage and Ability Power per Trait active across your army.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_diversify2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SunfireBoard",
+   "name": "Sunfire Board",
+   "desc": "At the start of combat, burn all enemies for 20% of their maximum Health over 10 seconds and reduce healing received by 50%.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sunfireboard2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_sunfireboard.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SyndicateEmblem",
+   "name": "Syndicate Crest",
+   "desc": "Gain a Syndicate Emblem and a Zyra.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateemblem2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_syndicateemblem.png"
   },
   {
    "apiName": "TFT6_Augment_ThievingRascals",
@@ -4445,6 +5175,30 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/threes-company-ii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_threescompany.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ThrillOfTheHunt2",
+   "name": "Thrill of the Hunt II",
+   "desc": "Your units heal 700 Health on kill.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/thrillhunt2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_thrillofthehunt2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_TitanicForce",
+   "name": "Titanic Force",
+   "desc": "Your units with more than 1400 maximum Health gain Attack Damage equal to 2.5% of their maximum Health.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/titanicforce2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_titanicforce.png"
+  },
+  {
+   "apiName": "TFT6_Augment_TradeSector",
+   "name": "Trade Sector",
+   "desc": "Gain a free Shop refresh each round.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/trade2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_tradesector.png"
   },
   {
    "apiName": "TFT6_Augment_TreasureTrove2",
@@ -4479,12 +5233,116 @@
    "icon": "data/icons/6_5/augments/tft6_augment_debonairvvip.png"
   },
   {
+   "apiName": "TFT6_Augment_Weakspot2",
+   "name": "Weakspot II",
+   "desc": "Your units' attacks ignore 40% of the target's Armor and reduce healing received by 50% for 5 seconds.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot2.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_weakspot2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ArcanistEmblem2",
+   "name": "Arcanist Crown",
+   "desc": "Gain 2 Arcanist Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_arcanistemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_AssassinEmblem2",
+   "name": "Assassin Crown",
+   "desc": "Gain 2 Assassin Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_assassinemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Backfoot3",
+   "name": "Backfoot III",
+   "desc": "Your units that start combat in the back 2 rows gain 45% Attack Speed.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-iii-b.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_backfoot3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Battlemage3",
+   "name": "Battlemage III",
+   "desc": "Your units that start combat in the front 2 rows gain 50 Ability Power.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-iii-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_battlemage3.png"
+  },
+  {
    "apiName": "TFT6_Augment_BlueBattery2",
    "name": "Blue Battery II",
    "desc": "After casting their Ability, your units restore 20 Mana.",
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/blue-battery-iii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_bluebattery2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_HeroEmblem2",
+   "name": "Bodyguard Crown",
+   "desc": "Gain 2 Bodyguard Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_heroemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_BruteEmblem2",
+   "name": "Bruiser Crown",
+   "desc": "Gain 2 Bruiser Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiseremblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_bruteemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Traitless3",
+   "name": "Built Different III",
+   "desc": "Your units with no Traits active gain 500 Health and 70% Attack Speed.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_traitless3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CelestialBlessing3",
+   "name": "Celestial Blessing III",
+   "desc": "Your units heal for 35% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 600 Health.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChallengerEmblem2",
+   "name": "Challenger Crown",
+   "desc": "Gain 2 Challenger Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengeremblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_challengeremblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ChemtechEmblem2",
+   "name": "Chemtech Crown",
+   "desc": "Gain 2 Chemtech Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_chemtechemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ClockworkTrait2",
+   "name": "Clockwork Soul",
+   "desc": "Your team counts as having 2 additional Clockworks. Gain 8 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clockworksoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_clockworktrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_CyberneticImplants3",
+   "name": "Cybernetic Implants III",
+   "desc": "Your champions holding an item gain 300 Health and 30 Attack Damage.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants3.png"
   },
   {
    "apiName": "TFT6_Augment_CyberneticShell3",
@@ -4527,6 +5385,30 @@
    "icon": "data/icons/6_5/augments/tft6_augment_electrocharge3.png"
   },
   {
+   "apiName": "TFT6_Augment_EnchanterTrait2",
+   "name": "Enchanter Soul",
+   "desc": "Your team counts as having 2 additional Enchanters. Gain 12 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enchantersoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_enchantertrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Distancing3",
+   "name": "Exiles III",
+   "desc": "Your units that start combat with no adjacent allies gain a 70% maximum Health shield for 8 seconds.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_distancing3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Featherweights3",
+   "name": "Featherweights III",
+   "desc": "Your 1 and 2 cost champions gain 55% Attack Speed and Move Speed.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_featherweights3.png"
+  },
+  {
    "apiName": "TFT6_Augment_FuturePeepers2",
    "name": "Future Sight II",
    "desc": "Know who you will fight next. Gain a Radiant Zephyr.",
@@ -4543,12 +5425,108 @@
    "icon": "data/icons/6_5/augments/tft6_augment_goldengifts2.png"
   },
   {
+   "apiName": "TFT6_Augment_GachaAddict",
+   "name": "Golden Ticket",
+   "desc": "Each time your Shop is refreshed, you have a 50% chance to gain a free refresh.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/goldenticket3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_gachaaddict.png"
+  },
+  {
+   "apiName": "TFT6_Augment_HighEndShopping",
+   "name": "High End Shopping",
+   "desc": "Champions appear in your Shop as if you were 1 level higher. Gain 8 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/highend3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_highendshopping.png"
+  },
+  {
+   "apiName": "TFT6_Augment_GrandGambler",
+   "name": "High Roller",
+   "desc": "Gain 3 Loaded Dice and 8 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/grandgambler3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_grandgambler.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ItemGrabBag2",
+   "name": "Item Grab Bag II",
+   "desc": "Gain 2 random completed items and a Reforger.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/itemgrabbag3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_itemgrabbag2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MeleeStarBlade3",
+   "name": "Knife's Edge III",
+   "desc": "Your units that start combat in the front 2 rows gain 55 Attack Damage.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MaxLevel10",
+   "name": "Level Up!",
+   "desc": "When you buy experience points, gain an additional 3. You can now reach level 10.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/levelup3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_maxlevel10.png"
+  },
+  {
    "apiName": "TFT6_Augment_LudensEcho3",
    "name": "Luden's Echo III",
    "desc": "When your units cast and deal Ability damage, the first target hit and a nearby enemy take 140-260 (based on current Stage) magic damage.",
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ludens-echo-iii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_ludensecho3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MakeshiftArmor3",
+   "name": "Makeshift Armor III",
+   "desc": "Your units without items equipped gain 75 Armor and Magic Resist.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SlowAndSteady",
+   "name": "March of Progress",
+   "desc": "Gain 5 bonus experience points per round. You can no longer use gold to level up.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/slowandsteady3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_slowandsteady.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Meditation3",
+   "name": "Meditation III",
+   "desc": "Your units without items equipped restore 10 Mana per second.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-iii-a.tft_set6_stage2.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_meditation3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_MercenaryTrait2",
+   "name": "Mercenary Soul",
+   "desc": "Your team counts as having 2 additional Mercenaries.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenarysoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_mercenarytrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ExperimentalEmblem2",
+   "name": "Mutant Crown",
+   "desc": "Gain 2 Mutant Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_experimentalemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ForceOfNature",
+   "name": "New Recruit",
+   "desc": "Gain +1 maximum team size.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/newrecruit3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_forceofnature.png"
   },
   {
    "apiName": "TFT6_Augment_Phalanx3",
@@ -4565,6 +5543,70 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/radiantrelic-iii.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_radiantrelics.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScholarTrait2",
+   "name": "Scholar Soul",
+   "desc": "Your team counts as having 2 additional Scholars. Gain 8 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scholarsoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scholartrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_ScrapTrait2",
+   "name": "Scrap Soul",
+   "desc": "Your team counts as having 2 additional Scraps. Gain 8 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapsoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_scraptrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SocialiteShare",
+   "name": "Share the Spotlight",
+   "desc": "Allies adjacent to a spotlight at the start of combat gain 100% of its bonuses. Gain a Senna.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sharespotlight3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_socialiteshare.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SniperSharpshooter",
+   "name": "Sharpshooter",
+   "desc": "Twinshot's ranged attacks and Abilities can bounce once, dealing 66% less damage. Gain a Corki.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sharpshooter3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_snipersharpshooter.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SniperEmblem2",
+   "name": "Sniper Crown",
+   "desc": "Gain 2 Sniper Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_sniperemblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SocialiteTrait2",
+   "name": "Socialite Soul",
+   "desc": "Your team counts as having 2 additional Socialites.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/socialitesoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_socialitetrait2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Diversify3",
+   "name": "Stand United III",
+   "desc": "Your units gain 5 Attack Damage and Ability Power per Trait active across your army.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_diversify3.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SyndicateEmblem2",
+   "name": "Syndicate Crown",
+   "desc": "Gain 2 Syndicate Emblems.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateemblem3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_syndicateemblem2.png"
   },
   {
    "apiName": "TFT6_Augment_TheGoldenEgg",
@@ -4591,6 +5633,14 @@
    "icon": "data/icons/6_5/augments/tft6_augment_triforce3.png"
   },
   {
+   "apiName": "TFT6_Augment_TwinshotTrait2",
+   "name": "Twinshot Soul",
+   "desc": "Your team counts as having 2 additional Twinshots. Gain 4 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/twinshotsoul3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_twinshottrait2.png"
+  },
+  {
    "apiName": "TFT6_Augment_VerdantVeil",
    "name": "Verdant Veil",
    "desc": "Your units are immune to crowd control effects for the first 15 seconds of combat.",
@@ -4599,372 +5649,36 @@
    "icon": "data/icons/6_5/augments/tft6_augment_verdantveil.png"
   },
   {
-   "apiName": "TFT6_Augment_TomeOfTraits1",
-   "name": "Ancient Archives",
-   "desc": "Gain 1 Tome of Traits.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ancientarchives1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_tomeoftraits1.png"
+   "apiName": "TFT6_Augment_Weakspot3",
+   "name": "Weakspot III",
+   "desc": "Your units' attacks ignore 60% of the target's Armor and reduce healing received by 50% for 5 seconds.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_weakspot3.png"
   },
   {
-   "apiName": "TFT6_Augment_ArcanistEmblem",
-   "name": "Arcane Crest",
-   "desc": "Gain an Arcanist Emblem and a Swain.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanistemblem.png"
+   "apiName": "TFT6_Augment_Windfall",
+   "name": "Windfall",
+   "desc": "Gain gold based on the number of augments you have now.\n0 = 20g, 1 = 35g, 2 = 55g",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/windfall3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_windfall.png"
   },
   {
-   "apiName": "TFT6_Augment_ArcanistEmblem2",
-   "name": "Arcanist Crown",
-   "desc": "Gain 2 Arcanist Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanistemblem2.png"
+   "apiName": "TFT6_Augment_ThriftShop",
+   "name": "Wise Spending",
+   "desc": "Gain 4 gold. When you refresh your Shop, gain 2 experience point(s).",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/wisespending3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_thriftshop.png"
   },
   {
-   "apiName": "TFT6_Augment_ArcanistTrait",
-   "name": "Arcanist Heart",
-   "desc": "Your team counts as having 1 additional Arcanist. Gain a Swain.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/arcanistheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanisttrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_EnchanterArdentCenser",
-   "name": "Ardent Censer",
-   "desc": "Allies healed or shielded by Enchanters gain 45% stacking Attack Speed for the rest of combat (maximum once every 3 seconds). Gain a Lulu.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ardentcenser1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_enchanterardentcenser.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ColossusArmorPlating",
-   "name": "Armor Plating",
-   "desc": "Colossus become invulnerable for 3 seconds when their Health drops to 50%. Gain a Cho'Gath.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/armorplating2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_colossusarmorplating.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Ascension",
-   "name": "Ascension",
-   "desc": "After 15 seconds of combat, your units deal 50% more damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/ascension1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_ascension.png"
-  },
-  {
-   "apiName": "TFT6_Augment_AssassinEmblem",
-   "name": "Assassin Crest",
-   "desc": "Gain an Assassin Emblem and a Talon.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_assassinemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_AssassinEmblem2",
-   "name": "Assassin Crown",
-   "desc": "Gain 2 Assassin Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_assassinemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_AssassinTrait",
-   "name": "Assassin Heart",
-   "desc": "Your team counts as having 1 additional Assassin. Gain a Talon.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/assassinheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_assassintrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Backfoot1",
-   "name": "Backfoot I",
-   "desc": "Your units that start combat in the back 2 rows gain 20% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-i-b.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_backfoot1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Backfoot2",
-   "name": "Backfoot II",
-   "desc": "Your units that start combat in the back 2 rows gain 30% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-ii-b.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_backfoot2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Backfoot3",
-   "name": "Backfoot III",
-   "desc": "Your units that start combat in the back 2 rows gain 45% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/backfoot-iii-b.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_backfoot3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Battlemage1",
-   "name": "Battlemage I",
-   "desc": "Your units that start combat in the front 2 rows gain 25 Ability Power.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-i-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_battlemage1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Battlemage2",
-   "name": "Battlemage II",
-   "desc": "Your units that start combat in the front 2 rows gain 35 Ability Power.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-ii-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_battlemage2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Battlemage3",
-   "name": "Battlemage III",
-   "desc": "Your units that start combat in the front 2 rows gain 50 Ability Power.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/battlemage-iii-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_battlemage3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BinaryAirdrop",
-   "name": "Binary Airdrop",
-   "desc": "Your champions equipped with 2 items temporarily gain a random completed item at the start of combat.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/binaryairdrop2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_binaryairdrop.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HeroEmblem",
-   "name": "Bodyguard Crest",
-   "desc": "Gain a Bodyguard Emblem and a Darius.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_heroemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HeroEmblem2",
-   "name": "Bodyguard Crown",
-   "desc": "Gain 2 Bodyguard Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_heroemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HeroTrait",
-   "name": "Bodyguard Heart",
-   "desc": "Your team counts as having 1 additional Bodyguard. Gain a Blitzcrank.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bodyguardheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_herotrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ClockworkBrokenStopwatch",
-   "name": "Broken Stopwatch",
-   "desc": "5 seconds into combat, all enemies and non-Clockwork units are frozen in time for 4 seconds. Gain a Zilean.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/brokenstopwatch2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_clockworkbrokenstopwatch.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BruteEmblem",
-   "name": "Bruiser Crest",
-   "desc": "Gain a Bruiser Emblem and a Sejuani.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiseremblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_bruteemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BruteEmblem2",
-   "name": "Bruiser Crown",
-   "desc": "Gain 2 Bruiser Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiseremblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_bruteemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BruteTrait",
-   "name": "Bruiser Heart",
-   "desc": "Your team counts as having 1 additional Bruiser. Gain a Sejuani.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/bruiserheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_brutetrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Traitless1",
-   "name": "Built Different I",
-   "desc": "Your units with no Traits active gain 300 Health and 55% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_traitless1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Traitless2",
-   "name": "Built Different II",
-   "desc": "Your units with no Traits active gain 400 Health and 60% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_traitless2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Traitless3",
-   "name": "Built Different III",
-   "desc": "Your units with no Traits active gain 500 Health and 70% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/builtdifferent3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_traitless3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CalculatedLoss",
-   "name": "Calculated Loss",
-   "desc": "After losing your combat, gain 2 gold and a free Shop refresh.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/calculatedloss1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_calculatedloss.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CelestialBlessing1",
-   "name": "Celestial Blessing I",
-   "desc": "Your units heal for 12% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 300 Health.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CelestialBlessing2",
-   "name": "Celestial Blessing II",
-   "desc": "Your units heal for 20% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 450 Health.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CelestialBlessing3",
-   "name": "Celestial Blessing III",
-   "desc": "Your units heal for 35% of the damage dealt by attacks and Abilities. Excess healing is converted to a shield up to 600 Health.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/celestialblessing3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_celestialblessing3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChallengerEmblem",
-   "name": "Challenger Crest",
-   "desc": "Gain a Challenger Emblem and a Quinn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengeremblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_challengeremblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChallengerEmblem2",
-   "name": "Challenger Crown",
-   "desc": "Gain 2 Challenger Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengeremblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_challengeremblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChallengerTrait",
-   "name": "Challenger Heart",
-   "desc": "Your team counts as having 1 additional Challenger. Gain a Quinn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/challengerheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_challengertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechOverload1",
-   "name": "Chemical Overload I",
-   "desc": "Chemtechs explode on death, dealing 20% of their max Health as magic damage to enemies within 2 hexes. Gain a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemicaloverlord1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechoverload1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechOverload2",
-   "name": "Chemical Overload II",
-   "desc": "Chemtechs explode on death, dealing 30% of their max Health as magic damage to enemies within 2 hexes. Gain a Zac.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemicaloverlord2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechoverload2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechEmblem",
-   "name": "Chemtech Crest",
-   "desc": "Gain a Chemtech Emblem and a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechEmblem2",
-   "name": "Chemtech Crown",
-   "desc": "Gain 2 Chemtech Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechTrait",
-   "name": "Chemtech Heart",
-   "desc": "Your team counts as having 1 additional Chemtech. Gain a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/chemtechheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechtrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ClearMind",
-   "name": "Clear Mind",
-   "desc": "If you have no champions on your bench at the end of a round, gain 3 experience points.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clearmind2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_clearmind.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ClockworkTrait",
-   "name": "Clockwork Heart",
-   "desc": "Your team counts as having 1 additional Clockwork. Gain a Zilean.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clockworkheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_clockworktrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ClockworkTrait2",
-   "name": "Clockwork Soul",
-   "desc": "Your team counts as having 2 additional Clockworks. Gain 8 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/clockworksoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_clockworktrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_AssassinCutthroat",
-   "name": "Cutthroat",
-   "desc": "Assassins Mana Reave the first unit they attack, increasing their maximum Mana by 50% until they cast. Gain a Talon.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cutthroat1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_assassincutthroat.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CyberneticImplants1",
-   "name": "Cybernetic Implants I",
-   "desc": "Your champions holding an item gain 125 Health and 10 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CyberneticImplants2",
-   "name": "Cybernetic Implants II",
-   "desc": "Your champions holding an item gain 200 Health and 20 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_CyberneticImplants3",
-   "name": "Cybernetic Implants III",
-   "desc": "Your champions holding an item gain 300 Health and 30 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cybernetic3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_cyberneticimplants3.png"
+   "apiName": "TFT6_Augment_WoodlandCharm",
+   "name": "Woodland Charm",
+   "desc": "At the start of combat, your highest Health Champion creates a 1800 Health copy of themself (excluding items).",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/woodlandcharm3.tft_set6.png",
+   "icon": "data/icons/6_5/augments/tft6_augment_woodlandcharm.png"
   },
   {
    "apiName": "TFT6_Augment_DebonairEmblem",
@@ -4991,612 +5705,12 @@
    "icon": "data/icons/6_5/augments/tft6_augment_debonairtrait.png"
   },
   {
-   "apiName": "TFT6_Augment_Dominance",
-   "name": "Dominance",
-   "desc": "After winning your player combat, gain 1 bonus gold for every 2 surviving units.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/dominance1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_dominance.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SocialiteDuet",
-   "name": "Duet",
-   "desc": "Summon 1 additional Socialite spotlight. Spotlighted units gain 200 Health. Gain a Senna.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/duet1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_socialiteduet.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChallengerEnGarde",
-   "name": "En Garde",
-   "desc": "The first time an enemy is attacked by a Challenger, they are Disarmed for 2.5 seconds. Gain a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enguarde1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_challengerengarde.png"
-  },
-  {
-   "apiName": "TFT6_Augment_EnchanterTrait",
-   "name": "Enchanter Heart",
-   "desc": "Your team counts as having 1 additional Enchanter. Gain a Lulu.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enchanterheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_enchantertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_EnchanterTrait2",
-   "name": "Enchanter Soul",
-   "desc": "Your team counts as having 2 additional Enchanters. Gain 12 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enchantersoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_enchantertrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_EnforcerTrait",
-   "name": "Enforcer Heart",
-   "desc": "Your team counts as having 1 additional Enforcer. Gain a Sejuani.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/enforcerheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_enforcertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Distancing",
-   "name": "Exiles",
-   "desc": "Your units that start combat with no adjacent allies gain a 30% maximum Health shield for 8 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_distancing.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Distancing2",
-   "name": "Exiles II",
-   "desc": "Your units that start combat with no adjacent allies gain a 45% maximum Health shield for 8 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_distancing2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Distancing3",
-   "name": "Exiles III",
-   "desc": "Your units that start combat with no adjacent allies gain a 70% maximum Health shield for 8 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/exiles3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_distancing3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Featherweights1",
-   "name": "Featherweights I",
-   "desc": "Your 1 and 2 cost champions gain 25% Attack Speed and Move Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_featherweights1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Featherweights2",
-   "name": "Featherweights II",
-   "desc": "Your 1 and 2 cost champions gain 35% Attack Speed and Move Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_featherweights2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Featherweights3",
-   "name": "Featherweights III",
-   "desc": "Your 1 and 2 cost champions gain 55% Attack Speed and Move Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/featherweights3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_featherweights3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_FirstAidKit",
-   "name": "First Aid Kit",
-   "desc": "All healing and shielding on your units is increased by 35%.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/firstaidkit1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_firstaidkit.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MercenaryGoldReserves",
-   "name": "Gold Reserves",
-   "desc": "Mercenaries deal 2% more damage per 1 gold you have (Maximum +50%). Gain a Quinn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/goldreserves2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mercenarygoldreserves.png"
-  },
-  {
-   "apiName": "TFT6_Augment_GachaAddict",
-   "name": "Golden Ticket",
-   "desc": "Each time your Shop is refreshed, you have a 50% chance to gain a free refresh.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/goldenticket3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_gachaaddict.png"
-  },
-  {
    "apiName": "TFT6_Augment_HextechEmblem2",
    "name": "Hextech Crown",
    "desc": "Gain 2 Hextech Emblems.",
    "tier": null,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/hextech-crown.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_hextechemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HighEndShopping",
-   "name": "High End Shopping",
-   "desc": "Champions appear in your Shop as if you were 1 level higher. Gain 8 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/highend3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_highendshopping.png"
-  },
-  {
-   "apiName": "TFT6_Augment_GrandGambler",
-   "name": "High Roller",
-   "desc": "Gain 3 Loaded Dice and 8 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/grandgambler3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_grandgambler.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HyperRoll",
-   "name": "Hyper Roll",
-   "desc": "If you have less than 10 gold at the end of a round, gain 2 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/hyperroll1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_hyperroll.png"
-  },
-  {
-   "apiName": "TFT6_Augment_InnovatorTrait",
-   "name": "Innovator Heart",
-   "desc": "Your team counts as having 1 additional Innovator.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/innovatorheart2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_innovatortrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ChemtechInjection",
-   "name": "Instant Injection",
-   "desc": "Chemtechs now additionally trigger their bonuses at the start of combat. Gain a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/instantinjection2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_chemtechinjection.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ItemGrabBag1",
-   "name": "Item Grab Bag I",
-   "desc": "Gain 1 random completed item.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/itemgrabbag1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_itemgrabbag1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ItemGrabBag2",
-   "name": "Item Grab Bag II",
-   "desc": "Gain 2 random completed items and a Reforger.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/itemgrabbag3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_itemgrabbag2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScrapDumpsterDiving",
-   "name": "Junkyard",
-   "desc": "Gain a random component every 4 combat rounds with the Scrap Trait active. Gain an Ezreal.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/junkyard2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scrapdumpsterdiving.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MeleeStarBlade1",
-   "name": "Knife's Edge I",
-   "desc": "Your units that start combat in the front 2 rows gain 30 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MeleeStarBlade2",
-   "name": "Knife's Edge II",
-   "desc": "Your units that start combat in the front 2 rows gain 40 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MeleeStarBlade3",
-   "name": "Knife's Edge III",
-   "desc": "Your units that start combat in the front 2 rows gain 55 Attack Damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/cqctraining3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meleestarblade3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MaxLevel10",
-   "name": "Level Up!",
-   "desc": "When you buy experience points, gain an additional 3. You can now reach level 10.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/levelup3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_maxlevel10.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScholarLearning",
-   "name": "Lifelong Learning",
-   "desc": "Scholars permanently gain 2 Ability Power after each combat, and an additional 3 if they survived. Gain a Syndra.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/lifelonglearner1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scholarlearning.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MakeshiftArmor1",
-   "name": "Makeshift Armor I",
-   "desc": "Your units without items equipped gain 35 Armor and Magic Resist.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MakeshiftArmor2",
-   "name": "Makeshift Armor II",
-   "desc": "Your units without items equipped gain 55 Armor and Magic Resist.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MakeshiftArmor3",
-   "name": "Makeshift Armor III",
-   "desc": "Your units without items equipped gain 75 Armor and Magic Resist.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/makeshift3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_makeshiftarmor3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SlowAndSteady",
-   "name": "March of Progress",
-   "desc": "Gain 5 bonus experience points per round. You can no longer use gold to level up.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/slowandsteady3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_slowandsteady.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Meditation1",
-   "name": "Meditation I",
-   "desc": "Your units without items equipped restore 5 Mana per second.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-i-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meditation1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Meditation2",
-   "name": "Meditation II",
-   "desc": "Your units without items equipped restore 7 Mana per second.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-ii-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meditation2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Meditation3",
-   "name": "Meditation III",
-   "desc": "Your units without items equipped restore 10 Mana per second.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/meditation-iii-a.tft_set6_stage2.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_meditation3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MercenaryEmblem",
-   "name": "Mercenary Crest",
-   "desc": "Gain a Mercenary Emblem and 3 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenaryemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mercenaryemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MercenaryTrait",
-   "name": "Mercenary Heart",
-   "desc": "Your team counts as having 1 additional Mercenary.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenaryheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mercenarytrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MercenaryTrait2",
-   "name": "Mercenary Soul",
-   "desc": "Your team counts as having 2 additional Mercenaries.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mercenarysoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mercenarytrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MetabolicAccelerator",
-   "name": "Metabolic Accelerator",
-   "desc": "Your Tactician moves faster and heals 2 Health after a PvP round.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/metabolicaccel2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_metabolicaccelerator.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ExperimentalEmblem",
-   "name": "Mutant Crest",
-   "desc": "Gain a Mutant Emblem and a Kassadin.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_experimentalemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ExperimentalEmblem2",
-   "name": "Mutant Crown",
-   "desc": "Gain 2 Mutant Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_experimentalemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ExperimentalTrait",
-   "name": "Mutant Heart",
-   "desc": "Your team counts as having 1 additional Mutant. Gain a Rek'Sai.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/mutantheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_experimentaltrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ForceOfNature",
-   "name": "New Recruit",
-   "desc": "Gain +1 maximum team size.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/newrecruit3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_forceofnature.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SyndicateOneForAll",
-   "name": "One For All",
-   "desc": "When your Syndicates die, they grant your other Syndicates 15 Attack Damage and Ability Power. Gain an Ashe.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/oneforall1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_syndicateoneforall.png"
-  },
-  {
-   "apiName": "TFT6_Augment_PandorasItems",
-   "name": "Pandora's Items",
-   "desc": "Gain a random component. At the start of each round, items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/pandora1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_pandorasitems.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SyndicatePayday",
-   "name": "Payday",
-   "desc": "After winning your combat, gain 1 bonus gold for each surviving Syndicate. Gain an Ashe.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/payday1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_syndicatepayday.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TargetDummies",
-   "name": "Phony Frontline",
-   "desc": "Gain 2 Target Dummies.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/phonyfrontline1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_targetdummies.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MercenaryPirates",
-   "name": "Pirates",
-   "desc": "Mercenary units have a 66% chance to drop 1 gold when they kill an enemy. Gain a Quinn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/pirates1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mercenarypirates.png"
-  },
-  {
-   "apiName": "TFT6_Augment_PortableForge",
-   "name": "Portable Forge",
-   "desc": "Open an Armory and choose 1 of 3 unique Artifacts crafted by Ornn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/portableforge2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_portableforge.png"
-  },
-  {
-   "apiName": "TFT6_Augment_RichGetRicher",
-   "name": "Rich Get Richer",
-   "desc": "Gain 14 gold. Your maximum interest is increased to 7.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/richgetricher2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_richgetricher.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ArcanistRunicShield1",
-   "name": "Runic Shield I",
-   "desc": "Arcanists start combat with a shield equal to 300% of their Ability Power for 8 seconds. Gain a Swain.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/runicshield1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanistrunicshield1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ArcanistRunicShield2",
-   "name": "Runic Shield II",
-   "desc": "Arcanists start combat with a shield equal to 450% of their Ability Power for 8 seconds. Gain a Vex.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/runicshield2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanistrunicshield2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SalvageBin",
-   "name": "Salvage Bin",
-   "desc": "Gain a random completed item. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/salvage2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_salvagebin.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScholarTrait",
-   "name": "Scholar Heart",
-   "desc": "Your team counts as having 1 additional Scholar. Gain a Zyra.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scholarheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scholartrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScholarTrait2",
-   "name": "Scholar Soul",
-   "desc": "Your team counts as having 2 additional Scholars. Gain 8 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scholarsoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scholartrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScrapEmblem",
-   "name": "Scrap Crest",
-   "desc": "Gain a Scrap Emblem and a Blitzcrank.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scrapemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScrapTrait",
-   "name": "Scrap Heart",
-   "desc": "Your team counts as having 1 additional Scrap. Gain a Blitzcrank.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scraptrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ScrapTrait2",
-   "name": "Scrap Soul",
-   "desc": "Your team counts as having 2 additional Scraps. Gain 8 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/scrapsoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_scraptrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_InnovatorSelfRepair",
-   "name": "Self Repair",
-   "desc": "When the Innovation dies, it will become untargetable and repair itself if an Innovator is still alive. Gain a Zilean.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/selfrepair1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_innovatorselfrepair.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SocialiteShare",
-   "name": "Share the Spotlight",
-   "desc": "Allies adjacent to a spotlight at the start of combat gain 100% of its bonuses. Gain a Senna.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sharespotlight3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_socialiteshare.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SniperSharpshooter",
-   "name": "Sharpshooter",
-   "desc": "Twinshot's ranged attacks and Abilities can bounce once, dealing 66% less damage. Gain a Corki.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sharpshooter3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_snipersharpshooter.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BrawlerHPRegen1",
-   "name": "Shrug It Off",
-   "desc": "Bruisers regenerate 2.5% of their maximum Health each second. Gain a Sejuani.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/shrugoff1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_brawlerhpregen1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_AssassinSmokeBomb",
-   "name": "Smoke Bomb",
-   "desc": "The first time an Assassin drops to 70% health, they briefly enter stealth, becoming untargetable and shedding all negative effects. Any excess damage is reduced by 60%. Gain a Talon.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/smokebomb2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_assassinsmokebomb.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SniperEmblem",
-   "name": "Sniper Crest",
-   "desc": "Gain a Sniper Emblem and an Ashe.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_sniperemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SniperEmblem2",
-   "name": "Sniper Crown",
-   "desc": "Gain 2 Sniper Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_sniperemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SniperTrait",
-   "name": "Sniper Heart",
-   "desc": "Your team counts as having 1 additional Sniper. Gain an Ashe.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sniperheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_snipertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SniperNest",
-   "name": "Sniper's Nest",
-   "desc": "Snipers gain +8% damage for each round fought from the same starting hex (Maximum +32%). Gain an Ashe.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/snipersnest2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_snipernest.png"
-  },
-  {
-   "apiName": "TFT6_Augment_YordleSoSmall",
-   "name": "So Small",
-   "desc": "Yordles gain 25% Dodge Chance. Gain a Corki.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sosmall2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_yordlesosmall.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SocialiteTrait",
-   "name": "Socialite Heart",
-   "desc": "Your team counts as having 1 additional Socialite.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/socialiteheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_socialitetrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SocialiteTrait2",
-   "name": "Socialite Soul",
-   "desc": "Your team counts as having 2 additional Socialites.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/socialitesoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_socialitetrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ArcanistSpellBlade",
-   "name": "Spell Blade",
-   "desc": "After casting their Ability, Arcanists' next attack deals bonus magic damage equal to 180% of their Ability Power. Gain a Swain.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/spellblade2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_arcanistspellblade.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HeroStandBehindMe",
-   "name": "Stand Behind Me",
-   "desc": "Bodyguards' Armor bonus is increased by 25%. At the start of combat, Bodyguards grant 100% of their Armor bonus to non-Bodyguard allies directly behind them (does not stack). Gain a Blitzcrank.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standbehind1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_herostandbehindme.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Diversify1",
-   "name": "Stand United I",
-   "desc": "Your units gain 2 Attack Damage and Ability Power per Trait active across your army.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_diversify1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Diversify2",
-   "name": "Stand United II",
-   "desc": "Your units gain 3 Attack Damage and Ability Power per Trait active across your army.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_diversify2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Diversify3",
-   "name": "Stand United III",
-   "desc": "Your units gain 5 Attack Damage and Ability Power per Trait active across your army.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/standunited3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_diversify3.png"
   },
   {
    "apiName": "TFT6_Augment_StrikerEmblem",
@@ -5621,150 +5735,6 @@
    "tier": null,
    "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/striker-heart.tft_set6_stage2.png",
    "icon": "data/icons/6_5/augments/tft6_augment_strikertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SunfireBoard",
-   "name": "Sunfire Board",
-   "desc": "At the start of combat, burn all enemies for 20% of their maximum Health over 10 seconds and reduce healing received by 50%.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/sunfireboard2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_sunfireboard.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SyndicateEmblem",
-   "name": "Syndicate Crest",
-   "desc": "Gain a Syndicate Emblem and a Zyra.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateemblem2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_syndicateemblem.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SyndicateEmblem2",
-   "name": "Syndicate Crown",
-   "desc": "Gain 2 Syndicate Emblems.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateemblem3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_syndicateemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SyndicateTrait",
-   "name": "Syndicate Heart",
-   "desc": "Your team counts as having 1 additional Syndicate. Gain a Zyra.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/syndicateheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_syndicatetrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ThrillOfTheHunt1",
-   "name": "Thrill of the Hunt I",
-   "desc": "Your units heal 400 Health on kill.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/thrillhunt1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_thrillofthehunt1.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ThrillOfTheHunt2",
-   "name": "Thrill of the Hunt II",
-   "desc": "Your units heal 700 Health on kill.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/thrillhunt2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_thrillofthehunt2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TitanicForce",
-   "name": "Titanic Force",
-   "desc": "Your units with more than 1400 maximum Health gain Attack Damage equal to 2.5% of their maximum Health.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/titanicforce2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_titanicforce.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TradeSector",
-   "name": "Trade Sector",
-   "desc": "Gain a free Shop refresh each round.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/trade2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_tradesector.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TwinshotTrait",
-   "name": "Twinshot Heart",
-   "desc": "Your team counts as having 1 additional Twinshot. Gain a Corki.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/twinshotheart1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_twinshottrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_TwinshotTrait2",
-   "name": "Twinshot Soul",
-   "desc": "Your team counts as having 2 additional Twinshots. Gain 4 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/twinshotsoul3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_twinshottrait2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Underdogs",
-   "name": "Underdogs",
-   "desc": "Whenever your team has fewer units alive than your opponent, your units regenerate 9% Health each second (maximum: 150).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/underdogs1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_underdogs.png"
-  },
-  {
-   "apiName": "TFT6_Augment_MutantUnstableEvolution",
-   "name": "Unstable Evolution",
-   "desc": "Mutants randomly gain one of the following when they reach 2 star: 500 Health, 30% Attack Speed, 30 Attack Damage, or 30 Ability Power. These bonuses stack. Gain a Rek'Sai.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/unstableevolution1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_mutantunstableevolution.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Weakspot",
-   "name": "Weakspot I",
-   "desc": "Your units' attacks ignore 20% of the target's Armor and reduce healing received by 50% for 5 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot1.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_weakspot.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Weakspot2",
-   "name": "Weakspot II",
-   "desc": "Your units' attacks ignore 40% of the target's Armor and reduce healing received by 50% for 5 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot2.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_weakspot2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Weakspot3",
-   "name": "Weakspot III",
-   "desc": "Your units' attacks ignore 60% of the target's Armor and reduce healing received by 50% for 5 seconds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/weakspot3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_weakspot3.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Windfall",
-   "name": "Windfall",
-   "desc": "Gain gold based on the number of augments you have now.\n0 = 20g, 1 = 35g, 2 = 55g",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/windfall3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_windfall.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ThriftShop",
-   "name": "Wise Spending",
-   "desc": "Gain 4 gold. When you refresh your Shop, gain 2 experience point(s).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/wisespending3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_thriftshop.png"
-  },
-  {
-   "apiName": "TFT6_Augment_WoodlandCharm",
-   "name": "Woodland Charm",
-   "desc": "At the start of combat, your highest Health Champion creates a 1800 Health copy of themself (excluding items).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/12.10/game/assets/maps/particles/tft/item_icons/augments/hexcore/woodlandcharm3.tft_set6.png",
-   "icon": "data/icons/6_5/augments/tft6_augment_woodlandcharm.png"
   }
  ],
  "source": {

@@ -41,6 +41,7 @@ function checkCorrectness(q: Question, set: SetData) {
   switch (q.kind) {
     case 'champion-cost':
       expect(chosen).toBe(`${champ().cost} gold`)
+      if (set.set === 7) expect(champ().traits).not.toContain('Dragon') // priced above their cost tier
       break
     case 'champion-trait': {
       // Traits across every form of the champion (e.g. Set 2 Qiyana's elements).
@@ -86,11 +87,16 @@ function checkCorrectness(q: Question, set: SetData) {
       break
     case 'trait-breakpoint':
       expect(Number(chosen)).toBe(trait().breakpoints[0].minUnits)
+      if (trait().champions.length) expect(trait().champions.length).toBeGreaterThanOrEqual(Number(chosen))
       break
     case 'augment-description': {
       const a = set.augments.find((x) => x.apiName === subject(q))!
       expect(chosen).toBe(a.name)
-      expect(q.quote).not.toContain('?')
+      expect(q.quote).not.toMatch(/\?|[:,]$/)
+      for (const o of others) {
+        const first = (name: string) => set.augments.filter((x) => x.name === name).map((x) => x.desc.split('\n')[0].trim())
+        expect(first(o)).not.toContain(a.desc.split('\n')[0].trim())
+      }
       break
     }
     default:

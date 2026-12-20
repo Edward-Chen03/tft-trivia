@@ -2997,6 +2997,19 @@
    "icon": "data/icons/4_5/items/legacy_runaan_s_hurricane_26.png"
   },
   {
+   "apiName": "Legacy_shroud_of_stillness_59",
+   "name": "Shroud of Stillness",
+   "desc": "When combat begins, shoots a beam straight ahead that delays affected enemies' first spellcast, increasing their max Mana by 35% until they cast.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Chain Vest",
+    "Sparring Gloves"
+   ],
+   "unique": true,
+   "iconSource": "https://raw.communitydragon.org/11.8/game/assets/maps/particles/tft/tft_item_shroud.tft_set3.png",
+   "icon": "data/icons/4_5/items/legacy_shroud_of_stillness_59.png"
+  },
+  {
    "apiName": "Legacy_spear_of_shojin_14",
    "name": "Spear of Shojin",
    "desc": "The holder's basic attacks restore 5 Mana on-hit.",

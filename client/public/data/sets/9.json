@@ -213,7 +213,7 @@
    },
    "ability": {
     "name": "Sap Magic",
-    "desc": "Passive: Whenever an enemy uses their Ability, gain 5 Mana.\n\nActive: On next attack, heal for ? .",
+    "desc": "Passive: Whenever an enemy uses their Ability, gain 5 Mana.\n\nActive: On next attack, heal for ?.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/maokai/hud/icons2d/maokai_passive.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_maokai/hud/tft9_maokai_square.tft_set9.png",
@@ -605,7 +605,7 @@
    },
    "ability": {
     "name": "Astral Infusion",
-    "desc": "Heal the lowest health ally for 170/190/220 . If the ally is below 50% Health, heal them for an additional ? .\n\nOver the next 5 seconds, 5 stars hit the enemy closest to them. Each deals 125/185/290 magic damage.",
+    "desc": "Heal the lowest health ally for 170/190/220. If the ally is below 50% Health, heal them for an additional ?.\n\nOver the next 5 seconds, 5 stars hit the enemy closest to them. Each deals 125/185/290 magic damage.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/soraka/hud/icons2d/soraka_w.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_soraka/hud/tft9_soraka_square.tft_set9.png",
@@ -758,7 +758,7 @@
    },
    "ability": {
     "name": "Primal Howl",
-    "desc": "Passive: Attacks heal for 30/35/40 .\n\nActive: Increase the Passive healing by 50% for 2.5 seconds. Then, Stun adjacent enemies for 1.25/1.5/2 seconds.",
+    "desc": "Passive: Attacks heal for 30/35/40.\n\nActive: Increase the Passive healing by 50% for 2.5 seconds. Then, Stun adjacent enemies for 1.25/1.5/2 seconds.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/warwick/hud/icons2d/warwickp.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_warwick/hud/tft9_warwick_square.tft_set9.png",
@@ -1090,7 +1090,7 @@
    },
    "ability": {
     "name": "Furious Bite",
-    "desc": "Deal ? physical damage to the current target. If they are below 70% Health, deal\n? true damage instead.\n\nIf this kills the target, rip through them 1 hex and heal for ? .",
+    "desc": "Deal ? physical damage to the current target. If they are below 70% Health, deal\n? true damage instead.\n\nIf this kills the target, rip through them 1 hex and heal for ?.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/reksai/hud/icons2d/reksai_e1.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_reksai/hud/tft9_reksai_square.tft_set9.png",
@@ -1695,7 +1695,7 @@
    },
    "ability": {
     "name": "All Out Strike",
-    "desc": "Heal for ? , then knock up the current target before smashing them to the edge of the battlefield. Deal 250/400/1000 magic damage and Stun them for 2/2.5/10 seconds. Deal ? magic damage to enemies the target collides with and Stun them for 1/1.25/5 seconds.\n\nIf the target can't be pushed back any further, knock them off the battlefield. Otherwise, K'Sante will chase after them.",
+    "desc": "Heal for ?, then knock up the current target before smashing them to the edge of the battlefield. Deal 250/400/1000 magic damage and Stun them for 2/2.5/10 seconds. Deal ? magic damage to enemies the target collides with and Stun them for 1/1.25/5 seconds.\n\nIf the target can't be pushed back any further, knock them off the battlefield. Otherwise, K'Sante will chase after them.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_ksante/hud/icons2d/icons_tft9_ksante_r2.tft_set9.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_ksante/hud/tft9_ksante_square.tft_set9.png",
@@ -1755,7 +1755,7 @@
    },
    "ability": {
     "name": "Realm Warp: Demacia",
-    "desc": "Create a portal to Demacia that protects allies for 2/2/5 seconds. Allies within the zone gain 600/900/9999 Shield. If an ally leaves the safety of the portal, they are healed for 250/375/9999 .\n\nWhen the portal expires, enemies within are dealt 300/450/999 magic damage.",
+    "desc": "Create a portal to Demacia that protects allies for 2/2/5 seconds. Allies within the zone gain 600/900/9999 Shield. If an ally leaves the safety of the portal, they are healed for 250/375/9999.\n\nWhen the portal expires, enemies within are dealt 300/450/999 magic damage.",
     "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_ryze/hud/icons2d/tft9_ryze_r.tft_set9.png"
    },
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/characters/tft9_ryze/hud/tft9_ryze_square.tft_set9.png",
@@ -2098,7 +2098,7 @@
   {
    "apiName": "Set9_Bastion",
    "name": "Bastion",
-   "desc": "Bastion champions gain Armor and Magic Resist. This is increased by 100% for the first 10 seconds of combat.\n\n(2) +25 , +25\n(4) +50 , +50\n(6) +95 , +95\n(8) +240 , +240",
+   "desc": "Bastion champions gain Armor and Magic Resist. This is increased by 100% for the first 10 seconds of combat.\n\n(2) +25 Armor, +25 Magic Resist\n(4) +50 Armor, +50 Magic Resist\n(6) +95 Armor, +95 Magic Resist\n(8) +240 Armor, +240 Magic Resist",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2167,7 +2167,7 @@
   {
    "apiName": "Set9_Challenger",
    "name": "Challenger",
-   "desc": "Challengers gain bonus Attack Speed. When their target dies, Challengers dash to a new target and increase their Attack Speed bonus by 50% for 2.5 seconds.\n\n(2) 30%\n(4) 60%\n(6) 95%\n(8) 140%",
+   "desc": "Challengers gain bonus Attack Speed. When their target dies, Challengers dash to a new target and increase their Attack Speed bonus by 50% for 2.5 seconds.\n\n(2) 30% Attack Speed\n(4) 60% Attack Speed\n(6) 95% Attack Speed\n(8) 140% Attack Speed",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2252,7 +2252,7 @@
   {
    "apiName": "Set9_Demacia",
    "name": "Demacia",
-   "desc": "Your strongest Demacians become Elite and equip a random Radiant item each combat. Elites grant Armor and Magic Resist to themselves and adjacent allies, but this does not stack.\n\n(3) 1 Elite, +5 , +5\n(5) 2 Elites, +30 , +30\n(7) 4 Elites, +40 , +40\n(9) 6 Elites, +100 , +100\n\nRadiant items are stronger versions of full items.",
+   "desc": "Your strongest Demacians become Elite and equip a random Radiant item each combat. Elites grant Armor and Magic Resist to themselves and adjacent allies, but this does not stack.\n\n(3) 1 Elite, +5 Armor, +5 Magic Resist\n(5) 2 Elites, +30 Armor, +30 Magic Resist\n(7) 4 Elites, +40 Armor, +40 Magic Resist\n(9) 6 Elites, +100 Armor, +100 Magic Resist\n\nRadiant items are stronger versions of full items.",
    "breakpoints": [
     {
      "minUnits": 3,
@@ -2307,7 +2307,7 @@
   {
    "apiName": "Set9_Freljord",
    "name": "Freljord",
-   "desc": "After 8 seconds, an ice storm strikes the battlefield. Enemies take a percentage of their maximum Health as true damage and gain debuffs.\n\n(2) 5% , enemies are 40% Sundered and Shredded for 10 seconds\n(3) 10% , enemies are also 30% Mana Reaved\n(4) 15% , enemies are also stunned for 1.5 seconds\n\nSunder: Reduce Armor\nShred: Reduce Magic Resist\nMana Reave: Increase max Mana until the next cast",
+   "desc": "After 8 seconds, an ice storm strikes the battlefield. Enemies take a percentage of their maximum Health as true damage and gain debuffs.\n\n(2) 5% Health, enemies are 40% Sundered and Shredded for 10 seconds\n(3) 10% Health, enemies are also 30% Mana Reaved\n(4) 15% Health, enemies are also stunned for 1.5 seconds\n\nSunder: Reduce Armor\nShred: Reduce Magic Resist\nMana Reave: Increase max Mana until the next cast",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2336,7 +2336,7 @@
   {
    "apiName": "Set9_Marksman",
    "name": "Gunner",
-   "desc": "When Gunner champions attack, they gain bonus Attack Damage, up to 8 stacks.\n\n(2) 6% per stack\n(4) 14% per stack\n(6) 25% per stack",
+   "desc": "When Gunner champions attack, they gain bonus Attack Damage, up to 8 stacks.\n\n(2) 6% Attack Damage per stack\n(4) 14% Attack Damage per stack\n(6) 25% Attack Damage per stack",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2367,7 +2367,7 @@
   {
    "apiName": "Set9_Preserver",
    "name": "Invoker",
-   "desc": "Every 3 seconds, your units gain Mana.\n\n(2) 5\n(4) Additional 15 to Invokers\n(6) 20 to all, additional 15 to Invokers",
+   "desc": "Every 3 seconds, your units gain Mana.\n\n(2) 5 Mana\n(4) Additional 15 to Invokers\n(6) 20 to all, additional 15 to Invokers",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2491,7 +2491,7 @@
   {
    "apiName": "Set9_Noxus",
    "name": "Noxus",
-   "desc": "Noxus champions gain Health, Ability Power and Attack Damage. This is increased by 5% for each different opponent that either you have conquered in combat or is dead.\n\n(3) 170 , 17 , 17%\n(6) 340 , 34 , 34%\n(9) 700 , 70 , 70%\n\nConquered bonus: ?% / 35%",
+   "desc": "Noxus champions gain Health, Ability Power and Attack Damage. This is increased by 5% for each different opponent that either you have conquered in combat or is dead.\n\n(3) 170 Health, 17 Ability Power, 17% Attack Damage\n(6) 340 Health, 34 Ability Power, 34% Attack Damage\n(9) 700 Health, 70 Ability Power, 70% Attack Damage\n\nConquered bonus: ?% / 35%",
    "breakpoints": [
     {
      "minUnits": 3,
@@ -2592,7 +2592,7 @@
   {
    "apiName": "Set9_ShadowIsles",
    "name": "Shadow Isles",
-   "desc": "After dealing or receiving damage 10 times, Shadow Isles champions gain a Shield for 15 seconds and become Spectral for the rest of combat. Spectral champions gain Mana every second.\n\n(2) 45% Shield, 6\n(4) 80% Shield, 12\n(6) 115% Shield, 18",
+   "desc": "After dealing or receiving damage 10 times, Shadow Isles champions gain a Shield for 15 seconds and become Spectral for the rest of combat. Spectral champions gain Mana every second.\n\n(2) 45% Shield, 6 Mana\n(4) 80% Shield, 12 Mana\n(6) 115% Shield, 18 Mana",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2702,7 +2702,7 @@
   {
    "apiName": "Set9_Sorcerer",
    "name": "Sorcerer",
-   "desc": "Sorcerers gain bonus Ability Power.\n\nWhen an enemy dies after being damaged by a Sorcerer, they deal a percentage of that enemy's maximum Health to another enemy.\n\n(2) 25 ; 7% max\n(4) 50 ; 10% max\n(6) 80 ; 12% max to 2 enemies\n(8) 120 ; 20% max to 2 enemies",
+   "desc": "Sorcerers gain bonus Ability Power.\n\nWhen an enemy dies after being damaged by a Sorcerer, they deal a percentage of that enemy's maximum Health to another enemy.\n\n(2) 25 Ability Power; 7% max\n(4) 50 Ability Power; 10% max\n(6) 80 Ability Power; 12% max to 2 enemies\n(8) 120 Ability Power; 20% max to 2 enemies",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -2740,7 +2740,7 @@
   {
    "apiName": "Set9_Strategist",
    "name": "Strategist",
-   "desc": "Combat Start: Allies in the front 2 rows gain a Shield for 15 seconds. Allies in the back 2 rows gain Ability Power.\n\n(2) 250 Shield; 15\n(3) 400 Shield; 25\n(4) 600 Shield; 40\n(5) 900 Shield; 60",
+   "desc": "Combat Start: Allies in the front 2 rows gain a Shield for 15 seconds. Allies in the back 2 rows gain Ability Power.\n\n(2) 250 Shield; 15 Ability Power\n(3) 400 Shield; 25 Ability Power\n(4) 600 Shield; 40 Ability Power\n(5) 900 Shield; 60 Ability Power",
    "breakpoints": [
     {
      "minUnits": 2,
@@ -3668,7 +3668,7 @@
   },
   {
    "apiName": "TFT9_Item_SlayerEmblem",
-   "name": "Slayer Emblem<br>",
+   "name": "Slayer Emblem",
    "desc": "The holder gains the Slayer trait.\n\n[Unique - only 1 per champion]",
    "category": "emblem",
    "composition": [
@@ -4679,6 +4679,22 @@
    "icon": "data/icons/9/augments/tft9_augment_branchingout.png"
   },
   {
+   "apiName": "TFT9_Augment_BronzeTicket",
+   "name": "Bronze Ticket",
+   "desc": "Every 4 shop refreshes, gain a free refresh.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket1.png",
+   "icon": "data/icons/9/augments/tft9_augment_bronzeticket.png"
+  },
+  {
+   "apiName": "TFT9_Augment_BruiserTrait",
+   "name": "Bruiser Heart",
+   "desc": "Your team counts as having 1 additional Bruiser. Gain a Vi.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruiserheart1.png",
+   "icon": "data/icons/9/augments/tft9_augment_bruisertrait.png"
+  },
+  {
    "apiName": "TFT9_Augment_BuildingACollection",
    "name": "Buried Treasures I",
    "desc": "Gain a random item component at the start of the next 2 rounds (including this round).",
@@ -4693,6 +4709,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_bardplaybook1.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ChallengerTrait",
+   "name": "Challenger Heart",
+   "desc": "Your team counts as having 1 additional Challenger. Gain a Warwick.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengerheart1.png",
+   "icon": "data/icons/9/augments/tft9_augment_challengertrait.png"
   },
   {
    "apiName": "TFT9_Augment_CustomerIsAlwaysRight",
@@ -4831,6 +4855,14 @@
    "icon": "data/icons/9/augments/tft9_augment_itpaystolearn.png"
   },
   {
+   "apiName": "TFT6_Augment_ItemGrabBag1",
+   "name": "Item Grab Bag I",
+   "desc": "Gain 1 random completed item.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
+   "icon": "data/icons/9/augments/tft6_augment_itemgrabbag1.png"
+  },
+  {
    "apiName": "TFT9_Augment_Legend_LesserJeweledLotus",
    "name": "Jeweled Lotus I",
    "desc": "Combat start: Your strongest unit gains 40% Critical Strike Chance and their spells can critically strike.",
@@ -4935,6 +4967,22 @@
    "icon": "data/icons/9/augments/tft7_augment_pandorasbench.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_PandorasItems",
+   "name": "Pandora's Items",
+   "desc": "Gain 1 random item component(s). Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora1.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_pandorasitems.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Commander_PartialAscension",
+   "name": "Partial Ascension",
+   "desc": "After 15 seconds of combat, your units deal 30% more damage.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension1.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_partialascension.png"
+  },
+  {
    "apiName": "TFT9_Augment_Legend_PumpingUp",
    "name": "Pumping Up I",
    "desc": "Your units gain 8% Attack Speed. Each round, increase this by 0.5%. (current Attack Speed: ?%)",
@@ -4981,6 +5029,14 @@
    "tier": 1,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/rolling-for-days-i.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_commander_rollingfordays.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Commander_TeamingUp1",
+   "name": "Seeing Double I",
+   "desc": "Gain 1 completed item(s) made from two of the same component and 2 gold.",
+   "tier": 1,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker1.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup1.png"
   },
   {
    "apiName": "TFT9_Augment_ShadowIslesTrait",
@@ -5151,6 +5207,22 @@
    "icon": "data/icons/9/augments/tft9_augment_allthatshimmers.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_TomeOfTraits1",
+   "name": "Ancient Archives I",
+   "desc": "Gain 1 Tome of Traits and 3 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ancientarchives2.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_tomeoftraits1.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Commander_Ascension",
+   "name": "Ascension",
+   "desc": "After 15 seconds of combat, your units deal 50% more damage.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension2.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_ascension.png"
+  },
+  {
    "apiName": "TFT9_Augment_BalancedBudget2",
    "name": "Balanced Budget II",
    "desc": "At the start of the next 4 rounds, gain 6 gold.",
@@ -5183,6 +5255,22 @@
    "icon": "data/icons/9/augments/tft9_augment_biggrabbag.png"
   },
   {
+   "apiName": "TFT9_Augment_BruiserEmblem",
+   "name": "Bruiser Crest",
+   "desc": "Gain a Bruiser Emblem and a Vi.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruiseremblem2.png",
+   "icon": "data/icons/9/augments/tft9_augment_bruiseremblem.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Traitless2",
+   "name": "Built Different II",
+   "desc": "Your units with no Traits active gain 200-425 Health and 40-60% Attack Speed (based on current Stage).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/builtdifferent2.png",
+   "icon": "data/icons/9/augments/tft6_augment_traitless2.png"
+  },
+  {
    "apiName": "TFT9_Augment_BuildingACollectionPlus",
    "name": "Buried Treasures II",
    "desc": "Gain a random item component at the start of the next 3 rounds (including this round).",
@@ -5205,6 +5293,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_bardplaybook2.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ChallengerEmblem",
+   "name": "Challenger Crest",
+   "desc": "Gain a Challenger Emblem and a Warwick.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengeremblem2.png",
+   "icon": "data/icons/9/augments/tft9_augment_challengeremblem.png"
   },
   {
    "apiName": "TFT9_Augment_ZaunChemicallyEnhancedBulk",
@@ -5335,6 +5431,14 @@
    "icon": "data/icons/9/augments/tft9_augment_finalgrabbagplus.png"
   },
   {
+   "apiName": "TFT9_Augment_JustKeepRolling",
+   "name": "Frequent Flier",
+   "desc": "After you refresh your shop 8 times, your refreshes cost 1 for the rest of the game.\n\n(Refreshes this game: ?)",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pirates2.png",
+   "icon": "data/icons/9/augments/tft9_augment_justkeeprolling.png"
+  },
+  {
    "apiName": "TFT9_Augment_GargantuanResolve",
    "name": "Gargantuan Resolve",
    "desc": "Gain a Titan's Resolve. Your Titan's Resolves can continue stacking to 35 instead of 25.",
@@ -5399,6 +5503,14 @@
    "icon": "data/icons/9/augments/tft9_augment_healingorbsii.png"
   },
   {
+   "apiName": "TFT6_Augment_HyperRoll",
+   "name": "Hustler",
+   "desc": "You earn no interest, but gain 3 gold at the start of every player combat round.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
+   "icon": "data/icons/9/augments/tft6_augment_hyperroll.png"
+  },
+  {
    "apiName": "TFT9_Augment_Idealism",
    "name": "Idealism",
    "desc": "Gain a Hand of Justice. Champions holding Hand of Justice deal 13% increased damage.",
@@ -5437,6 +5549,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/it-pays-to-learn-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_itpaystolearnii.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ItemGrabBagPlus",
+   "name": "Item Grab Bag II",
+   "desc": "Gain a random completed item, a random component, and 5 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag2.png",
+   "icon": "data/icons/9/augments/tft9_augment_itemgrabbagplus.png"
   },
   {
    "apiName": "TFT9_Augment_JeweledLotus",
@@ -5551,6 +5671,14 @@
    "icon": "data/icons/9/augments/tft9_augment_commander_mediumforge.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_MetabolicAccelerator",
+   "name": "Metabolic Accelerator",
+   "desc": "Your Tactician moves faster and heals 2 Health after a PvP round.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/metabolicaccel2.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_metabolicaccelerator.png"
+  },
+  {
    "apiName": "TFT9_Augment_Commander_Money2",
    "name": "Money Money!",
    "desc": "Gain 16 gold. In 4 turns, gain 16 gold again.",
@@ -5589,6 +5717,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/overcharged-manafont-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_sorcereroverchargedmanafont.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Legend_PandorasItems2",
+   "name": "Pandora's Items II",
+   "desc": "Gain 1 random completed item(s). Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora2.png",
+   "icon": "data/icons/9/augments/tft9_augment_legend_pandorasitems2.png"
   },
   {
    "apiName": "TFT9_Augment_DangerousToGoAlone",
@@ -5631,6 +5767,14 @@
    "icon": "data/icons/9/augments/tft9_augment_piltovertrait.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_PortableForge",
+   "name": "Portable Forge",
+   "desc": "Open an Armory and choose 1 of 2 unique Artifacts crafted by Ornn.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_portableforge.png"
+  },
+  {
    "apiName": "TFT9_Augment_Legend_PumpingUp2",
    "name": "Pumping Up II",
    "desc": "Your units gain 10% Attack Speed. Each round, increase this by 1%. (current Attack Speed: ?%)",
@@ -5645,6 +5789,30 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ravenous-hunter-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_warwickcarry.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ReturnOnInvestment",
+   "name": "Return on Investment",
+   "desc": "After you refresh your shop 20 times, gain a Tactician's Crown (once only).\n\n(Refreshes this game: ?)",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldreserves2.png",
+   "icon": "data/icons/9/augments/tft9_augment_returnoninvestment.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Legend_RichGetRicher",
+   "name": "Rich Get Richer",
+   "desc": "Gain 12 gold. Your maximum interest is increased to 7.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher2.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_richgetricher.png"
+  },
+  {
+   "apiName": "TFT6_Augment_RichGetRicherPlus",
+   "name": "Rich Get Richer+",
+   "desc": "Gain 18 gold. Your maximum interest is increased to 7.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher2.png",
+   "icon": "data/icons/9/augments/tft6_augment_richgetricherplus.png"
   },
   {
    "apiName": "TFT9_Augment_KassadinCarry",
@@ -5671,12 +5839,44 @@
    "icon": "data/icons/9/augments/tft9_augment_commander_rollingfordays2.png"
   },
   {
+   "apiName": "TFT6_Augment_SalvageBin",
+   "name": "Salvage Bin",
+   "desc": "Gain a random completed item now, and a component after 7 player combats. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+   "icon": "data/icons/9/augments/tft6_augment_salvagebin.png"
+  },
+  {
+   "apiName": "TFT8_Augment_SalvageBinPlus",
+   "name": "Salvage Bin+",
+   "desc": "Gain a random completed item now, and a component after 4 player combats. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+   "icon": "data/icons/9/augments/tft8_augment_salvagebinplus.png"
+  },
+  {
+   "apiName": "TFT7_Augment_ScopedWeapons1",
+   "name": "Scoped Weapons",
+   "desc": "Your units that start combat in the back 2 rows gain +2 Attack Range and 15% Attack Speed.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/scopedweapons2.png",
+   "icon": "data/icons/9/augments/tft7_augment_scopedweapons1.png"
+  },
+  {
    "apiName": "TFT9_Augment_ImpromptuInventions",
    "name": "Scrappy Inventions",
    "desc": "At the start of combat, up to 5 components on your champions turn into completed items for the rest of combat. At the start of the next 2 stage(s), gain a component.",
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/impromptu-invention-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_impromptuinventions.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Commander_TeamingUp2",
+   "name": "Seeing Double II",
+   "desc": "Gain 1 completed item(s) made from two of the same component and 10 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker2.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup2.png"
   },
   {
    "apiName": "TFT9_Augment_IoniaSentinelsSpirit",
@@ -5725,6 +5925,14 @@
    "tier": 2,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/shurima_s-legacy-ii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_shurimashurimaslegacy.png"
+  },
+  {
+   "apiName": "TFT9_Augment_SilverTicket",
+   "name": "Silver Ticket",
+   "desc": "Each time your shop is refreshed, you have a 30% chance to gain a free refresh.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket2.png",
+   "icon": "data/icons/9/augments/tft9_augment_silverticket.png"
   },
   {
    "apiName": "TFT9_Augment_SlayerEmblem",
@@ -5887,6 +6095,14 @@
    "icon": "data/icons/9/augments/tft9_augment_noxustotaldomination.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_TradeSector",
+   "name": "Trade Sector",
+   "desc": "Gain a free Shop refresh each round. Gain 2 gold.",
+   "tier": 2,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_tradesector.png"
+  },
+  {
    "apiName": "TFT9_Augment_TopDeckPlus",
    "name": "Training Reward II",
    "desc": "Gain 15 gold and a Lesser Champion Duplicator.",
@@ -5999,6 +6215,14 @@
    "icon": "data/icons/9/augments/tft9_augment_zaunemblem.png"
   },
   {
+   "apiName": "TFT7_Augment_Legend_TomeOfTraits2",
+   "name": "Ancient Archives II",
+   "desc": "Gain 2 Tome of Traits and 5 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ancientarchives3.png",
+   "icon": "data/icons/9/augments/tft7_augment_legend_tomeoftraits2.png"
+  },
+  {
    "apiName": "TFT9_Augment_BalancedBudget3",
    "name": "Balanced Budget III",
    "desc": "At the start of the next 4 rounds, gain 11 gold.",
@@ -6023,6 +6247,14 @@
    "icon": "data/icons/9/augments/tft9_augment_battlereadyiii.png"
   },
   {
+   "apiName": "TFT6_Augment_BinaryAirdrop",
+   "name": "Binary Airdrop",
+   "desc": "Your champions equipped with 2 items temporarily gain a random completed item at the start of combat. Gain 1 random item components.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/binaryairdrop3.png",
+   "icon": "data/icons/9/augments/tft6_augment_binaryairdrop.png"
+  },
+  {
    "apiName": "TFT7_Augment_BirthdayPresents",
    "name": "Birthday Present",
    "desc": "Gain 2 gold and a 2-star champion every time you level up. The champion's tier is your level minus 4 (min: Tier 1).",
@@ -6039,6 +6271,22 @@
    "icon": "data/icons/9/augments/tft9_augment_blindingspeed.png"
   },
   {
+   "apiName": "TFT9_Augment_BruiserEmblem2",
+   "name": "Bruiser Crown",
+   "desc": "Gain a Bruiser Emblem, a Redemption, and a Rek'Sai.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruisersoul3.png",
+   "icon": "data/icons/9/augments/tft9_augment_bruiseremblem2.png"
+  },
+  {
+   "apiName": "TFT6_Augment_Traitless3",
+   "name": "Built Different III",
+   "desc": "Your units with no Traits active gain 270-600 Health and 50-70% Attack Speed (based on current Stage).",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/builtdifferent3.png",
+   "icon": "data/icons/9/augments/tft6_augment_traitless3.png"
+  },
+  {
    "apiName": "TFT9_Augment_BuildingACollectionPlusPlus",
    "name": "Buried Treasures III",
    "desc": "Gain a random item component at the start of the next 5 rounds (including this round).",
@@ -6053,6 +6301,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_bardplaybook3.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ChallengerEmblem2",
+   "name": "Challenger Crown",
+   "desc": "Gain a Challenger Emblem, a Hand of Justice, and a Kalista.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengersoul3.png",
+   "icon": "data/icons/9/augments/tft9_augment_challengeremblem2.png"
   },
   {
    "apiName": "TFT7_Augment_SacrificialPact",
@@ -6127,6 +6383,14 @@
    "icon": "data/icons/9/augments/tft9_augment_onehundredducksizedhorsesplus.png"
   },
   {
+   "apiName": "TFT9_Augment_Commander_FinalAscension",
+   "name": "Final Ascension",
+   "desc": "Your units deal 15% more damage. After 15 seconds, this effect triples.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension3.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_finalascension.png"
+  },
+  {
    "apiName": "TFT9_Augment_FinalReserves",
    "name": "Final Reserves",
    "desc": "The first time you would be eliminated or reduced to 1 Health, instead remain alive. After this effect triggers, at the beginning of your next planning phase gain 80 XP and 40 gold.",
@@ -6151,6 +6415,14 @@
    "icon": "data/icons/9/augments/tft9_augment_giantgrabbag.png"
   },
   {
+   "apiName": "TFT6_Augment_GachaAddict",
+   "name": "Golden Ticket",
+   "desc": "Each time your Shop is refreshed, you have a 50% chance to gain a free refresh.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
+   "icon": "data/icons/9/augments/tft6_augment_gachaaddict.png"
+  },
+  {
    "apiName": "TFT9_Augment_GottaGoFastIII",
    "name": "Gotta Go Fast!!! III",
    "desc": "Your units generate 35% more Mana and move 50% faster.",
@@ -6173,6 +6445,38 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/harmacist-1-2-3-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_harmacist3.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HedgeFund",
+   "name": "Hedge Fund",
+   "desc": "Gain 22 gold. Your maximum interest is increased to 10.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+   "icon": "data/icons/9/augments/tft9_augment_hedgefund.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HedgeFundPlus",
+   "name": "Hedge Fund+",
+   "desc": "Gain 32 gold. Your maximum interest is increased to 10.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+   "icon": "data/icons/9/augments/tft9_augment_hedgefundplus.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HedgeFundPlusPlus",
+   "name": "Hedge Fund++",
+   "desc": "Gain 44 gold. Your maximum interest is increased to 10.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+   "icon": "data/icons/9/augments/tft9_augment_hedgefundplusplus.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ImpenetrableBulwark",
+   "name": "Impenetrable Bulwark",
+   "desc": "Gain a Bramble Vest, a Dragon's Claw, and a Magnetic Remover.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/standbehind3.png",
+   "icon": "data/icons/9/augments/tft9_augment_impenetrablebulwark.png"
   },
   {
    "apiName": "TFT9_Augment_InfernalContract",
@@ -6205,6 +6509,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/it-pays-to-learn-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_itpaystolearniii.png"
+  },
+  {
+   "apiName": "TFT9_Augment_ItemGrabBagPlusPlus",
+   "name": "Item Grab Bag III",
+   "desc": "Gain 2 random completed items and 8 Gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag3.png",
+   "icon": "data/icons/9/augments/tft9_augment_itemgrabbagplusplus.png"
   },
   {
    "apiName": "TFT9_Augment_GreaterJeweledLotus",
@@ -6247,6 +6559,14 @@
    "icon": "data/icons/9/augments/tft9_augment_commander_largeforge.png"
   },
   {
+   "apiName": "TFT6_Augment_Legend_MaxLevel10",
+   "name": "Level Up!",
+   "desc": "When you buy XP, gain an additional 3. Gain 2 immediately. You can now reach level 10.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/levelup3.png",
+   "icon": "data/icons/9/augments/tft6_augment_legend_maxlevel10.png"
+  },
+  {
    "apiName": "TFT7_Augment_Legend_LivingForge",
    "name": "Living Forge",
    "desc": "Gain an Ornn Item Anvil now and after every 10 player combats.",
@@ -6261,6 +6581,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/lucky-gloves-iii.png",
    "icon": "data/icons/9/augments/tft7_augment_luckygloves.png"
+  },
+  {
+   "apiName": "TFT6_Augment_SlowAndSteady",
+   "name": "March of Progress",
+   "desc": "Gain 3 XP now, and bonus XP equal to your level at the start of every player combat round. You can no longer use gold to level up.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/slowandsteady3.png",
+   "icon": "data/icons/9/augments/tft6_augment_slowandsteady.png"
   },
   {
    "apiName": "TFT9_Augment_Commander_LargeForgePlus",
@@ -6301,6 +6629,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/eagle-eye-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_overwhelmingforce.png"
+  },
+  {
+   "apiName": "TFT9_Augment_Legend_PandorasRadiantBox",
+   "name": "Pandora's Items III",
+   "desc": "Gain a random Radiant item. Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
+   "icon": "data/icons/9/augments/tft9_augment_legend_pandorasradiantbox.png"
   },
   {
    "apiName": "TFT9_Augment_PhreakyFriday",
@@ -6367,12 +6703,28 @@
    "icon": "data/icons/9/augments/tft9_augment_commander_rollingfordays3.png"
   },
   {
+   "apiName": "TFT9_Augment_Commander_TeamingUp3",
+   "name": "Seeing Double III",
+   "desc": "Gain 2 completed item(s) made from two of the same component and 4 gold.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker3.png",
+   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup3.png"
+  },
+  {
    "apiName": "TFT9_Augment_ShadowIslesEmblem2",
    "name": "Shadow Isles Crown",
    "desc": "Gain a Shadow Isles Emblem, a Tear of the Goddess, and a Kalista.",
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/shadow-crown-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_shadowislesemblem2.png"
+  },
+  {
+   "apiName": "TFT9_Augment_HighEndSector",
+   "name": "Shopping Spree",
+   "desc": "Gain 1 gold per round. When you level up, gain a number of free shop refreshes equal to your level, which carry over between rounds.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
+   "icon": "data/icons/9/augments/tft9_augment_highendsector.png"
   },
   {
    "apiName": "TFT9_Augment_ShurimaEmblem2",
@@ -6455,6 +6807,14 @@
    "icon": "data/icons/9/augments/tft6_augment_thegoldenegg.png"
   },
   {
+   "apiName": "TFT9_Augment_Legend_TiniestTitan",
+   "name": "Tiniest Titan",
+   "desc": "Your tactician is small and speedy, heals 2 Health after a PVP round, and grants 2 gold per round.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tiniest-titaniii.tft_set9.png",
+   "icon": "data/icons/9/augments/tft9_augment_legend_tiniesttitan.png"
+  },
+  {
    "apiName": "TFT9_Augment_Commander_TinyPower3",
    "name": "Tiny Power III",
    "desc": "Your units gain 16% Attack Damage, Ability Power, and Attack Speed.",
@@ -6477,6 +6837,14 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/transfusion-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_legend_transfusionplusplus.png"
+  },
+  {
+   "apiName": "TFT9_Augment_UnleashedArcana",
+   "name": "Unleashed Arcana",
+   "desc": "Gain a Jeweled Gauntlet, a Rabadon's Deathcap, and a Magnetic Remover.",
+   "tier": 3,
+   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/lifelonglearner3.png",
+   "icon": "data/icons/9/augments/tft9_augment_unleashedarcana.png"
   },
   {
    "apiName": "TFT9_Augment_FinalGrabBagPlusPlus",
@@ -6533,374 +6901,6 @@
    "tier": 3,
    "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/zaun-crown-iii.tft_set9.png",
    "icon": "data/icons/9/augments/tft9_augment_zaunemblem2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_TomeOfTraits1",
-   "name": "Ancient Archives I",
-   "desc": "Gain 1 Tome of Traits and 3 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ancientarchives2.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_tomeoftraits1.png"
-  },
-  {
-   "apiName": "TFT7_Augment_Legend_TomeOfTraits2",
-   "name": "Ancient Archives II",
-   "desc": "Gain 2 Tome of Traits and 5 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ancientarchives3.png",
-   "icon": "data/icons/9/augments/tft7_augment_legend_tomeoftraits2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_Ascension",
-   "name": "Ascension",
-   "desc": "After 15 seconds of combat, your units deal 50% more damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension2.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_ascension.png"
-  },
-  {
-   "apiName": "TFT6_Augment_BinaryAirdrop",
-   "name": "Binary Airdrop",
-   "desc": "Your champions equipped with 2 items temporarily gain a random completed item at the start of combat. Gain 1 random item components.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/binaryairdrop3.png",
-   "icon": "data/icons/9/augments/tft6_augment_binaryairdrop.png"
-  },
-  {
-   "apiName": "TFT9_Augment_BronzeTicket",
-   "name": "Bronze Ticket",
-   "desc": "Every 4 shop refreshes, gain a free refresh.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket1.png",
-   "icon": "data/icons/9/augments/tft9_augment_bronzeticket.png"
-  },
-  {
-   "apiName": "TFT9_Augment_BruiserEmblem",
-   "name": "Bruiser Crest",
-   "desc": "Gain a Bruiser Emblem and a Vi.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruiseremblem2.png",
-   "icon": "data/icons/9/augments/tft9_augment_bruiseremblem.png"
-  },
-  {
-   "apiName": "TFT9_Augment_BruiserEmblem2",
-   "name": "Bruiser Crown",
-   "desc": "Gain a Bruiser Emblem, a Redemption, and a Rek'Sai.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruisersoul3.png",
-   "icon": "data/icons/9/augments/tft9_augment_bruiseremblem2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_BruiserTrait",
-   "name": "Bruiser Heart",
-   "desc": "Your team counts as having 1 additional Bruiser. Gain a Vi.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/bruiserheart1.png",
-   "icon": "data/icons/9/augments/tft9_augment_bruisertrait.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Traitless2",
-   "name": "Built Different II",
-   "desc": "Your units with no Traits active gain 200-425 Health and 40-60% Attack Speed (based on current Stage).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/builtdifferent2.png",
-   "icon": "data/icons/9/augments/tft6_augment_traitless2.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Traitless3",
-   "name": "Built Different III",
-   "desc": "Your units with no Traits active gain 270-600 Health and 50-70% Attack Speed (based on current Stage).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/builtdifferent3.png",
-   "icon": "data/icons/9/augments/tft6_augment_traitless3.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ChallengerEmblem",
-   "name": "Challenger Crest",
-   "desc": "Gain a Challenger Emblem and a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengeremblem2.png",
-   "icon": "data/icons/9/augments/tft9_augment_challengeremblem.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ChallengerEmblem2",
-   "name": "Challenger Crown",
-   "desc": "Gain a Challenger Emblem, a Hand of Justice, and a Kalista.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengersoul3.png",
-   "icon": "data/icons/9/augments/tft9_augment_challengeremblem2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ChallengerTrait",
-   "name": "Challenger Heart",
-   "desc": "Your team counts as having 1 additional Challenger. Gain a Warwick.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/challengerheart1.png",
-   "icon": "data/icons/9/augments/tft9_augment_challengertrait.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_FinalAscension",
-   "name": "Final Ascension",
-   "desc": "Your units deal 15% more damage. After 15 seconds, this effect triples.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension3.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_finalascension.png"
-  },
-  {
-   "apiName": "TFT9_Augment_JustKeepRolling",
-   "name": "Frequent Flier",
-   "desc": "After you refresh your shop 8 times, your refreshes cost 1 for the rest of the game.\n\n(Refreshes this game: ?)",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pirates2.png",
-   "icon": "data/icons/9/augments/tft9_augment_justkeeprolling.png"
-  },
-  {
-   "apiName": "TFT6_Augment_GachaAddict",
-   "name": "Golden Ticket",
-   "desc": "Each time your Shop is refreshed, you have a 50% chance to gain a free refresh.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
-   "icon": "data/icons/9/augments/tft6_augment_gachaaddict.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HedgeFund",
-   "name": "Hedge Fund",
-   "desc": "Gain 22 gold. Your maximum interest is increased to 10.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
-   "icon": "data/icons/9/augments/tft9_augment_hedgefund.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HedgeFundPlus",
-   "name": "Hedge Fund+",
-   "desc": "Gain 32 gold. Your maximum interest is increased to 10.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
-   "icon": "data/icons/9/augments/tft9_augment_hedgefundplus.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HedgeFundPlusPlus",
-   "name": "Hedge Fund++",
-   "desc": "Gain 44 gold. Your maximum interest is increased to 10.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
-   "icon": "data/icons/9/augments/tft9_augment_hedgefundplusplus.png"
-  },
-  {
-   "apiName": "TFT6_Augment_HyperRoll",
-   "name": "Hustler",
-   "desc": "You earn no interest, but gain 3 gold at the start of every player combat round.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
-   "icon": "data/icons/9/augments/tft6_augment_hyperroll.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ImpenetrableBulwark",
-   "name": "Impenetrable Bulwark",
-   "desc": "Gain a Bramble Vest, a Dragon's Claw, and a Magnetic Remover.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/standbehind3.png",
-   "icon": "data/icons/9/augments/tft9_augment_impenetrablebulwark.png"
-  },
-  {
-   "apiName": "TFT6_Augment_ItemGrabBag1",
-   "name": "Item Grab Bag I",
-   "desc": "Gain 1 random completed item.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
-   "icon": "data/icons/9/augments/tft6_augment_itemgrabbag1.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ItemGrabBagPlus",
-   "name": "Item Grab Bag II",
-   "desc": "Gain a random completed item, a random component, and 5 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag2.png",
-   "icon": "data/icons/9/augments/tft9_augment_itemgrabbagplus.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ItemGrabBagPlusPlus",
-   "name": "Item Grab Bag III",
-   "desc": "Gain 2 random completed items and 8 Gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag3.png",
-   "icon": "data/icons/9/augments/tft9_augment_itemgrabbagplusplus.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_MaxLevel10",
-   "name": "Level Up!",
-   "desc": "When you buy XP, gain an additional 3. Gain 2 immediately. You can now reach level 10.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/levelup3.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_maxlevel10.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SlowAndSteady",
-   "name": "March of Progress",
-   "desc": "Gain 3 XP now, and bonus XP equal to your level at the start of every player combat round. You can no longer use gold to level up.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/slowandsteady3.png",
-   "icon": "data/icons/9/augments/tft6_augment_slowandsteady.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_MetabolicAccelerator",
-   "name": "Metabolic Accelerator",
-   "desc": "Your Tactician moves faster and heals 2 Health after a PvP round.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/metabolicaccel2.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_metabolicaccelerator.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_PandorasItems",
-   "name": "Pandora's Items",
-   "desc": "Gain 1 random item component(s). Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora1.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_pandorasitems.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Legend_PandorasItems2",
-   "name": "Pandora's Items II",
-   "desc": "Gain 1 random completed item(s). Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora2.png",
-   "icon": "data/icons/9/augments/tft9_augment_legend_pandorasitems2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Legend_PandorasRadiantBox",
-   "name": "Pandora's Items III",
-   "desc": "Gain a random Radiant item. Round start: items on your bench are randomized (excluding Tactician's Crown, Spatula, and consumables).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
-   "icon": "data/icons/9/augments/tft9_augment_legend_pandorasradiantbox.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_PartialAscension",
-   "name": "Partial Ascension",
-   "desc": "After 15 seconds of combat, your units deal 30% more damage.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/ascension1.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_partialascension.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_PortableForge",
-   "name": "Portable Forge",
-   "desc": "Open an Armory and choose 1 of 2 unique Artifacts crafted by Ornn.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_portableforge.png"
-  },
-  {
-   "apiName": "TFT9_Augment_ReturnOnInvestment",
-   "name": "Return on Investment",
-   "desc": "After you refresh your shop 20 times, gain a Tactician's Crown (once only).\n\n(Refreshes this game: ?)",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldreserves2.png",
-   "icon": "data/icons/9/augments/tft9_augment_returnoninvestment.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_RichGetRicher",
-   "name": "Rich Get Richer",
-   "desc": "Gain 12 gold. Your maximum interest is increased to 7.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher2.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_richgetricher.png"
-  },
-  {
-   "apiName": "TFT6_Augment_RichGetRicherPlus",
-   "name": "Rich Get Richer+",
-   "desc": "Gain 18 gold. Your maximum interest is increased to 7.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/richgetricher2.png",
-   "icon": "data/icons/9/augments/tft6_augment_richgetricherplus.png"
-  },
-  {
-   "apiName": "TFT6_Augment_SalvageBin",
-   "name": "Salvage Bin",
-   "desc": "Gain a random completed item now, and a component after 7 player combats. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
-   "icon": "data/icons/9/augments/tft6_augment_salvagebin.png"
-  },
-  {
-   "apiName": "TFT8_Augment_SalvageBinPlus",
-   "name": "Salvage Bin+",
-   "desc": "Gain a random completed item now, and a component after 4 player combats. Selling champions breaks apart their full items into components (excluding Tactician's Crown).",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
-   "icon": "data/icons/9/augments/tft8_augment_salvagebinplus.png"
-  },
-  {
-   "apiName": "TFT7_Augment_ScopedWeapons1",
-   "name": "Scoped Weapons",
-   "desc": "Your units that start combat in the back 2 rows gain +2 Attack Range and 15% Attack Speed.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/scopedweapons2.png",
-   "icon": "data/icons/9/augments/tft7_augment_scopedweapons1.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_TeamingUp1",
-   "name": "Seeing Double I",
-   "desc": "Gain 1 completed item(s) made from two of the same component and 2 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker1.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup1.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_TeamingUp2",
-   "name": "Seeing Double II",
-   "desc": "Gain 1 completed item(s) made from two of the same component and 10 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker2.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup2.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Commander_TeamingUp3",
-   "name": "Seeing Double III",
-   "desc": "Gain 2 completed item(s) made from two of the same component and 4 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tinker3.png",
-   "icon": "data/icons/9/augments/tft9_augment_commander_teamingup3.png"
-  },
-  {
-   "apiName": "TFT9_Augment_HighEndSector",
-   "name": "Shopping Spree",
-   "desc": "Gain 1 gold per round. When you level up, gain a number of free shop refreshes equal to your level, which carry over between rounds.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
-   "icon": "data/icons/9/augments/tft9_augment_highendsector.png"
-  },
-  {
-   "apiName": "TFT9_Augment_SilverTicket",
-   "name": "Silver Ticket",
-   "desc": "Each time your shop is refreshed, you have a 30% chance to gain a free refresh.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/goldenticket2.png",
-   "icon": "data/icons/9/augments/tft9_augment_silverticket.png"
-  },
-  {
-   "apiName": "TFT9_Augment_Legend_TiniestTitan",
-   "name": "Tiniest Titan",
-   "desc": "Your tactician is small and speedy, heals 2 Health after a PVP round, and grants 2 gold per round.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/tiniest-titaniii.tft_set9.png",
-   "icon": "data/icons/9/augments/tft9_augment_legend_tiniesttitan.png"
-  },
-  {
-   "apiName": "TFT6_Augment_Legend_TradeSector",
-   "name": "Trade Sector",
-   "desc": "Gain a free Shop refresh each round. Gain 2 gold.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
-   "icon": "data/icons/9/augments/tft6_augment_legend_tradesector.png"
-  },
-  {
-   "apiName": "TFT9_Augment_UnleashedArcana",
-   "name": "Unleashed Arcana",
-   "desc": "Gain a Jeweled Gauntlet, a Rabadon's Deathcap, and a Magnetic Remover.",
-   "tier": null,
-   "iconSource": "https://raw.communitydragon.org/13.17/game/assets/maps/tft/icons/augments/hexcore/lifelonglearner3.png",
-   "icon": "data/icons/9/augments/tft9_augment_unleashedarcana.png"
   }
  ],
  "source": {

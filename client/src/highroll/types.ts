@@ -9,5 +9,5 @@ export interface HighrollIndex {
   traits: { name: string; icon: string | null; icons?: SetIcons; sets: string[] }[]
   /** `components`: everything it has been built with in any set */
   items: { name: string; icon: string | null; icons?: SetIcons; components: string[]; sets: string[] }[]
-  augments: { name: string; icon: string | null; icons?: SetIcons; tiers: Record<string, number>; sets: string[] }[]
+  augments: { name: string; icon: string | null; icons?: SetIcons; tiers: Record<string, number[]>; sets: string[] }[]
 }

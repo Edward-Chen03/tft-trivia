@@ -100,6 +100,8 @@ SETS = [
     {
         'id': '11', 'set': 11, 'name': 'Inkborn Fables', 'released': '2024-03', 'accent': '#d94f3d',
         'patch': '14.14', 'mutator': 'TFTSet11',
+        # A real trait, but its champions are picked at random each game, so the data lists none.
+        'extraTraits': ['Exalted'],
         'mechanic': {'name': 'Encounters', 'desc': 'A champion may appear at the start of the game with an Encounter that changes the rules for that game.'},
     },
     {
