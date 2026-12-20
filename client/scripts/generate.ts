@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { daysBetween } from '../src/daily/date'
 import type { SetData, SetSummary } from '../src/data/types'
 import { buildDaily, type Clue, type DailyPuzzles } from '../src/daily/puzzles'
 import type { HighrollContent } from '../src/highroll/engine'
@@ -58,8 +59,17 @@ export async function generateTftordle(date: string, seed: string = randomUUID()
   return { ...daily, puzzles }
 }
 
-export function generateHighroll(date: string, seed: string = randomUUID()): HighrollContent {
+/** A Highroll prompt isn't asked again within this many days. */
+export const FRESH_DAYS = 30
+
+/** Prompts of the days around `date`, which it shouldn't repeat. `asked`: prompt texts by date. */
+export function promptsNear(date: string, asked: ReadonlyMap<string, string[]>): string[] {
+  return [...asked].flatMap(([day, texts]) => (day !== date && Math.abs(daysBetween(day, date)) <= FRESH_DAYS ? texts : []))
+}
+
+/** `recent`: prompts it shouldn't ask, from promptsNear */
+export function generateHighroll(date: string, seed: string = randomUUID(), recent: string[] = []): HighrollContent {
   const index = readJson<HighrollIndex>('data/highroll.json')
-  const day = buildHighroll(date, index, seed)
+  const day = buildHighroll(date, index, seed, recent)
   return { ...day, pools: namePools(index, day) }
 }

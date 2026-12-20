@@ -9,7 +9,6 @@ import type { HighrollIndex } from '../src/highroll/types'
 import { distance, match, squash } from '../src/highroll/match'
 import {
   buildHighroll,
-  buildSetHighroll,
   judge,
   namePools,
   PROMPTS_PER_DAY,
@@ -19,6 +18,9 @@ import {
   TIER_INFO,
   type HighrollPrompt,
 } from '../src/highroll/prompts'
+import { FRESH_DAYS, generateHighroll, promptsNear } from '../scripts/generate'
+import { SEEN_LIMIT } from '../src/explore/seen'
+import { buildSetHighroll, setFamilies } from '../src/highroll/setPrompts'
 
 const index = JSON.parse(
   readFileSync(fileURLToPath(new URL('../public/data/highroll.json', import.meta.url)), 'utf-8'),
@@ -45,9 +47,13 @@ describe('unlimited prompts for one set', () => {
       for (const p of prompts) {
         expect(p.text).toContain(`Set ${id} (`)
         expect(p.answers.length, p.text).toBeGreaterThanOrEqual(5)
-        const component = p.text.match(/built with an? (.+?)(?: in any set)?, other than emblems$/)?.[1]
-        if (!component) continue
-        for (const a of p.answers) expect(recipes.get(squash(a.name)), `${p.text}: ${a.name}`).toContain(component)
+        const built = p.text.match(/built with (.+), other than emblems$/)?.[1]
+        if (!built) continue
+        const components = built.split(' or ').map((c) => c.replace(/^an? /, ''))
+        for (const a of p.answers) {
+          const recipe = recipes.get(squash(a.name))
+          expect(components.some((c) => recipe?.includes(c)), `${p.text}: ${a.name}`).toBe(true)
+        }
       }
     }
   })
@@ -71,6 +77,23 @@ describe('unlimited prompts for one set', () => {
       }
     }
     expect(seen.size).toBeGreaterThan(30)
+  })
+
+  it.each(index.sets.map((s) => s.id))('Set %s has plenty to ask, and nothing comes back for 5 rounds', (id) => {
+    const set = readSet(id)
+    const texts = setFamilies(index, set).flatMap((f) => f.prompts.map((p) => p.text))
+    expect(new Set(texts).size).toBe(texts.length)
+    expect(texts.length).toBeGreaterThan(150)
+    for (let player = 0; player < 5; player++) {
+      const played: string[] = []
+      for (let round = 0; round < 15; round++) {
+        const { prompts } = buildSetHighroll('2026-12-18', index, set, `${player}:${round}`, played.slice(-SEEN_LIMIT))
+        const lately = played.slice(-5 * PROMPTS_PER_DAY)
+        for (const p of prompts) expect(lately, `round ${round}`).not.toContain(p.text)
+        expect(prompts.map((p) => p.kind)).toEqual(expect.arrayContaining(['champion', 'item', 'trait']))
+        played.push(...prompts.map((p) => p.text))
+      }
+    }
   })
 
   it('refuses a set whose champions and traits are missing', () => {
@@ -113,10 +136,12 @@ describe('daily prompts', () => {
     }
     const asked = new Set<string>()
     for (const p of year.flatMap((d) => d.prompts)) {
-      const component = p.text.match(/built with an? (.+?)(?: in any set)?, other than emblems$/)?.[1]
-      if (!component || asked.has(component)) continue
-      asked.add(component)
-      expect(new Set(p.answers.map((a) => squash(a.name))), p.text).toEqual(everBuilt.get(squash(component)))
+      const built = p.text.match(/built with (.+) in any set, other than emblems$/)?.[1]
+      if (!built || asked.has(built)) continue
+      const components = built.split(' or ').map((c) => c.replace(/^an? /, ''))
+      for (const name of [built, ...components]) asked.add(name)
+      const expected = new Set(components.flatMap((c) => [...everBuilt.get(squash(c))!]))
+      expect(new Set(p.answers.map((a) => squash(a.name))), p.text).toEqual(expected)
     }
     expect(asked).toContain('B.F. Sword')
   })
@@ -125,6 +150,28 @@ describe('daily prompts', () => {
     for (const day of year) {
       expect(day.prompts, day.date).toHaveLength(PROMPTS_PER_DAY)
       expect(new Set(day.prompts.map((p) => p.text)).size, day.date).toBe(PROMPTS_PER_DAY)
+    }
+  })
+
+  it(`doesn't ask anything again within ${FRESH_DAYS} days`, () => {
+    const asked = new Map<string, string[]>()
+    for (let i = 0; i < 200; i++) {
+      const date = addDays(LAUNCH_DATE, i)
+      const near = promptsNear(date, asked)
+      expect(near).toHaveLength(Math.min(i, FRESH_DAYS) * PROMPTS_PER_DAY)
+      const texts = generateHighroll(date, `${i}`, near).prompts.map((p) => p.text)
+      for (const t of texts) expect(near, date).not.toContain(t)
+      asked.set(date, texts)
+    }
+  })
+
+  it("doesn't repeat itself over 10 unlimited rounds of all sets", () => {
+    let seen: string[] = []
+    for (let round = 0; round < 200; round++) {
+      const texts = buildHighroll('2026-12-18', index, `${round}`, seen).prompts.map((p) => p.text)
+      expect(texts).toHaveLength(PROMPTS_PER_DAY)
+      for (const t of texts) expect(seen, `round ${round}`).not.toContain(t)
+      seen = [...seen, ...texts].slice(-SEEN_LIMIT)
     }
   })
 

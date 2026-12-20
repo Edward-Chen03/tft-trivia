@@ -5,7 +5,9 @@ import { dateKey } from '../daily/date'
 import { buildDaily, buildSetPuzzles } from '../daily/puzzles'
 import type { GameId } from '../game/play'
 import { fetchHighrollIndex } from '../highroll/data'
-import { buildHighroll, buildSetHighroll, namePools } from '../highroll/prompts'
+import { buildHighroll, namePools } from '../highroll/prompts'
+import { buildSetHighroll } from '../highroll/setPrompts'
+import { addSeen, seenPrompts } from './seen'
 
 export type ExploreMode = 'trivia' | GameId
 
@@ -19,7 +21,11 @@ export async function buildRound(game: GameId, selection: SetSelection): Promise
     return { date, number: 0, puzzles: buildSetPuzzles(await fetchSet(selection), sets, seed) }
   }
   const index = await fetchHighrollIndex()
+  const seen = seenPrompts(selection)
   const day =
-    selection === 'all' ? buildHighroll(date, index, seed) : buildSetHighroll(date, index, await fetchSet(selection), seed)
+    selection === 'all'
+      ? buildHighroll(date, index, seed, seen)
+      : buildSetHighroll(date, index, await fetchSet(selection), seed, seen)
+  addSeen(selection, day.prompts.map((p) => p.text))
   return { ...day, pools: namePools(index, day) }
 }
