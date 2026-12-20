@@ -464,7 +464,7 @@ function Results({ kicker, view, score, note, children }: ResultsProps) {
   )
 }
 
-/** A prompt and the player's answer. Click it to see every valid answer, rarest first. */
+/** A prompt and the player's answer. Click it to see every valid answer, most common first. */
 function ResultRow({ outcome }: { outcome: PromptOutcome }) {
   const { text, answer, answers, points } = outcome
   const row = (
@@ -489,7 +489,7 @@ function ResultRow({ outcome }: { outcome: PromptOutcome }) {
       <details>
         <summary className="hr-results__row">{row}</summary>
         <ul className="hr-results__answers">
-          {[...answers].reverse().map((a) => (
+          {answers.map((a) => (
             <li key={a.name}>
               <AnswerChip answer={a} mine={a.name === answer?.name} />
             </li>
