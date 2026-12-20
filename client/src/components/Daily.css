@@ -154,16 +154,6 @@
   font-weight: 800;
 }
 
-.puzzle__set {
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
-  border-radius: 999px;
-}
-
 .puzzle__count {
   margin-left: auto;
   font-size: 0.85rem;
@@ -172,7 +162,126 @@
 }
 
 .puzzle__prompt {
-  margin: 0.6rem 0 1.1rem;
+  margin: 0.9rem 0 1.1rem;
+  color: var(--text-muted);
+}
+
+/* Which set the puzzle is about */
+.puzzle__set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg));
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.puzzle__set-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+}
+
+.puzzle__set-id {
+  padding: 0.1rem 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--bg);
+  background: var(--gold-bright);
+  border-radius: 8px;
+}
+
+.puzzle__set-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold-bright);
+}
+
+.puzzle__set .btn-secondary {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- reference sheet */
+
+.sheet {
+  max-height: 22rem;
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.sheet:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sheet__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.sheet__group {
+  margin-top: 0.8rem;
+}
+
+.sheet__title {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.sheet__title small {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sheet__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.sheet__list img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.sheet__name {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.sheet__detail {
+  display: block;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 

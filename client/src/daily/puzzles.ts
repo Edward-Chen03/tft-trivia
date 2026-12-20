@@ -412,7 +412,7 @@ const iconPuzzle: Builder = (set, rng, { summary }) => {
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-function releasedLabel(released: string): string {
+export function releasedLabel(released: string): string {
   const [y, m] = released.split('-').map(Number)
   return m ? `${MONTHS[m - 1].slice(0, 3)} ${y}` : String(y)
 }

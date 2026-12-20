@@ -28,6 +28,7 @@ import {
   shareText,
   type DailyPuzzles,
 } from '../src/daily/puzzles'
+import { buildSetSheet, buildSheet, parseSetLabel } from '../src/daily/sheet'
 import { createStore } from '../src/daily/storage'
 import { statsFrom } from '../src/game/stats'
 
@@ -282,5 +283,32 @@ describe('storage', () => {
 
   it('ignores unfinished days', () => {
     expect(statsFrom([{ date: '2027-01-01', score: null, ranked: true }], '2027-01-01').played).toBe(0)
+  })
+})
+
+describe('reference sheet', () => {
+  it('places every guessable option, for every set and kind of puzzle', async () => {
+    const rounds = await Promise.all(summaries.map(async (s) => buildSetPuzzles(await load(s.id), summaries, 'sheet')))
+    const daily = await buildDaily(LAUNCH_DATE, summaries, load) // has the "which set" puzzle
+    for (const p of [...rounds.flat(), ...daily.puzzles]) {
+      const setId = p.setLabel ? parseSetLabel(p.setLabel)!.id : null
+      expect(setId).toBe(p.setId)
+      const groups = setId ? buildSheet(p.kind, p.options, await load(setId)) : buildSetSheet(p.options, summaries)
+      const labels = groups.flatMap((g) => g.entries.map((e) => e.label))
+      expect(labels.sort()).toEqual(p.options.map((o) => o.label).sort())
+      expect(groups.map((g) => g.title)).not.toContain('Other')
+      const factsOf = new Map(p.options.map((o) => [o.label, o.facts]))
+      for (const entry of groups.flatMap((g) => g.entries)) {
+        const facts = factsOf.get(entry.label)
+        if (facts?.units != null) expect(parseInt(entry.detail!)).toBe(facts.units)
+        if (facts?.traits) expect(entry.detail).toBe(facts.traits.join(' · '))
+        if (p.kind === 'set') expect(entry.detail).toBeTruthy()
+      }
+    }
+  })
+
+  it('falls back to a plain list without the set data', () => {
+    const options = [{ label: 'Annie', image: null }]
+    expect(buildSheet('champion', options, null)).toEqual([{ title: null, entries: options }])
   })
 })

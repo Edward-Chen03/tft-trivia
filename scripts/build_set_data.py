@@ -285,7 +285,8 @@ def item_category(api: str, name: str, comp: list[str], all_components: set[str]
     if 'shimmerscale' in a:
         return 'shimmerscale'
     # Set 6's mercenary loot ("JACKPOT") and two grab bags have "Spatula" or "Emblem" in their ids too.
-    if ('spatula' in a or 'emblem' in a or name.endswith('Emblem')) and not re.search('merc|tomeoftraits|sentinelswarm', a):
+    # Set 4.5's Spirit of the Dragon isn't named an emblem, so like the other trait items of its time it's a combined one.
+    if ('spatula' in a or 'emblem' in a or name.endswith('Emblem')) and not re.search('merc|tomeoftraits|sentinelswarm|dragonsoul', a):
         return 'emblem'
     if len(comp) == 2 and all(is_component(c, all_components) for c in comp):
         return 'combined'

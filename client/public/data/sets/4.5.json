@@ -3023,6 +3023,19 @@
    "icon": "data/icons/4_5/items/legacy_spear_of_shojin_14.png"
   },
   {
+   "apiName": "Legacy_spirit_of_the_dragon_38",
+   "name": "Spirit of the Dragon",
+   "desc": "The holder gains the Dragonsoul trait.\n\n[Unique - Only One Per Champion]",
+   "category": "combined",
+   "composition": [
+    "Needlessly Large Rod",
+    "Spatula"
+   ],
+   "unique": true,
+   "iconSource": "https://raw.communitydragon.org/11.8/game/assets/maps/particles/tft/tft4_item_dragonsoulspatula.tft_set4_act2.png",
+   "icon": "data/icons/4_5/items/legacy_spirit_of_the_dragon_38.png"
+  },
+  {
    "apiName": "Legacy_statikk_shiv_24",
    "name": "Statikk Shiv",
    "desc": "Every third Basic Attack from the wearer unleashes a chain lightning, dealing 65 magic damage to 4 enemies.\n\nThe lightning can critically strike, dealing bonus damage and reducing the target's Magic Resist by 60% for 6 seconds.",
@@ -3190,19 +3203,6 @@
    "unique": false,
    "iconSource": "https://raw.communitydragon.org/11.8/game/assets/maps/particles/tft/tft_item_zzrot_portal.png",
    "icon": "data/icons/4_5/items/legacy_zz_rot_portal_27.png"
-  },
-  {
-   "apiName": "Legacy_spirit_of_the_dragon_38",
-   "name": "Spirit of the Dragon",
-   "desc": "The holder gains the Dragonsoul trait.\n\n[Unique - Only One Per Champion]",
-   "category": "emblem",
-   "composition": [
-    "Needlessly Large Rod",
-    "Spatula"
-   ],
-   "unique": true,
-   "iconSource": "https://raw.communitydragon.org/11.8/game/assets/maps/particles/tft/tft4_item_dragonsoulspatula.tft_set4_act2.png",
-   "icon": "data/icons/4_5/items/legacy_spirit_of_the_dragon_38.png"
   },
   {
    "apiName": "Legacy_anima_visage_9001",

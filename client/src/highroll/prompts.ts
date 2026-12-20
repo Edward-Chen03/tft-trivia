@@ -56,6 +56,9 @@ export interface HighrollDay {
 
 // --------------------------------------------------------------------------- helpers
 
+/** Ends every item prompt. The prompt screen shows it as a note instead (notes.ts). */
+export const EMBLEM_RULE = ', other than emblems'
+
 export const setLabel = (s: { id: string; name: string }) => `Set ${s.id} (${s.name})`
 
 export interface Candidate {
@@ -194,7 +197,7 @@ const itemWithComponent: Template = (index, rng) => {
   if (items.length < 6) return null
   return {
     kind: 'item',
-    text: `Name a combined item built with ${component.endsWith('Gloves') ? component : withArticle(component)} in any set, other than emblems`,
+    text: `Name a combined item built with ${component.endsWith('Gloves') ? component : withArticle(component)} in any set${EMBLEM_RULE}`,
     candidates: items.map((i) => ({ name: i.name, image: i.icon, appearances: i.sets.length })),
   }
 }
@@ -207,7 +210,7 @@ const itemWithEither: Template = (index, rng) => {
   const [a, b] = pair.map((c) => (c.endsWith('Gloves') ? c : withArticle(c)))
   return {
     kind: 'item',
-    text: `Name a combined item built with ${a} or ${b} in any set, other than emblems`,
+    text: `Name a combined item built with ${a} or ${b} in any set${EMBLEM_RULE}`,
     candidates: index.items
       .filter((i) => pair.some((c) => i.components.includes(c)))
       .map((i) => ({ name: i.name, image: i.icon, appearances: i.sets.length })),

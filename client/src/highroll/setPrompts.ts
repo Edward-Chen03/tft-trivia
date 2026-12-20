@@ -4,6 +4,7 @@ import type { SetData } from '../data/types'
 import { squash } from './match'
 import {
   champCandidate,
+  EMBLEM_RULE,
   iconIn,
   scoreAnswers,
   setLabel,
@@ -165,7 +166,7 @@ export function setFamilies(index: HighrollIndex, set: SetData): Family[] {
   )
   const items = index.items.filter((i) => recipes.has(squash(i.name)))
   const itemPrompt = (text: string, fits: (name: string, recipe: string[]) => boolean): SetPrompt => ({
-    text: `${text}, other than emblems`,
+    text: `${text}${EMBLEM_RULE}`,
     candidates: items
       .filter((i) => fits(i.name, recipes.get(squash(i.name))!))
       .map((i) => ({ name: i.name, image: iconIn(i, id), appearances: i.sets.length })),

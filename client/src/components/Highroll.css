@@ -1,11 +1,11 @@
 /* Rarity tiers use TFT's champion-cost colours: 1-cost grey, 3-cost blue, 4-cost purple, 5-cost gold and 7-cost prismatic. */
 .hr {
-  --tier-1: #9aa1ad;
-  --tier-3: #3d8ee6;
-  --tier-4: #b65ce6;
-  --tier-5: #f0b43c;
-  --tier-7: #f3a6f0;
-  --prismatic: linear-gradient(120deg, #ff8ad8, #c9a2ff 30%, #7fe9ff 60%, #ffe58a);
+  --tier-1: #8b919c;
+  --tier-3: #2b90ff;
+  --tier-4: #b14dff;
+  --tier-5: #ffb81c;
+  --tier-7: #ff9df0;
+  --prismatic: linear-gradient(120deg, #ff5fc8, #b98aff 30%, #4fe3ff 60%, #ffe066);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) 210px;
@@ -108,9 +108,32 @@
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--tier);
-  background: color-mix(in srgb, var(--tier) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tier) 55%, transparent);
+  background: color-mix(in srgb, var(--tier) 22%, var(--bg));
+  border: 2px solid var(--tier);
   border-radius: 999px;
+}
+
+/* Rarer borders glow more, and Prismatic's is a rainbow. */
+:is(.hr-tier, .hr-chip).hr-tier--1 {
+  background: var(--bg);
+}
+
+:is(.hr-tier, .hr-chip).hr-tier--4 {
+  box-shadow: 0 0 7px color-mix(in srgb, var(--tier) 55%, transparent);
+}
+
+:is(.hr-tier, .hr-chip).hr-tier--5 {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tier) 70%, transparent);
+}
+
+:is(.hr-tier, .hr-chip).hr-tier--7 {
+  background:
+    linear-gradient(#2b1838, #2b1838) padding-box,
+    var(--prismatic) border-box;
+  border-color: transparent;
+  box-shadow:
+    -3px 0 12px rgb(255 95 200 / 0.6),
+    3px 0 12px rgb(79 227 255 / 0.6);
 }
 
 .hr-more {
@@ -201,6 +224,12 @@
   margin: 0 0 1.5rem;
   font-size: clamp(1.4rem, 3.5vw, 2rem);
   line-height: 1.25;
+}
+
+.hr-card__note {
+  margin: -1rem 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 .hr-card__prompt--small {
@@ -329,10 +358,10 @@
 
 .hr-burst__hex {
   position: relative;
-  width: 144px;
-  height: 160px;
-  padding: 5px;
-  background: var(--frame, linear-gradient(160deg, color-mix(in srgb, var(--tier) 55%, white), var(--tier) 50%, color-mix(in srgb, var(--tier) 55%, black)));
+  width: 154px;
+  height: 171px;
+  padding: 10px;
+  background: var(--frame, linear-gradient(160deg, color-mix(in srgb, var(--tier) 65%, white), var(--tier) 40%, color-mix(in srgb, var(--tier) 75%, black)));
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
@@ -541,8 +570,8 @@
   padding: 0.2rem 0.6rem 0.2rem 0.25rem;
   font-size: 0.85rem;
   font-weight: 700;
-  background: color-mix(in srgb, var(--tier) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tier) 60%, transparent);
+  background: color-mix(in srgb, var(--tier) 22%, var(--bg));
+  border: 2px solid var(--tier);
   border-radius: 999px;
 }
 
@@ -562,7 +591,7 @@
 
 .hr-chip--mine {
   outline: 2px solid var(--text);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 /* ---------------------------------------------------------------- results */

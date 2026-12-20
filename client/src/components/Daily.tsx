@@ -5,10 +5,12 @@ import { formatDateKey, puzzleNumber } from '../daily/date'
 import type { ChoiceView, PuzzleView as Puzzle, TftordleView } from '../daily/engine'
 import { useCountdown, useToday } from '../daily/hooks'
 import { KIND_INFO, MAX_GUESSES, shareText, type Clue } from '../daily/puzzles'
+import { parseSetLabel } from '../daily/sheet'
 import { statsFrom, type DayResult } from '../game/stats'
 import { norm } from '../quiz/generators'
 import { GameIcon } from './GameIcon'
 import { PlayerNote } from './PlayerNote'
+import { ReferenceSheet } from './ReferenceSheet'
 import './Daily.css'
 
 interface DailyProps {
@@ -174,6 +176,8 @@ interface PuzzleViewProps {
 
 function PuzzleView({ puzzle, number, total, busy, onGuess, onNext, isLastOpen }: PuzzleViewProps) {
   const { status, guesses, clues, reveal } = puzzle
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const set = puzzle.setLabel ? parseSetLabel(puzzle.setLabel) : null
   // Zoom stages replace each other in one picture; other clues stack up in a list.
   const zoomStage = clues.filter((c) => c.zoom).at(-1)
   const listed = zoomStage ? 0 : puzzle.clueCount
@@ -184,11 +188,34 @@ function PuzzleView({ puzzle, number, total, busy, onGuess, onNext, isLastOpen }
         <span className="puzzle__kind">
           <GameIcon name={iconFor(puzzle.kind)} /> {KIND_INFO[puzzle.kind].title} · {number}/{total}
         </span>
-        {puzzle.setLabel && <span className="puzzle__set">{puzzle.setLabel}</span>}
         <span className="puzzle__count">
           Guess {Math.min(guesses.length + (status.done ? 0 : 1), MAX_GUESSES)} of {MAX_GUESSES}
         </span>
       </div>
+
+      <div className="puzzle__set">
+        <p className="puzzle__set-text">
+          {set ? (
+            <>
+              <span className="puzzle__set-id">Set {set.id}</span>
+              <strong className="puzzle__set-name">{set.name}</strong>
+            </>
+          ) : (
+            <strong className="puzzle__set-name">{puzzle.setLabel ?? 'Mystery set'}</strong>
+          )}
+        </p>
+        <button
+          type="button"
+          className="btn-secondary"
+          aria-expanded={sheetOpen}
+          aria-controls="reference-sheet"
+          onClick={() => setSheetOpen(!sheetOpen)}
+        >
+          {sheetOpen ? 'Hide reference sheet' : 'Reference sheet'}
+        </button>
+      </div>
+      {sheetOpen && <ReferenceSheet id="reference-sheet" puzzle={puzzle} setId={set?.id ?? null} />}
+
       <p className="puzzle__prompt">{puzzle.prompt}</p>
 
       {zoomStage && (

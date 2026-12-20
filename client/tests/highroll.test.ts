@@ -19,6 +19,7 @@ import {
   type HighrollPrompt,
 } from '../src/highroll/prompts'
 import { FRESH_DAYS, generateHighroll, promptsNear } from '../scripts/generate'
+import { withNote } from '../src/highroll/notes'
 import { SEEN_LIMIT } from '../src/explore/seen'
 import { buildSetHighroll, setFamilies } from '../src/highroll/setPrompts'
 
@@ -124,6 +125,36 @@ describe('what the index knows', () => {
     expect(trait('Avatar')).toContain('2') // only on 7-cost Lux
     expect(index.items.find((i) => i.name === 'Shroud of Stillness')?.sets).toContain('4')
     expect(index.augments.find((a) => a.name === 'Portable Forge')?.tiers['11']).toEqual([2])
+  })
+})
+
+describe('notes', () => {
+  it('says what item prompts leave out, and is right about it', () => {
+    const items = year.flatMap((d) => d.prompts).filter((p) => p.kind === 'item')
+    expect(items.length).toBeGreaterThan(0)
+    for (const p of items) {
+      const { text, note } = withNote(p.kind, p.text)
+      expect(text).not.toContain('emblems')
+      expect(note).toContain('Excludes emblems')
+      for (const a of p.answers) expect(a.name).not.toMatch(/emblem/i)
+    }
+    // The other way round: everything left out as an emblem says so in its name.
+    for (const s of index.sets) {
+      for (const i of readSet(s.id).items) {
+        if (i.category === 'emblem' && i.composition.length === 2) expect(i.name, `Set ${s.id}`).toMatch(/emblem/i)
+      }
+    }
+  })
+
+  it('names the champion a shared-trait prompt leaves out', () => {
+    expect(withNote('champion', "Name a champion who shares a trait with Kai'Sa in Set 9 (Runeterra Reforged)").note).toBe("Excludes Kai'Sa.")
+    expect(withNote('champion', 'Name a champion whose name starts with "K"').note).toBeNull()
+  })
+
+  it('accepts traits that only one champion has', () => {
+    const { id } = index.sets.find((s) => s.id === '9.5')!
+    const only = index.traits.filter((t) => t.sets.includes(id) && index.champions.filter((c) => c.sets[id]?.t.includes(t.name)).length === 1)
+    expect(only.length).toBeGreaterThan(0)
   })
 })
 

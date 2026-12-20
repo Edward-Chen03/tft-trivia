@@ -5,7 +5,8 @@ import { formatDateKey, puzzleNumber } from '../daily/date'
 import { useCountdown, useToday } from '../daily/hooks'
 import { statsFrom, type DayResult } from '../game/stats'
 import type { HighrollView, PromptOutcome } from '../highroll/engine'
-import { RANKS, rankFor, SECONDS_PER_PROMPT, shareHighroll, TIER_INFO, TIERS, type Answer, type Tier } from '../highroll/prompts'
+import { withNote } from '../highroll/notes'
+import { RANKS, rankFor, SECONDS_PER_PROMPT, shareHighroll, TIER_INFO, TIERS, type Answer, type EntityKind, type Tier } from '../highroll/prompts'
 import { GameIcon } from './GameIcon'
 import { PlayerNote } from './PlayerNote'
 import './Highroll.css'
@@ -186,7 +187,7 @@ function MoreGames({ onTftordle, onExplore }: { onTftordle: () => void; onExplor
 
 interface PromptViewProps {
   prompt: string
-  kind: string
+  kind: EntityKind
   number: number
   total: number
   /** When the timer runs out, on this device's clock */
@@ -244,6 +245,7 @@ function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }
   }
 
   const urgent = remaining <= 5
+  const { text: question, note } = withNote(kind, prompt)
   return (
     <div className="hr-card">
       <div className="hr-card__top">
@@ -257,7 +259,8 @@ function PromptView({ prompt, kind, number, total, endsAt, onAnswer, onTimeout }
       <div className="hr-timebar" aria-hidden="true">
         <div style={{ width: `${(remaining / SECONDS_PER_PROMPT) * 100}%` }} className={urgent ? 'is-urgent' : ''} />
       </div>
-      <h2 className="hr-card__prompt">{prompt}</h2>
+      <h2 className="hr-card__prompt">{question}</h2>
+      {note && <p className="hr-card__note">{note}</p>}
       <form
         className="hr-answer"
         onSubmit={(e) => {
