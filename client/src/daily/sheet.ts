@@ -1,5 +1,5 @@
-// The reference sheet: everything a puzzle accepts as a guess, grouped and labelled with what
-// guesses are compared on (cost, traits, components, tier, ...).
+// The cheat sheet: everything a puzzle accepts as a guess, grouped and labelled with some of what
+// guesses are compared on (cost, components, tier, ...). Champions' traits are left off.
 import { presentable } from '../data/complete'
 import type { SetData, SetSummary } from '../data/types'
 import { champions, norm, TIER_NAMES } from '../quiz/generators'
@@ -43,7 +43,7 @@ function placer(kind: PuzzleKind, set: SetData): (label: string) => Placed | und
   const champs = champions(data)
   if (kind === 'champion' || kind === 'ability' || kind === 'icon') {
     for (const c of champs) {
-      if (c.cost !== null) add(c.name, { group: `${c.cost}-cost`, order: c.cost, detail: c.traits.join(' · ') })
+      if (c.cost !== null) add(c.name, { group: `${c.cost}-cost`, order: c.cost })
     }
   }
   if (kind === 'item' || kind === 'icon') {

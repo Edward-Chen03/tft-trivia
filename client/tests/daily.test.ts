@@ -286,7 +286,7 @@ describe('storage', () => {
   })
 })
 
-describe('reference sheet', () => {
+describe('cheat sheet', () => {
   it('places every guessable option, for every set and kind of puzzle', async () => {
     const rounds = await Promise.all(summaries.map(async (s) => buildSetPuzzles(await load(s.id), summaries, 'sheet')))
     const daily = await buildDaily(LAUNCH_DATE, summaries, load) // has the "which set" puzzle
@@ -301,7 +301,7 @@ describe('reference sheet', () => {
       for (const entry of groups.flatMap((g) => g.entries)) {
         const facts = factsOf.get(entry.label)
         if (facts?.units != null) expect(parseInt(entry.detail!)).toBe(facts.units)
-        if (facts?.traits) expect(entry.detail).toBe(facts.traits.join(' · '))
+        if (facts?.traits) expect(entry.detail).toBeUndefined()
         if (p.kind === 'set') expect(entry.detail).toBeTruthy()
       }
     }

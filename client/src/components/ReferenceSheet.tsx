@@ -32,7 +32,7 @@ export function ReferenceSheet({ id, puzzle, setId }: ReferenceSheetProps) {
   }, [kind, options, setId])
 
   return (
-    <section id={id} className="sheet" aria-label="Reference sheet" tabIndex={0}>
+    <section id={id} className="sheet" aria-label="Cheat sheet" tabIndex={0}>
       {!groups && <p className="sheet__note">Loading…</p>}
       {groups && <p className="sheet__note">Everything you can guess in this puzzle ({options.length})</p>}
       {groups?.map((g) => (

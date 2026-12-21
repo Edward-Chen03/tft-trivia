@@ -208,13 +208,13 @@ function PuzzleView({ puzzle, number, total, busy, onGuess, onNext, isLastOpen }
           type="button"
           className="btn-secondary"
           aria-expanded={sheetOpen}
-          aria-controls="reference-sheet"
+          aria-controls="cheat-sheet"
           onClick={() => setSheetOpen(!sheetOpen)}
         >
-          {sheetOpen ? 'Hide reference sheet' : 'Reference sheet'}
+          {sheetOpen ? 'Hide cheat sheet' : 'Cheat sheet'}
         </button>
       </div>
-      {sheetOpen && <ReferenceSheet id="reference-sheet" puzzle={puzzle} setId={set?.id ?? null} />}
+      {sheetOpen && <ReferenceSheet id="cheat-sheet" puzzle={puzzle} setId={set?.id ?? null} />}
 
       <p className="puzzle__prompt">{puzzle.prompt}</p>
 
